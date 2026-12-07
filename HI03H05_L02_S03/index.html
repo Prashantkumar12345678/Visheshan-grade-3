@@ -7296,9 +7296,9 @@ body:has(#stage.vh-jeep) #devBanner{ display:none; }
    }
   },
   "track": {
-   "bits": "0000000000000110000111000111100001111100111110001111111000000000000000000000001111100000011111000001111111111100110001111001100011111111111111111110000001100000000011000000111111110011100000001110000001111111110000000000000000000",
+   "bits": "00000000001100001111000111000001110000111100011111000000000000000000000000011111000001111100000000011100000001100011000111111111001110011100000011000000000111000000111111111111100000000110000000011110000000000000000",
    "step_ms": 25,
-   "ms": 5736
+   "ms": 5400
   }
  }
 }</script>
@@ -7714,7 +7714,7 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "359736374648";
+var __AUDIO_V = "0d09384fc34a";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
@@ -22574,7 +22574,7 @@ if(document.fonts && document.fonts.load){
       else started = true;
     };
     const onGame = ()=>{
-      try{ const s = CARD.slides[state.idx]; return !!(s && s.type === "MINI_GAME" &&
+      try{ const s = CARD.slides[state.idx]; return !!(s && (s.type === "MINI_GAME" || s.type === "JEEP_GAME") &&
                     document.body && !document.body.classList.contains("is-start")); }catch(e){ return false; }
     };
     let last = performance.now(), lastPos = -1, movedAt = performance.now();
