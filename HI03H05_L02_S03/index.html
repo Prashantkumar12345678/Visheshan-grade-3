@@ -21603,8 +21603,18 @@ if(document.fonts && document.fonts.load){
         if(vo.classList.contains("playing")) seen = true;
         else if(seen){ seen = false; setTimeout(run, 250); }
       }).observe(vo, { attributes:true, attributeFilter:["class"] });
-      /* never leave the tiles hidden: if no greeting is heard (sound blocked), show them anyway */
-      setTimeout(()=>{ if(!seen && !running && !cells[0].classList.contains("vh-in")) cells.forEach(c => c.classList.add("vh-in")); }, 15000);
+      /* never leave the tiles hidden. On a real site (Vercel) the browser blocks sound until the first tap, so the
+         greeting cannot start by itself: if it has not started ~2 s after the loader, the tiles pop in one by one
+         silently; a greeting heard later (tap on the speaker) still reads the words, each going orange. */
+      const popSilently = ()=>{ if(seen || running || cells[0].classList.contains("vh-in")) return;
+        cells.forEach((c, i) => setTimeout(()=>{ c.classList.add("vh-in");
+          if(typeof sfxPopSoft === "function" && !c.dataset.popped){ c.dataset.popped = "1"; try{ sfxPopSoft(); }catch(e){} } }, i * 380)); };
+      const blocked = ()=>{ try{ if(navigator.userActivation && navigator.userActivation.hasBeenActive) return false;
+        const c = typeof _voiceContext === "function" ? _voiceContext() : null; return !!c && c.state !== "running"; }catch(e){ return false; } };
+      const waitLoaded = (n)=>{ if(document.body.classList.contains("loaded") || n > 60){
+          setTimeout(()=>{ if(blocked()){ seen = false; popSilently(); } }, 700); setTimeout(popSilently, 2000); }
+        else setTimeout(()=> waitLoaded(n + 1), 100); };
+      waitLoaded(0);
     }
     return true;
   }
