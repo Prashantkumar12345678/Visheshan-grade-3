@@ -21,9 +21,10 @@ button[hidden],section[hidden],div[hidden]{display:none}
 .controls{position:absolute;inset:auto 4% 7%;display:flex;justify-content:space-between;pointer-events:none}
 .controls button{pointer-events:auto;touch-action:none;user-select:none;display:flex;align-items:center;justify-content:center;gap:.48em;
   padding:.38em .75em;font-size:clamp(15px,2.75cqw,34px);border:2px solid #fff7e2;border-radius:.78em}
+.controls button[hidden]{display:none}
 .controls svg{width:1.36em;height:1.36em;flex:none}
 #brake{color:#702c20;background:#ffe5ce;box-shadow:0 .22em 0 #a65335}
-#gas{color:#244c29;background:#e0f4a3;box-shadow:0 .22em 0 #5d833b}
+#gas{margin-inline-start:auto;color:#244c29;background:#e0f4a3;box-shadow:0 .22em 0 #5d833b}
 .controls button.pressed{box-shadow:none}
 #gas.is-guide{outline:4px solid #fff28b}
 #brake.is-warning{outline:4px solid #fff28b;box-shadow:0 0 0 8px #ff972c,0 .22em 0 #a65335}
@@ -45,29 +46,21 @@ h1,h2,p{margin:0 0 .55em}h1{font-size:2em;line-height:1.25}
 .title-landscape{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
 .title-cover::before{content:"";position:absolute;inset:0;z-index:-1;
   background:radial-gradient(ellipse at 38% 23%,#edf7ff77,transparent 54%),linear-gradient(transparent 65%,#75492630)}
-.title-heading{position:absolute;inset:7.5% 4% auto;margin:0;display:grid;justify-items:center;gap:.07em;
-  text-align:center;font-family:"Baloo 2","Noto Sans Devanagari",system-ui,sans-serif;
-  font-weight:800;font-size:10.45cqw;line-height:1.06;color:#1d479a}
-.title-name{position:relative;font-size:.41em;line-height:1.25;color:#1d479a;
-  -webkit-text-stroke:.12em #fff;paint-order:stroke fill;
-  filter:drop-shadow(0 .045em .06em #112a654a)}
-.title-name::before{content:"";position:absolute;right:calc(100% + .36em);top:.28em;
-  width:.81em;height:.53em;border:.058em solid #1d479a;border-radius:.13em;
-  background:
-    linear-gradient(144deg,transparent 45%,#3977b8 47% 51%,transparent 53%) top right/50% 73% no-repeat,
-    linear-gradient(36deg,transparent 45%,#3977b8 47% 51%,transparent 53%) top left/50% 73% no-repeat,
-    #f5faff;
-  box-shadow:0 .045em 0 #3165aa;transform:rotate(-14deg)}
-.title-words{display:flex;justify-content:center;align-items:baseline;gap:.17em;white-space:nowrap;
-  -webkit-text-stroke:.086em #fff;paint-order:stroke fill;
-  filter:drop-shadow(0 .041em 0 #153369) drop-shadow(0 .064em .07em #12346955)}
+.title-heading{position:absolute;inset:4.8% 0 auto;width:43%;margin:0 auto}
+.title-heading img{display:block;width:100%;height:auto}
 .title-scene{position:absolute;inset:0;pointer-events:none;--walk-start:11%}
 .title-scene img{display:block;width:100%;height:auto}
 .title-jeep,.title-wave,.title-walk,.title-flag,.title-driver,.title-wheel{position:absolute}
 .title-jeep{width:55%;left:30%;bottom:11%}
 .title-jeep::before{content:"";position:absolute;z-index:-1;inset:auto -4% -3% -5%;height:16%;
   background:radial-gradient(ellipse,#4b352a92,transparent 68%)}
-.title-jeep .title-driver{display:none;width:19.7%;left:38.5%;top:5.2%}
+.title-jeep .title-driver,.title-jeep .title-driver-legs,.title-jeep .title-footwell{display:none;position:absolute}
+.title-jeep .title-driver{width:19.7%;left:38.5%;top:5.2%}
+.title-jeep .title-driver-legs{width:14%;left:41.8%;top:50.5%}
+.title-footwell{inset:0;
+  clip-path:polygon(40% 66%,53.7% 66%,54.6% 52%,57.5% 52%,58% 66%,60% 66%,60% 72%,40% 72%)}
+.title-steering-column{display:none;position:absolute;left:54.6%;top:41.5%;width:5.4%;height:2.4%;
+  border-radius:1cqw;background:#353541;transform:rotate(14deg);transform-origin:left center}
 .title-wheel{display:none;width:17.45%;aspect-ratio:1;bottom:.35%;border-radius:50%;
   background:url('assets/Title/title_jeep.webp') 20.27% 100% / 573% auto no-repeat}
 .title-wheel.rear{left:16.74%}
@@ -81,7 +74,10 @@ h1,h2,p{margin:0 0 .55em}h1{font-size:2em;line-height:1.25}
 .title-cover[data-stage=boarding] .title-wave,.title-cover[data-stage=departing] .title-wave{display:none}
 .title-cover[data-stage=boarding] .title-walk{display:block;
   animation:title-board 2s linear both,title-stride .46s steps(4,jump-none) infinite}
-.title-cover[data-stage=departing] .title-driver,.title-cover[data-stage=departing] .title-wheel{display:block}
+.title-cover:is([data-stage=seated],[data-stage=idling],[data-stage=departing]) :is(.title-driver,.title-driver-legs,.title-footwell,.title-wheel,.title-steering-column){display:block}
+.title-cover[data-stage=departing] .title-jeep>img:first-child{
+  clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,
+    50% 28%,58.8% 28%,58.8% 40.7%,60.5% 41.7%,59.1% 48.5%,58.8% 51.1%,50% 51.1%,50% 28%,0 0)}
 .title-cover[data-stage=departing] .title-jeep{animation:title-roll 1.6s cubic-bezier(.47,.02,.76,.58) both}
 .title-cover[data-stage=departing] .title-wheel{animation:title-spin .46s linear infinite}
 .title-cover[data-stage=departing]{animation:title-clear 1.6s linear both}
@@ -175,6 +171,16 @@ h1,h2,p{margin:0 0 .55em}h1{font-size:2em;line-height:1.25}
   color:#173A8A !important;box-shadow:0 .2em 0 #C46A00,0 .5em .8em rgba(20,30,60,.3) !important;opacity:.55;filter:saturate(.6)}
 /* 2026-12-07 «question text thoda neeche aur option ke paas»: the sentence sits just left of the options, at their height */
 .qprompt{inset:19% 27% auto 3% !important;text-align:right}
+/* 2026-12-07 slower cover: a longer walk, a «seated» beat (Swiftee at the wheel, jeep still), a longer drive-off */
+.title-cover[data-stage=boarding] .title-walk{animation:title-board 3.4s linear both,title-stride .5s steps(4,jump-none) infinite}
+.title-cover:is([data-stage=seated],[data-stage=idling]) .title-wave{display:none}
+.title-cover:is([data-stage=seated],[data-stage=idling]) .title-jeep>img:first-child{
+  clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,
+    50% 28%,58.8% 28%,58.8% 40.7%,60.5% 41.7%,59.1% 48.5%,58.8% 51.1%,50% 51.1%,50% 28%,0 0)}
+.title-cover[data-stage=idling] .title-jeep{animation:title-idle .18s steps(2) infinite}
+@keyframes title-idle{50%{transform:translateY(.12cqw)}}
+.title-cover[data-stage=departing] .title-jeep{animation:title-roll 2.3s cubic-bezier(.47,.02,.76,.58) both}
+.title-cover[data-stage=departing]{animation:title-clear 2.3s linear both}
 /* 2026-12-07 «ya text hata do»: the line under the jeep is not written any more (its VO still plays) */
 #message{ display:none !important; }
 </style>
@@ -203,8 +209,8 @@ h1,h2,p{margin:0 0 .55em}h1{font-size:2em;line-height:1.25}
 <section class="title-cover" id="intro" aria-labelledby="title-heading"
          aria-description="जीप चलाइए और तीन घरों तक पार्सल पहुँचाइए। रास्ते में रुकावट आए, तो सही शब्द चुनिए। ढलान पर बहुत तेज़ चलाएँगे, तो पार्सल गिर जाएगा!">
   <img class="title-landscape" src="assets/Title/title_hills.webp" alt="" fetchpriority="high">
-  <h1 class="title-heading" id="title-heading"><span class="title-name">स्विफ्टी की</span>
-    <span class="title-words"><span>पहाड़ी</span> <span>डाक</span></span>
+  <h1 class="title-heading" id="title-heading">
+    <img src="assets/Title/title_sticker.webp" width="1611" height="743" alt="स्विफ्टी की पहाड़ी डाक" fetchpriority="high">
   </h1>
   <div class="title-scene" aria-hidden="true">
     <picture class="title-flag">
@@ -214,6 +220,9 @@ h1,h2,p{margin:0 0 .55em}h1{font-size:2em;line-height:1.25}
     </picture>
     <div class="title-jeep">
       <img src="assets/Title/title_jeep.webp" alt="">
+      <span class="title-steering-column"></span>
+      <img class="title-driver-legs" src="assets/Title/title_driver_legs.webp" alt="">
+      <img class="title-footwell" src="assets/Title/title_jeep.webp" alt="">
       <img class="title-driver" src="assets/Art/swiftee_drive_calm_grip.webp" alt="">
       <div class="title-wheel rear"></div><div class="title-wheel front"></div>
     </div>
@@ -269,16 +278,23 @@ const JX = 290, MAXV = 335, SAFE = 240;   // 2026-12-07 «thoda aur left»: was 
 const JEEP_DRAW = 1.18;                     // 2026-12-07 «Swiftee thoda bada»: the jeep + Swiftee drawn 18% bigger (from the road contact point)
 const JEEP_WHEEL_SCALE = 1.5, JEEP_BODY_WIDTH = 1.69, JEEP_BODY_HEIGHT = 1.78;
 const JEEP_BODY_Y = 24 * (JEEP_BODY_HEIGHT - JEEP_WHEEL_SCALE);
-const JEEP_HALF_WHEELBASE = 48 * JEEP_WHEEL_SCALE;
-const JEEP_WHEEL_RADIUS = 24 * JEEP_WHEEL_SCALE;
-const PARCEL_DROP_OFFSET = 256;
+const JEEP_HALF_WHEELBASE = 48 * JEEP_WHEEL_SCALE * JEEP_DRAW;
+const JEEP_WHEEL_RADIUS = 24.2 * JEEP_WHEEL_SCALE * JEEP_DRAW;
+const FINAL_CAMERA_X = events[events.length-1].at-JX;
+const EXIT_FINISH_X = FINAL_CAMERA_X+VIEW_WIDTH+214;
+const PARCEL_DROP_OFFSET = 235;   // 2026-12-07: was 256 - with the jeep further left the parcel landed at the screen edge
 const PARCEL_LOADED_AT = 2.82;
-const TITLE_DEPART_AT = 2.3, TITLE_END_AT = 3.9;
+/* 2026-12-07 «sab ek dam se ho raha hai, thoda time lagao»: each beat of the cover is its own moment, with its sound -
+   walk (footsteps) -> hop in (whoosh-thump) -> sit still a beat -> engine starts -> horn -> drive off */
+const TITLE_BOARD_AT = .3, TITLE_WALK_S = 3.4, TITLE_SEAT_AT = TITLE_BOARD_AT + TITLE_WALK_S,
+      TITLE_START_AT = TITLE_SEAT_AT + .6, TITLE_DEPART_AT = TITLE_START_AT + 1.5, TITLE_END_AT = TITLE_DEPART_AT + 2.3;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let mode = 'intro', position = 110, speed = 0, ev = 0, delivered = 0, lastTime = 0, clock = 0;
+let warnN = 0, warnDone = 0, warnEnd = 0;   // the two «slow down» warnings before a fall
 let solved = [], tries = 0, gas = false, brake = false, over = 0, fallT = 0, closing = false, phaseT = 0, preDone = false, wheelA = 0;
 let gone = {}, sw = null;                    // obstacle clear-away progress; Swiftee outside the jeep
 let cameraY = 0, chassisTilt = 0, chassisLift = 0, liftSpeed = 0;
+let ride;
 let introStarted = false, introVoDone = false;   // 2026-12-07 «pehle text bole, phir Swiftee baithe aur jaaye»
 // Gentle opening hills give room to learn the pedals before the first obstacle.
 const roadPoints = [
@@ -311,14 +327,44 @@ function road(x){
 }
 const slope = x => (road(x+6) - road(x-6))/12;                          // > 0 = downhill
 const viewRoad = x => road(x)-cameraY;
+function fitWheel(x){
+  const radius = JEEP_WHEEL_RADIUS;
+  let center = road(x)-radius;
+  let contact = x;
+  // On a slope the round tire touches off-center, so sample across its lower arc.
+  for(let i = -7; i <= 7; i++){
+    const offset = i*radius/8;
+    const tangent = road(x+offset)-Math.sqrt(radius*radius-offset*offset);
+    if(tangent < center){
+      center = tangent;
+      contact = x+offset;
+    }
+  }
+  // Seat the rubber slightly into the surface even when it rests between treads.
+  return {y:center+2.1, contact};
+}
+function fitJeep(){
+  let pitch = Math.atan(slope(position));
+  let rearX, frontX, rear, front;
+  for(let pass = 0; pass < 3; pass++){
+    const span = JEEP_HALF_WHEELBASE*Math.cos(pitch);
+    rearX = position-span; frontX = position+span;
+    rear = fitWheel(rearX); front = fitWheel(frontX);
+    pitch = Math.atan2(front.y-rear.y,2*span);
+  }
+  return {rearX,frontX,rearY:rear.y,frontY:front.y,rearContact:rear.contact,frontContact:front.contact,pitch,
+    x:position-JEEP_WHEEL_RADIUS*Math.sin(pitch),
+    y:(rear.y+front.y)/2+JEEP_WHEEL_RADIUS*Math.cos(pitch)};
+}
 function updateRide(dt, snap = false){
-  const rear = road(position-JEEP_HALF_WHEELBASE), front = road(position+JEEP_HALF_WHEELBASE);
-  const pitch = Math.atan2(front-rear,2*JEEP_HALF_WHEELBASE);
+  ride = fitJeep();
+  const pitch = ride.pitch;
+  const rear = road(ride.rearX), front = road(ride.frontX);
   const targetY = clamp((rear+front)/2-457,-115,110);
   if(snap){ cameraY = targetY; chassisTilt = pitch; chassisLift = liftSpeed = 0; return; }
-  cameraY = lerp(cameraY,targetY,1-Math.exp(-dt*4.7));
+  if(mode !== 'exit_drive' && mode !== 'finish') cameraY = lerp(cameraY,targetY,1-Math.exp(-dt*4.7));
   const weightShift = mode === 'drive' ? (brake ? .11 : gas ? -.055 : 0) : 0;
-  chassisTilt = lerp(chassisTilt,pitch+weightShift,1-Math.exp(-dt*10));
+  chassisTilt = clamp(lerp(chassisTilt,pitch+weightShift,1-Math.exp(-dt*10)),pitch-.09,pitch+.09);
   const rise = clamp(road(position)-(rear+front)/2,-8,8)*Math.min(1,speed/240);
   const bumps = mode === 'drive' ? Math.sin(position/21)*Math.min(2.2,speed/120) : 0;
   liftSpeed += ((rise+bumps-chassisLift)*105-liftSpeed*17)*dt;
@@ -388,7 +434,7 @@ function openVehicleAudio(){
 }
 function engineTick(){
   const leavingTitle = mode === 'intro' && phaseT >= TITLE_DEPART_AT;
-  const moving = leavingTitle || mode === 'launch' || mode === 'after' || mode === 'drive';
+  const moving = leavingTitle || mode === 'launch' || mode === 'after' || mode === 'drive' || mode === 'exit_drive';
   const active = moving && !document.hidden;
   if(!active){
     if(vehicleAudio){
@@ -451,7 +497,10 @@ document.addEventListener('pointerdown', acx, {capture:true});
 function pauseDrive(next){
   mode = next; gas = false; brake = false;
   $('gas').classList.remove('pressed', 'is-guide'); $('brake').classList.remove('pressed', 'is-warning');
-  $('controls').hidden = next !== 'drive';
+  const exitReady = next === 'exit_ready';
+  $('controls').hidden = next !== 'drive' && !exitReady;
+  $('brake').hidden = exitReady;
+  $('gas').setAttribute('aria-label',exitReady ? 'जाने के लिए रेस दबाइए' : 'रेस दबाकर रखिए');
 }
 function readyToDrive(){
   pauseDrive('drive');
@@ -462,7 +511,7 @@ function readyToDrive(){
 }
 function reset(autoLaunch = false){
   if(!autoLaunch) sfx('engine_start', .70);
-  position = 110; speed = 0; ev = delivered = 0; solved = []; over = 0; gone = {}; sw = null;
+  position = 110; speed = 0; ev = delivered = 0; solved = []; over = 0; warnN = 0; gone = {}; sw = null;
   wheelA = phaseT = 0; updateRide(0,true);
   events.forEach(e => { e.done = false; });
   for(const id of ['intro','out','finish','qwrap']) $(id).hidden = true;
@@ -473,7 +522,7 @@ function reset(autoLaunch = false){
 
 /* ---------- a road block: stop, then show the question above the road ---------- */
 function arrive(e){
-  position = e.at; speed = 0; over = 0; pauseDrive('pre'); phaseT = 0; preDone = false;
+  position = e.at; speed = 0; over = 0; warnN = 0; pauseDrive('pre'); phaseT = 0; preDone = false;
   if(e.kind === 'goats'){
     sfx('horn', 1.02); // This clip contains two short horn blasts.
     $('message').textContent = e.pre[0];
@@ -536,9 +585,10 @@ function closeQ(){
 
 /* ---------- a house: Swiftee climbs out, leaves the parcel, climbs back in ---------- */
 function deliverStep(){
-  const e = events[ev], t = phaseT, cabX = position + 5*JEEP_BODY_WIDTH;
-  const cabY = road(position) - 48*JEEP_BODY_HEIGHT + JEEP_BODY_Y;
-  const out0 = position + 102*JEEP_BODY_WIDTH, door = e.door - 36;
+  /* seat and step-out points follow the jeep's drawn size (JEEP_DRAW, 2026-12-07) */
+  const e = events[ev], t = phaseT, cabX = position + 5*JEEP_BODY_WIDTH*JEEP_DRAW;
+  const cabY = road(position) + JEEP_DRAW*(JEEP_BODY_Y - 48*JEEP_BODY_HEIGHT);
+  const out0 = position + 102*JEEP_BODY_WIDTH*JEEP_DRAW, door = e.door - 36;
   if(t < .7){ const k = t/.7; sw = {x:lerp(cabX, out0, k), y:lerp(cabY, road(out0), k) - 60*Math.sin(Math.PI*k), dir:1, carry:true, walk:0}; }
   else if(t < 2.6){ const x = lerp(out0, door, (t - .7)/1.9); sw = {x, y:road(x), dir:1, carry:true, walk:t}; }
   else if(t < 3.15){ sw = {x:door, y:road(door), dir:1, carry:true, walk:0, place:ease((t-2.6)/.55)}; }
@@ -549,18 +599,29 @@ function deliverStep(){
   else {
     sw = null; ev++;
     if(delivered === 3){
-      pauseDrive('finish'); $('message').textContent = ''; $('finish').hidden = false; sfx('win', .6); say('finish'); $('restart').focus();
-      try{ parent.postMessage({type:'swiftee:game_done', game:'pahadi_daak'}, '*'); }catch(err){}
+      pauseDrive('exit_ready'); setMsg('रेस दबाइए।');
+      $('gas').classList.add('is-guide');
+      $('gas').focus({preventScroll:true});
       return;
     }
     pauseDrive('drive'); setMsg('पार्सल पहुँच गया! आगे चलिए।', 'delivered');
   }
 }
+function finishDrive(){
+  pauseDrive('finish'); speed = 0;
+  $('message').textContent = '';
+  /* 2026-12-07 «jeep bahar chali jaaye to yeh daak wala screen na aaye, seedha celebration»: inside the lesson the
+     finish panel and its line are skipped - the lesson moves straight on to its celebration screen.
+     Opened on its own (no lesson around it), the panel still shows so the game can be replayed. */
+  if(window === parent){ $('finish').hidden = false; sfx('win', .6); say('finish'); $('restart').focus(); }
+  else voStop();
+  try{ parent.postMessage({type:'swiftee:game_done', game:'pahadi_daak'}, '*'); }catch(err){}
+}
 
 /* ---------- a parcel falls → Swiftee retrieves it ---------- */
 function fall(){
   sfx('parcel_fall', .55); voStop();
-  pauseDrive('fall'); speed = 0; fallT = 0; over = 0;
+  pauseDrive('fall'); speed = 0; fallT = 0; over = 0; warnN = 0;
   $('message').textContent = '';
 }
 function startRecovery(){
@@ -571,9 +632,9 @@ function startRecovery(){
 function recoverParcel(){
   const t = phaseT;
   const reach = position-PARCEL_DROP_OFFSET+36;
-  const stepDown = position-168;
-  const cab = position+5*JEEP_BODY_WIDTH;
-  const seatY = road(position)-48*JEEP_BODY_HEIGHT+JEEP_BODY_Y;
+  const stepDown = position-130*JEEP_DRAW;   // he steps down just behind the jeep, still on screen
+  const cab = position+5*JEEP_BODY_WIDTH*JEEP_DRAW;
+  const seatY = road(position)+JEEP_DRAW*(JEEP_BODY_Y-48*JEEP_BODY_HEIGHT);
   const hop = k => reducedMotion.matches ? 0 : 32*Math.sin(Math.PI*k);
   if(t < .55){
     const k = ease(t/.55);
@@ -619,6 +680,12 @@ window.addEventListener('load', () => {
 
 /* ---------- controls ---------- */
 function setControl(id, active){
+  if(mode === 'exit_ready' && id === 'gas' && active){
+    pauseDrive('exit_drive');
+    $('message').textContent = '';
+    sfx('rev', .45);
+    return;
+  }
   if(active && mode !== 'drive') return;
   if(id === 'gas'){ if(active && !gas) sfx('rev', .45); else if(!active && gas && speed > 60) sfx('slow', .35); gas = active; } else { if(active && !brake && speed > 6) sfx('brake', .35); brake = active; }
   $(id).classList.toggle('pressed', active);
@@ -633,13 +700,13 @@ for(const id of ['gas','brake']){
   for(const evn of ['pointerup','pointercancel','lostpointercapture']) button.addEventListener(evn, () => setControl(id, false));
   for(const evn of ['keydown','keyup']) button.addEventListener(evn, e => {
     if(e.code !== 'Space' && e.code !== 'Enter') return;
-    e.preventDefault(); setControl(id, evn === 'keydown');
+    e.preventDefault(); if(!e.repeat) setControl(id, evn === 'keydown');
   });
   button.addEventListener('blur', () => setControl(id, false));
 }
 const keys = {ArrowRight:'gas', ArrowLeft:'brake'};
 for(const evn of ['keydown','keyup']) window.addEventListener(evn, e => {
-  if(!keys[e.code]) return; e.preventDefault(); setControl(keys[e.code], evn === 'keydown');
+  if(!keys[e.code]) return; e.preventDefault(); if(!e.repeat) setControl(keys[e.code], evn === 'keydown');
 });
 window.addEventListener('blur', () => { setControl('gas', false); setControl('brake', false); });
 
@@ -650,12 +717,19 @@ function drive(dt){
     if(!introStarted || !introVoDone) return;          // Swiftee waves while the title line is spoken
     phaseT += dt;
     const intro = $('intro');
+    const before = phaseT - dt;
+    const crossed = (t) => before < t && phaseT >= t;
     if(phaseT >= TITLE_END_AT){ reset(true); return; }
-    const stage = phaseT >= TITLE_DEPART_AT ? 'departing' : phaseT >= .3 ? 'boarding' : 'greeting';
-    if(intro.dataset.stage !== stage){
-      intro.dataset.stage = stage;
-      if(stage === 'departing') sfx('engine_start', .87,1.14);
-    }
+    const stage = phaseT >= TITLE_DEPART_AT ? 'departing' : phaseT >= TITLE_START_AT ? 'idling' : phaseT >= TITLE_SEAT_AT ? 'seated'
+                : phaseT >= TITLE_BOARD_AT ? 'boarding' : 'greeting';
+    if(intro.dataset.stage !== stage) intro.dataset.stage = stage;
+    /* footsteps while he walks (78% of the walk), then the hop, the seat, the engine, the horn */
+    const hopAt = TITLE_BOARD_AT + TITLE_WALK_S * .78;
+    for(let t = TITLE_BOARD_AT + .15, k = 0; t < hopAt; t += .42, k++) if(crossed(t)) sfx('step', .42, k % 2 ? .92 : 1.07);
+    if(crossed(hopAt + .05)) sfx('parcel_load', .45, 1.35);       // little hop
+    if(crossed(TITLE_SEAT_AT)) sfx('parcel_load', .6, .85);       // plop onto the seat
+    if(crossed(TITLE_START_AT)) sfx('engine_start', .87, 1);      // engine cranks and catches
+    if(crossed(TITLE_DEPART_AT - .45)) sfx('horn', .7);           // beep-beep, off we go
     return;
   }
   if(mode === 'launch'){
@@ -704,31 +778,49 @@ function drive(dt){
     return;
   }
   if(mode === 'deliver'){ phaseT += dt; deliverStep(); return; }
-  if(mode !== 'drive') return;
+  const exiting = mode === 'exit_drive';
+  if(mode !== 'drive' && !exiting) return;
   const s = slope(position);
-  const engine = gas ? 240 + 92*(1-speed/MAXV) : 0;
-  speed = clamp(speed+(engine-(brake ? 640 : 0)-27-speed*.10+s*245)*dt,0,MAXV);
+  const engine = (gas || exiting) ? 240 + 92*(1-speed/MAXV) : 0;
+  speed = clamp(speed+(engine-(brake ? 640 : 0)-27-speed*.10+s*245)*dt,0,exiting ? MAXV*.82 : MAXV);
   position += speed*dt; wheelA += speed*dt/JEEP_WHEEL_RADIUS;
+  if(exiting){
+    if(position >= EXIT_FINISH_X) finishDrive();
+    return;
+  }
+  if(e && position >= e.at && warnN === 2 && speed > SAFE){ warnN = 0; fall(); return; }   // warned twice and still racing
   if(e && position >= e.at){
     if(e.kind === 'house'){
-      position = e.at; speed = 0; over = 0; pauseDrive('deliver'); phaseT = 0;
+      position = e.at; speed = 0; over = 0; warnN = 0; pauseDrive('deliver'); phaseT = 0;
       setMsg('घर आ गया! यह पार्सल इस घर का है।', 'house');
     } else arrive(e);
     return;
   }
-  if(s > .20 && speed > SAFE){                         // allow time to react on a fast descent
-    if(over === 0){ sfx('fast', .45); setMsg('धीरे चलिए • ब्रेक लगाइए', 'slow'); }
+  /* 2026-12-07 «do baar lagaataar 'dheere chaliye' bole, uske baad gire»: too fast down a slope -> warning 1;
+     if it is STILL too fast when that line ends -> warning 2; still too fast when the second ends -> the parcel falls.
+     Once warned, «too fast» means speed over SAFE anywhere (the slope may be behind by then). Slowing down
+     (release race / brake) for a moment clears the warnings. */
+  const tooFast = speed > SAFE && (s > .20 || warnN > 0);
+  if(tooFast){
     over += dt;
-    if(over > 1.04){ fall(); return; }
+    /* the line's speech ends at ~2.5 s (the clip has ~1 s of silence after it), so the next beat follows the speech */
+    const warn = (n) => { warnN = n; warnDone = 0; warnEnd = clock + 2.6; sfx('fast', .45);
+      setMsg('धीरे चलिए • ब्रेक लगाइए', 'slow', () => { warnDone = n; }); };
+    const ended = warnDone === warnN || clock > warnEnd;
+    if(warnN === 0) warn(1);
+    else if(warnN === 1 && ended) warn(2);
+    else if(warnN === 2 && ended){ warnN = 0; fall(); return; }
   } else if(over > 0){
     over = Math.max(0, over - dt*2);
-    if(over === 0) $('message').textContent = '';
+    if(over === 0){ $('message').textContent = ''; warnN = 0; }
   }
   $('brake').classList.toggle('is-warning', over > 0);
 }
 
 /* ---------- scenery ---------- */
 const art = {};
+const seatedLegs = new Image();
+seatedLegs.src = 'assets/Title/title_driver_legs.webp';
 for(const name of ['bg_sky', 'bg_mountains_far', 'bg_hills_mid', 'bg_hills_near', 'ground_tile',
   'jeep_body_empty', 'jeep_wheel', 'swiftee_driver', 'swiftee_drive_calm_grip', 'swiftee_drive_worried_grip',
   'parcel', 'mud_pit', 'mud_splash',
@@ -738,6 +830,17 @@ for(const name of ['bg_sky', 'bg_mountains_far', 'bg_hills_mid', 'bg_hills_near'
   const img = new Image();
   img.onload = () => {
     art[name] = img;
+    if(name === 'jeep_body_empty'){
+      const body = document.createElement('canvas');
+      body.width = img.naturalWidth; body.height = img.naturalHeight;
+      const paint = body.getContext('2d');
+      paint.drawImage(img,0,0);
+      // The driver sprite supplies the rim and hands; retain the dash mounting and gear lever.
+      paint.globalCompositeOperation = 'destination-out';
+      paint.scale(body.width,body.height);
+      paint.fill(new Path2D('M .50 .31 H .588 V .413 L .603 .444 L .591 .513 L .584 .538 H .50 Z'));
+      art.jeepDrivenBody = body;
+    }
     if(name === 'cave_ground'){
       const edge = document.createElement('canvas');
       edge.width = img.naturalWidth; edge.height = img.naturalHeight;
@@ -790,8 +893,9 @@ function drawRoadTexture(img, cam, left, right, feather = false){
 function drawHerd(e, cam, progress){
   if(progress >= 1) return;
   const walk = art.goat_walk;
-  const offsets = [205, 285, 365, 445, 525];
-  const heights = [63, 59, 65, 58, 68];
+  /* 2026-12-07 «bakriyaan badi»: the goats are 1.45x taller, spaced wider so they do not pile up */
+  const offsets = [300, 400, 500, 600, 700];   // first goat clear of the (bigger) jeep's bumper
+  const heights = [63, 59, 65, 58, 68].map(h => h*1.45);
   const elapsed = progress*CLEAR_TIME.goats;
   offsets.forEach((offset, i) => {
     const height = heights[i];
@@ -804,7 +908,7 @@ function drawHerd(e, cam, progress){
     if(x < -65 || x > VIEW_WIDTH+65) return;
     const y = viewRoad(world)+3;
     ctx.save(); ctx.translate(x, y); ctx.rotate(Math.atan(slope(world)));
-    ellipse(0,1,height*.46,5,'#513b2460');
+    ellipse(0,1,height*.46,7,'#513b2460');
     if(art.goat_graze && distance < 1){
       const graze = art.goat_graze, cell = graze.naturalWidth/4;
       const frame = [0,0,1,2,2,2,3,0][Math.floor((clock+i*1.81)*1.7)%8];
@@ -829,7 +933,8 @@ function drawHerd(e, cam, progress){
 }
 function swiftee(x, y, dir, walk, carry, place){
   const step = walk ? Math.sin(walk*11) : 0;
-  ctx.save(); ctx.translate(x, y); ctx.scale(1.35*dir, 1.35);
+  const SW = 1.85;   // 2026-12-07 «utarke chalta hai to bahut chhota lagta hai»: was 1.35 - now his size in the bigger jeep
+  ctx.save(); ctx.translate(x, y); ctx.scale(SW*dir, SW);
   const holding = carry && place === undefined;
   const walking = holding && art.swiftee_carry || art.swiftee_walk;
   if(walking){
@@ -1012,7 +1117,8 @@ function drawFallenTree(e, cam, progress){
   }
 }
 function draw(){
-  const cam = position - JX, W = VIEW_WIDTH;
+  const cam = (mode === 'exit_drive' || mode === 'finish') ? FINAL_CAMERA_X : position-JX;
+  const W = VIEW_WIDTH;
   const caveMix = caveDepth();
   const crossingShade = .98*(1-ease(Math.abs(position-CAVE_ENTRY_CUT)/66));
   const exitView = position > CAVE[1]-1200 && position < CAVE[1]+430;
@@ -1096,15 +1202,13 @@ function draw(){
     if(e.kind === 'house') drawDoorstep(e,cam);
   });
   // the jeep
-  const rearRoad = viewRoad(position-JEEP_HALF_WHEELBASE), frontRoad = viewRoad(position+JEEP_HALF_WHEELBASE);
-  const jy = (rearRoad+frontRoad)/2, ang = Math.atan2(frontRoad-rearRoad,2*JEEP_HALF_WHEELBASE);
   const inMud = events[ev]?.kind === 'mud' && ['pre','ask','after'].includes(mode);
   const spray = inMud ? 1-ease((position-events[ev].at)/135) : 0;
-  const baseY = jy+5*spray;
+  const baseX = ride.x-cam, baseY = ride.y-cameraY+3*spray;
   const pitchC = Math.cos(chassisTilt), pitchS = Math.sin(chassisTilt);
   const fromChassis = (x,y) => {
     const localX = JEEP_DRAW*JEEP_BODY_WIDTH*x, localY = JEEP_DRAW*(JEEP_BODY_HEIGHT*y+chassisLift+JEEP_BODY_Y);
-    return [JX+localX*pitchC-localY*pitchS,baseY+localX*pitchS+localY*pitchC];
+    return [baseX+localX*pitchC-localY*pitchS,baseY+localX*pitchS+localY*pitchC];
   };
   const headlamp = [77.5,-52.5];
   const parcelOnRoad = mode === 'fall' || mode === 'out' || (mode === 'recover' && phaseT < 1.23);
@@ -1113,7 +1217,7 @@ function draw(){
   const cargo = [[-65, -59], [-48, -59], [-56, -71]];
   const portalShade = ease((position-CAVE[0]+67)/145)*(1-caveMix)*
     (1-ease((position-CAVE[0]-110)/143));
-  if(mode === 'drive' && speed > (brake ? 42 : 100) && caveMix < .7){
+  if((mode === 'drive' || mode === 'exit_drive') && speed > (brake ? 42 : 100) && caveMix < .7){
     const braking = brake && !reducedMotion.matches;
     const dust = Math.min(braking ? .53 : .4,speed/(braking ? 460 : 800));
     ctx.save();
@@ -1124,27 +1228,71 @@ function draw(){
     }
     ctx.restore();
   }
-  ctx.save(); ctx.translate(JX,jy); ctx.rotate(ang);
-  ellipse(0,4,67*JEEP_BODY_WIDTH*JEEP_DRAW,8,'#201d2d45'); ctx.restore();
   const drawJeep = () => {
-    ctx.save(); ctx.translate(JX,baseY); ctx.rotate(ang); ctx.scale(JEEP_DRAW,JEEP_DRAW);
+    ctx.save();
     if(portalShade > 0) ctx.filter = 'brightness('+ (1-portalShade*.48) +')';
-    for(const x of [-47,49]){
-      ctx.save(); ctx.translate(x*JEEP_WHEEL_SCALE,-JEEP_WHEEL_RADIUS); ctx.rotate(wheelA);
-      ctx.scale(JEEP_WHEEL_SCALE,JEEP_WHEEL_SCALE);
-      if(art.jeep_wheel) ctx.drawImage(art.jeep_wheel,-25,-25,50,50);
+    ctx.save();
+    const shadowLeft = ride.rearContact-43, shadowRight = ride.frontContact+43;
+    const shadow = ctx.createLinearGradient(shadowLeft-cam,0,shadowRight-cam,0);
+    const shadowColor = caveMix > .5 ? '#101522' : '#352214';
+    shadow.addColorStop(0,shadowColor+'00');
+    shadow.addColorStop(.18,shadowColor+'a6');
+    shadow.addColorStop(.82,shadowColor+'a6');
+    shadow.addColorStop(1,shadowColor+'00');
+    // Clip to the same road silhouette, then follow its curve between the tires.
+    ctx.beginPath();
+    for(const [x,y] of land) ctx.lineTo(x,y);
+    ctx.closePath(); ctx.clip();
+    ctx.beginPath();
+    for(let x=shadowLeft;x<=shadowRight;x+=5) ctx.lineTo(x-cam,viewRoad(x)+1);
+    ctx.strokeStyle = shadow;
+    for(const [width,alpha] of [[27,.16],[16,.28],[7,.48]]){
+      ctx.lineWidth = width; ctx.globalAlpha = alpha; ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    for(const contact of [ride.rearContact,ride.frontContact]){
+      ctx.save();
+      ctx.translate(contact-cam,viewRoad(contact)+1);
+      ctx.rotate(Math.atan(slope(contact)));
+      const contactShade = ctx.createRadialGradient(0,0,0,0,0,22);
+      contactShade.addColorStop(0,shadowColor+'ce'); contactShade.addColorStop(1,shadowColor+'00');
+      ctx.scale(1,.31);
+      ellipse(0,0,22,22,contactShade);
+      ctx.restore();
+    }
+    ctx.restore();
+    for(const [x,y] of [[ride.rearX,ride.rearY],[ride.frontX,ride.frontY]]){
+      ctx.save(); ctx.translate(x-cam,y-cameraY); ctx.rotate(wheelA);
+      ctx.scale(JEEP_WHEEL_SCALE*JEEP_DRAW,JEEP_WHEEL_SCALE*JEEP_DRAW);
+      if(art.jeep_wheel){
+        ellipse(0,0,13,13,'#41434c');
+        ctx.drawImage(art.jeep_wheel,-25,-25,50,50);
+      }
       else { ellipse(0,0,24,24,'#263236'); ellipse(0,0,12,12,'#e5c292'); ellipse(12,0,4,4,'#6f797a'); }
       ctx.restore();
     }
-    ctx.rotate(chassisTilt-ang); ctx.translate(0,chassisLift+JEEP_BODY_Y);
+    ctx.translate(baseX,baseY); ctx.rotate(chassisTilt); ctx.scale(JEEP_DRAW,JEEP_DRAW);
+    ctx.translate(0,chassisLift+JEEP_BODY_Y);
     ctx.scale(JEEP_BODY_WIDTH,JEEP_BODY_HEIGHT);
     if(art.jeep_body_empty){
-      ctx.drawImage(art.jeep_body_empty,-91,-105,182,91);
+      const driver = !sw && ((mode === 'fall' || mode === 'out') && art.swiftee_drive_worried_grip || art.swiftee_drive_calm_grip);
+      ctx.drawImage(driver ? art.jeepDrivenBody : art.jeep_body_empty,-91,-105,182,91);
       if(!sw){
+        if(driver && seatedLegs.naturalWidth){
+          ctx.drawImage(seatedLegs,-15.5,-54,26,15.8);
+          // The near sill and gear lever cover the feet where they enter the footwell.
+          ctx.save();
+          ctx.clip(new Path2D('M -22 -42 H 7 L 9 -54.5 H 12.8 L 14 -42 H 22 V -36 H -22 Z'));
+          ctx.drawImage(art.jeep_body_empty,-91,-105,182,91);
+          ctx.restore();
+        }
         ctx.save(); ctx.beginPath(); ctx.rect(-45,-111,77,64); ctx.clip();
-        const driver = (mode === 'fall' || mode === 'out') && art.swiftee_drive_worried_grip || art.swiftee_drive_calm_grip;
-        if(driver) ctx.drawImage(driver,-29.4,-108,46.4,56);
-        else if(art.swiftee_driver) ctx.drawImage(art.swiftee_driver,-32,-107,56,56);
+        if(driver){
+          ctx.strokeStyle = '#353541'; ctx.lineWidth = 4.4; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(10,-63); ctx.lineTo(18,-63); ctx.stroke();
+          ctx.drawImage(driver,-20,-96,36.5,44);
+        }
+        else if(art.swiftee_driver) ctx.drawImage(art.swiftee_driver,-25,-96,45,45);
         ctx.restore();
       }
     } else {
@@ -1202,15 +1350,17 @@ function draw(){
     const [startX,startY] = fromChassis(x,y-11);
     const ground = viewRoad(position-PARCEL_DROP_OFFSET);
     ctx.save();
-    ctx.translate(lerp(startX,JX-PARCEL_DROP_OFFSET,t),lerp(startY,ground-15,t)-50*Math.sin(Math.PI*t));
+    /* 2026-12-07 «parcel girta hi nahi»: it fell, but drawn at the OLD small size it vanished into the corner -
+       it is now the size of the parcels on the (bigger) jeep, and arcs a little higher so the fall is seen */
+    ctx.translate(lerp(startX,JX-PARCEL_DROP_OFFSET,t),lerp(startY,ground-21,t)-75*Math.sin(Math.PI*t));
     if(!reducedMotion.matches) ctx.rotate(-2*Math.PI*t);
-    ctx.scale(1.35,1.35);
+    ctx.scale(2,2);
     parcel(0,11);
     ctx.restore();
   }
   if(!exit) drawCaveForeground(cam,caveMix);
   if(spray > .015){
-    const x = JX-51*JEEP_WHEEL_SCALE, y = rearRoad+1;
+    const x = ride.rearX-cam, y = viewRoad(ride.rearX)+1;
     ctx.save(); ctx.globalAlpha = spray;
     if(art.mud_splash){
       const sheet = art.mud_splash, cell = sheet.naturalWidth/4;
