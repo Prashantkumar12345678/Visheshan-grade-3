@@ -153,8 +153,8 @@ h1,h2,p{margin:0 0 .55em}h1{font-size:2em;line-height:1.25}
 /* 2026-12-07 «white white ajeeb sa hai, kuch aisa karo» (बिन्दु balloon word): white letters with a thick dark-brown
    outline, no white halo; the filled word is sunny yellow in the same outline, its line dark brown */
 #question{color:#fff !important;-webkit-text-stroke:.08em #3B2416;paint-order:stroke fill;text-shadow:0 .04em 0 #3B2416 !important;letter-spacing:.01em}
-#question .blank{border-bottom-color:#3B2416 !important}
-#question .blank.filled{color:#FFD23F !important;border-bottom-color:#3B2416 !important}
+#question .blank{border-bottom-color:#fff !important;filter:drop-shadow(0 .03em 0 #3B2416) drop-shadow(0 -.02em 0 #3B2416)} /* 2026-12-08: white dashes so the blank shows in the dark cave too */
+#question .blank.filled{color:#FFD23F !important;border-bottom-color:#fff !important}
 /* 2026-12-07 «Swiftee ko itna bada, is jagah par» (the box drawn on the cover): Swiftee waves big, bottom-left on the
    path; the walk-to-the-jeep sprite is the same size so nothing jumps when he starts walking */
 .title-wave{width:20%;left:3.2%;bottom:9.6%}
@@ -183,6 +183,22 @@ h1,h2,p{margin:0 0 .55em}h1{font-size:2em;line-height:1.25}
 .title-cover[data-stage=departing]{animation:title-clear 2.3s linear both}
 /* 2026-12-07 «ya text hata do»: the line under the jeep is not written any more (its VO still plays) */
 #message{ display:none !important; }
+/* 2026-12-08 «pehle question aaye, phir option; pehle question mein hand nudge; question aur answer bolte waqt
+   word-by-word highlight»: the options wait until the question has been read; the spoken word glows orange */
+#question .qw{transition:color .12s}
+#question .qw.say{color:#FF9F1C !important}
+#question .blank{transition:background .12s,box-shadow .12s;border-radius:.12em}
+#question .blank.say{background:rgba(255,210,63,.45);box-shadow:0 0 0 .08em rgba(255,210,63,.45)}
+#question .blank.filled.say{background:none;box-shadow:none;color:#FF9F1C !important}
+.options.opts-wait{visibility:hidden}
+.options.opts-in button{animation:opt-in .38s cubic-bezier(.3,1.5,.5,1) both}
+.options.opts-in button:nth-child(2){animation-delay:.12s}
+@keyframes opt-in{0%{opacity:0;transform:scale(.5)}100%{opacity:1;transform:scale(1)}}
+.gm-hand{position:absolute;width:clamp(44px,6cqw,88px);pointer-events:none;z-index:5;left:0;top:0;
+  filter:drop-shadow(0 .3em .5em rgba(0,0,0,.3));transition:left .55s ease-in-out,top .55s ease-in-out}
+.gm-hand[hidden]{display:none}
+.gm-hand.tap{animation:gm-tap .5s ease-in-out}
+@keyframes gm-tap{50%{transform:translateY(-.4em) scale(.92)}}
 </style>
 <main id="game" aria-label="स्विफ्टी की पहाड़ी डाक">
 <canvas width="1280" height="720" aria-label="पहाड़ी सड़क पर डाक जीप"></canvas>
@@ -205,6 +221,7 @@ h1,h2,p{margin:0 0 .55em}h1{font-size:2em;line-height:1.25}
     <p class="hint" id="hint" aria-live="polite"></p>
   </div>
   <div class="options" id="options" role="group" aria-labelledby="ask"></div>
+  <img class="gm-hand" id="gmHand" src="assets/Art/nudge_hand.svg" alt="" hidden>
 </section>
 <section class="title-cover" id="intro" aria-labelledby="title-heading"
          aria-description="जीप चलाइए और तीन घरों तक पार्सल पहुँचाइए। रास्ते में रुकावट आए, तो सही शब्द चुनिए। ढलान पर बहुत तेज़ चलाएँगे, तो पार्सल गिर जाएगा!">
@@ -373,12 +390,33 @@ function updateRide(dt, snap = false){
 
 /* ---------- voice: assets/Audio/vo_gm_<key>.ogg ---------- */
 const voQ = []; let voCur = null;
+/* 2026-12-08: onset (ms) of each shown word of the question / full sentence in its clip (faster-whisper word times,
+   first word at the voice start from silencedetect). In q<n> the blank is read as «कैसा/कैसी», so the blank lights then.
+   Re-measure if these clips are re-recorded. */
+const SAY_T = {
+  q1:[350,700,1080], full1:[330,760,1300],
+  q2:[320,920,1300,1800], full2:[340,900,1500,2100],
+  q3:[330,760,920,1180,1520,1700,2000], full3:[300,760,960,1380,1800,2000,2300],
+  q4:[340,840,1060,1400,1860,2120,2440], full4:[310,760,980,1280,1820,2100,2440]
+};
+function sayTrack(a, t){
+  const step = () => {
+    const words = [...$('question').querySelectorAll('.qw,.blank')];
+    if(voCur !== a){ words.forEach(w => w.classList.remove('say')); return; }
+    const ms = a.currentTime*1000 + 40;
+    let k = -1; t.forEach((v, i) => { if(ms >= v) k = i; });
+    words.forEach((w, i) => w.classList.toggle('say', i === k));
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 function voNext(){
   if(voCur || !voQ.length) return;
   const it = voQ.shift(), a = new Audio('assets/Audio/vo_gm_' + it.key + '.ogg');
   voCur = a;
   const done = () => { if(voCur !== a) return; voCur = null; if(it.cb) it.cb(); voNext(); };
   a.onended = done; a.onerror = done; a.play().catch(done);
+  if(SAY_T[it.key]) sayTrack(a, SAY_T[it.key]);
 }
 function voStop(){ voQ.length = 0; if(voCur){ voCur.onended = voCur.onerror = null; voCur.pause(); voCur = null; } }
 function say(key, cb, queue){ if(!queue) voStop(); voQ.push({key, cb}); voNext(); }
@@ -533,7 +571,8 @@ function arrive(e){
 }
 function renderQ(e, word){
   const [a, b] = e.sentence.split('___');
-  $('question').innerHTML = a + '<span class="blank' + (word ? ' filled' : '') + '">' + (word || '') + '</span>' + b;
+  const ws = x => x.trim().split(/\s+/).filter(Boolean).map(w => '<span class="qw">' + w + '</span>').join(' ');
+  $('question').innerHTML = ws(a) + ' <span class="blank' + (word ? ' filled' : '') + '">' + (word || '') + '</span> ' + ws(b);
 }
 function openQ(){
   const e = events[ev];
@@ -543,13 +582,40 @@ function openQ(){
   $('options').replaceChildren(...e.words.map(word => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = word; b.onclick = () => pick(b, word); return b;
   }));
+  $('options').className = 'options opts-wait'; handStop();
   $('qwrap').hidden = false; sfx('question', .45);
-  const here = ev;
-  setTimeout(() => { if(mode === 'ask' && ev === here && !solved[here]) say('q' + e.q); }, 450);
+  const here = ev, live = () => mode === 'ask' && ev === here && !solved[here];
+  let shown = false;
+  const showOpts = () => {                     // the options come after the question has been read
+    if(shown || !live()) return; shown = true;
+    $('options').className = 'options opts-in';
+    if(e.q === 1) setTimeout(() => { if(live() && !tries) handStart(); }, 500);   // the hand: first question only
+  };
+  setTimeout(() => { if(live()) say('q' + e.q, showOpts); }, 450);
+  setTimeout(showOpts, 9000);                  // never stuck if the clip does not play
+}
+/* the hand taps one option, then the other, until the child taps an option */
+let handTok = 0;
+function handStop(){ handTok++; $('gmHand').hidden = true; $('gmHand').classList.remove('tap'); }
+function handStart(){
+  const tok = ++handTok, h = $('gmHand'), box = $('qwrap').getBoundingClientRect();
+  let i = 0;
+  const go = () => {
+    if(tok !== handTok || mode !== 'ask') return;
+    const bs = [...$('options').children]; if(!bs.length) return;
+    const r = bs[i % bs.length].getBoundingClientRect(), hw = h.getBoundingClientRect().width || 60;
+    h.style.left = (r.left - box.left + r.width*.55 - hw*.38) + 'px';
+    h.style.top = (r.top - box.top + r.height*.55) + 'px';
+    h.hidden = false; h.classList.remove('tap');
+    setTimeout(() => { if(tok === handTok){ void h.offsetWidth; h.classList.add('tap'); } }, 600);
+    i++; setTimeout(go, 1400);
+  };
+  go();
 }
 function pick(btn, word){
   const e = events[ev], n = e.q, all = [...$('options').children];
   if(mode !== 'ask' || solved[ev] || btn.disabled) return;
+  handStop();
   if(word !== e.answer){
     sfx('wrong', .55);
     tries++;
@@ -574,7 +640,7 @@ function pick(btn, word){
 function closeQ(){
   if(closing || mode !== 'ask' || !solved[ev]) return;
   closing = true;
-  $('qwrap').hidden = true;
+  $('qwrap').hidden = true; handStop();
   const e = events[ev];
   if(e.kind === 'tree') sfx('tree', .77);
   if(e.kind === 'mud') sfx('mud_exit', .75);
@@ -804,7 +870,7 @@ function drive(dt){
   if(tooFast){
     over += dt;
     /* the line's speech ends at ~2.5 s (the clip has ~1 s of silence after it), so the next beat follows the speech */
-    const warn = (n) => { warnN = n; warnDone = 0; warnEnd = clock + 2.6; sfx('fast', .45);
+    const warn = (n) => { warnN = n; warnDone = 0; warnEnd = clock + 3.6; sfx('fast', .45);
       setMsg('धीरे चलिए • ब्रेक लगाइए', 'slow', () => { warnDone = n; }); };
     const ended = warnDone === warnN || clock > warnEnd;
     if(warnN === 0) warn(1);

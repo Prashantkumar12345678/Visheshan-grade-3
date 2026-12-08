@@ -426,12 +426,12 @@ Patient helping voice, a small clue.
 Voice: a warm, friendly young Indian woman (Hindi teacher for 6-8 year olds), clear standard Hindi pronunciation, «आप» register, smiling tone, natural pace (a little slower than normal speech), short pauses at commas and full stops, no background music, no echo. Studio-clean mono WAV, 24 kHz.
 ```
 
-### 42. `vo_landing.ogg` — हेलो दोस्त! मैं हूँ स्विफ्टी। आज हम विशेषता बताने वाले शब्द पहचानेंगे।
+### 42. `vo_landing.ogg` — नमस्ते दोस्त! मैं हूँ स्विफ्टी। आज हम विशेषता बताने वाले शब्द पहचानेंगे।
 - **Kahan:** Landing  ·  **Folder:** `HI03H05_L02_S03/assets/Audio/`
 - **Note:** PLACEHOLDER — record
 
 ```
-Say exactly (Hindi): «हेलो दोस्त! मैं हूँ स्विफ्टी। आज हम विशेषता बताने वाले शब्द पहचानेंगे।»
+Say exactly (Hindi): «नमस्ते दोस्त! मैं हूँ स्विफ्टी। आज हम विशेषता बताने वाले शब्द पहचानेंगे।»
 Excited, welcoming greeting - Swiftee introduces the lesson.
 Voice: a warm, friendly young Indian woman (Hindi teacher for 6-8 year olds), clear standard Hindi pronunciation, «आप» register, smiling tone, natural pace (a little slower than normal speech), short pauses at commas and full stops, no background music, no echo. Studio-clean mono WAV, 24 kHz.
 ```

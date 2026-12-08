@@ -5897,6 +5897,55 @@ body:has(#stage.vh-jeep) #devBanner{ display:none; }
 .st-spark{ position:absolute; top:-6px; color:#FFC21A; font-size:22px; pointer-events:none; animation:stSpark 1.1s ease-out both; }
 @keyframes stSpark{ 0%{ opacity:0; transform:translateY(10px) scale(.4); } 30%{ opacity:1; } 100%{ opacity:0; transform:translateY(-34px) scale(1.1) rotate(40deg); } }
 
+/* 2026-12-08 «kuch alignment upar kuch neeche» (T2): a found word (box) and its linked noun sat higher than the plain
+   words. The G3/P1 one-baseline rule now holds for every WORD_HUNT screen (T2, T3 too). */
+#stage.vh-sky .slide-host > .wh-stage .wh-line{ align-items:center; }
+#stage.vh-sky .slide-host > .wh-stage .wh-w{ justify-content:center; }
+.tut-content .wh-has-scene .wh-line{ align-items:center; }
+.tut-content .wh-has-scene .wh-w{ justify-content:center; }
+/* T1 «highlight par words ek dusre ke upar overlap»: the spoken word only changes colour, no zoom */
+.vl-tap .vl-line .vl-w-on{ transform:none; }
+/* 2026-12-08 «ye overlap kar raha hai» (T2): the found word's box and its noun's grey box touched (12px gap), and
+   the spoken word grew 1.1x into its neighbour. Wider word gap; the spoken word only turns orange. */
+#stage.vh-sky .slide-host > .wh-stage .wh-line{ column-gap:26px; }
+.tut-content .wh-has-scene .wh-line{ column-gap:26px; }
+.wh-w.wh-saying .wh-txt, .wh-w.is-reading .wh-txt,
+.tut-content .wh-has-scene .wh-w.wh-saying .wh-txt, .tut-content .wh-has-scene .wh-w.is-reading .wh-txt{ transform:none; }
+.wh-w.is-reading{ transform:none; }
+/* 2026-12-08 «word box ki matra box ko overlap kar rahi hai» (T3 मीठे): room above and below the word inside its box,
+   so ी / े / ़ / ु stay inside the border */
+#stage.vh-sky .slide-host > .wh-stage .wh-txt, .tut-content .wh-has-scene .wh-txt{ line-height:1.5; }
+#stage.vh-sky .slide-host > .wh-stage .wh-w, .tut-content .wh-has-scene .wh-w{ padding:4px 14px; }
+/* 2026-12-08 «G slide mein neeche ek second ke liye next button aata hai»: on the screens that move on by themselves
+   the engine's «#navBtn.nav-btn.active{visibility:visible}» outranked «body.auto-next #navBtn{visibility:hidden}», so
+   the button flashed for ~0.5s before the jump. Hidden for real now (the 5.2s fail-safe still removes auto-next). */
+body.auto-next #navBtn.nav-btn, body.auto-next #navBtn.nav-btn.active{ visibility:hidden !important; opacity:0 !important; pointer-events:none !important; }
+/* T1D rule: रंग / आकार / स्वाद / गुण light orange as they are said (2026-12-08) */
+.vl-rule .vl-rw{ font-weight:inherit; color:inherit; transition:color .2s; }
+.vl-rule .vl-rw.vl-w-keep{ color:#FF8A00; }
+/* 2026-12-08 G1/G2 «cards ka outline gray» + «galat tap par card jaake wapas kyun aata hai, apni position par rahe»:
+   removing the shake class used to restart the card's pop-in entry (vhPop), so a wrong card shrank, slid and grew
+   back. Once shaken (.wc-in) a card has no entry animation any more; it only shakes in place. */
+.wc-card, .wc-c0, .wc-c1, .wc-c2{ border-color:#C9CFD8; }
+.wc-card.wc-in{ animation:none; }
+.wc-card.wc-in.wc-shake{ animation:vhShake .48s ease; }
+/* 2026-12-08 G4 «right wala text bhi left ke jitna ho»: the picture names are as big as the describing words */
+.mx-noun .mx-lbl, #stage.vh-sky .mx-noun .mx-lbl{ font-size:42px; }
+.mx-card.mx-noun.is-reading{ border-color:#FF8A00; }
+/* P2/P3 read-out: one word orange at a time (2026-12-08) */
+.st-sentence .st-w{ transition:color .15s; }
+.st-sentence .st-w.st-say{ color:#FF8A00; }
+/* 2026-12-08 «neela box 16:9 chahiye»: the T1–T3 frame was 1145x639 (1.791); now exactly 16:9 at its width */
+.tut-card{ flex:0 0 auto; aspect-ratio:16 / 9; height:auto; min-height:0; }
+/* 2026-12-08 «16:9 responsive ho blue box aur title box»: the cover frame was 1220x640 (1.906); now 1138x640 = 16:9.
+   Both frames live in the 1280x720 stage, which the engine scales to every screen, so they stay 16:9 at any size. */
+.hi03-cover .sg-card, #startGate.vh-lesson-cover .sg-card{ width:1138px !important; height:640px !important; }
+
+/* P2/P3: bigger option boxes */
+.st-opts{ gap:26px; margin-top:14px; }
+.st-opt{ min-width:200px; height:104px; padding:0 38px; border-radius:18px; }
+.st-opt .st-word, .st-word{ font-size:46px; }
+
 /* == TRAIN STYLES :: END == */
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_meadow.webp?v=88e28aa76bf9"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_laal.webp?v=88e28aa76bf9"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_bada.webp?v=88e28aa76bf9"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_meetha.webp?v=88e28aa76bf9"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_sundar.webp?v=88e28aa76bf9"><style id="swcKitCss">
@@ -6459,7 +6508,7 @@ body:has(#stage.vh-jeep) #devBanner{ display:none; }
    "vo_g8_correct": "शाबाश! पेड़ पर हरा तोता बैठा है।",
    "vo_cel_prompt": "बहुत बढ़िया, दोस्त! आपने विशेषता बताने वाले शब्द पहचानना सीख लिया!",
    "vo_game_prompt": "चलिए, Swiftee की जीप चलाइए! हर पड़ाव पर विशेषता बताने वाला शब्द चुनिए और तीनों पार्सल पहुँचाइए।",
-   "vo_landing": "हेलो दोस्त! मैं हूँ स्विफ्टी। आज हम विशेषता बताने वाले शब्द पहचानेंगे।",
+   "vo_landing": "नमस्ते दोस्त! मैं हूँ स्विफ्टी। आज हम विशेषता बताने वाले शब्द पहचानेंगे।",
    "vo_try_again": "एक बार फिर सुनिए।",
    "vo_pt_tutorial": "चलिए, शुरू करें!",
    "vo_g4_demo": "देखिए! बड़ा हाथी।",
@@ -6522,22 +6571,44 @@ body:has(#stage.vh-jeep) #devBanner{ display:none; }
     "lines": [
      {
       "adj": "बड़ा",
-      "audio": "vo_t1_l1"
+      "audio": "vo_t1_l1",
+      "t": [
+       340,
+       1448
+      ]
      },
      {
       "adj": "भारी",
-      "audio": "vo_t1_l2"
+      "audio": "vo_t1_l2",
+      "t": [
+       320,
+       1584
+      ]
      },
      {
       "adj": "भूरा",
-      "audio": "vo_t1_l3"
+      "audio": "vo_t1_l3",
+      "t": [
+       340,
+       1582
+      ]
      },
      {
       "adj": "ताकतवर",
-      "audio": "vo_t1_l4"
+      "audio": "vo_t1_l4",
+      "t": [
+       326,
+       1542
+      ]
      }
     ],
     "close_audio": "vo_t1_close",
+    "close_t": [
+     332,
+     1155,
+     2094,
+     3133
+    ],
     "no_heading": true
    }
   },
@@ -6558,22 +6629,44 @@ body:has(#stage.vh-jeep) #devBanner{ display:none; }
     "lines": [
      {
       "adj": "पीला",
-      "audio": "vo_t1b_l1"
+      "audio": "vo_t1b_l1",
+      "t": [
+       340,
+       1263
+      ]
      },
      {
       "adj": "मीठा",
-      "audio": "vo_t1b_l2"
+      "audio": "vo_t1b_l2",
+      "t": [
+       313,
+       1501
+      ]
      },
      {
       "adj": "रसीला",
-      "audio": "vo_t1b_l3"
+      "audio": "vo_t1b_l3",
+      "t": [
+       351,
+       1835
+      ]
      },
      {
       "adj": "पका",
-      "audio": "vo_t1b_l4"
+      "audio": "vo_t1b_l4",
+      "t": [
+       334,
+       1223
+      ]
      }
     ],
     "close_audio": "vo_t1b_close",
+    "close_t": [
+     314,
+     1246,
+     2378,
+     3701
+    ],
     "no_heading": true
    }
   },
@@ -6594,22 +6687,44 @@ body:has(#stage.vh-jeep) #devBanner{ display:none; }
     "lines": [
      {
       "adj": "लाल",
-      "audio": "vo_t1c_l1"
+      "audio": "vo_t1c_l1",
+      "t": [
+       342,
+       1358
+      ]
      },
      {
       "adj": "गोल",
-      "audio": "vo_t1c_l2"
+      "audio": "vo_t1c_l2",
+      "t": [
+       336,
+       1355
+      ]
      },
      {
       "adj": "मीठा",
-      "audio": "vo_t1c_l3"
+      "audio": "vo_t1c_l3",
+      "t": [
+       316,
+       1953
+      ]
      },
      {
       "adj": "रसीला",
-      "audio": "vo_t1c_l4"
+      "audio": "vo_t1c_l4",
+      "t": [
+       327,
+       1462
+      ]
      }
     ],
     "close_audio": "vo_t1c_close",
+    "close_t": [
+     353,
+     1235,
+     2207,
+     3210
+    ],
     "no_heading": true
    }
   },
@@ -6631,24 +6746,64 @@ body:has(#stage.vh-jeep) #devBanner{ display:none; }
     "lines": [
      {
       "adj": "पीला",
-      "audio": "vo_t1d_l1"
+      "audio": "vo_t1d_l1",
+      "t": [
+       363,
+       1207
+      ]
      },
      {
       "adj": "सुंदर",
-      "audio": "vo_t1d_l2"
+      "audio": "vo_t1d_l2",
+      "t": [
+       369,
+       1413
+      ]
      },
      {
       "adj": "खिला",
-      "audio": "vo_t1d_l3"
+      "audio": "vo_t1d_l3",
+      "t": [
+       328,
+       1230
+      ]
      },
      {
       "adj": "ताज़ा",
-      "audio": "vo_t1d_l4"
+      "audio": "vo_t1d_l4",
+      "t": [
+       402,
+       1208
+      ]
      }
     ],
     "close_audio": "vo_t1d_close",
     "rule": "रंग, आकार, स्वाद या गुण बताने वाले शब्द विशेषण कहलाते हैं।",
     "rule_audio": "vo_t1_rule",
+    "close_t": [
+     319,
+     1176,
+     2318,
+     3332
+    ],
+    "rule_hl": [
+     [
+      "रंग",
+      2960
+     ],
+     [
+      "आकार",
+      3800
+     ],
+     [
+      "स्वाद",
+      4780
+     ],
+     [
+      "गुण",
+      5970
+     ]
+    ],
     "no_heading": true
    }
   },
@@ -7116,7 +7271,23 @@ body:has(#stage.vh-jeep) #devBanner{ display:none; }
       "audio": "vo_name_udna",
       "sentence_audio": "vo_sent_g7_udna"
      }
-    ]
+    ],
+    "sent_t": {
+     "vo_g7_correct": [
+      1964,
+      2481,
+      3076,
+      3400,
+      3723
+     ],
+     "vo_sent_g7_kaale": [
+      338,
+      778,
+      1256,
+      1540,
+      1825
+     ]
+    }
    }
   },
   {
@@ -7161,7 +7332,25 @@ body:has(#stage.vh-jeep) #devBanner{ display:none; }
       "audio": "vo_name_hara",
       "sentence_audio": "vo_sent_g8_hara"
      }
-    ]
+    ],
+    "sent_t": {
+     "vo_g8_correct": [
+      1826,
+      2238,
+      2501,
+      2895,
+      3169,
+      3443
+     ],
+     "vo_sent_g8_hara": [
+      352,
+      715,
+      988,
+      1430,
+      1676,
+      1987
+     ]
+    }
    }
   },
   {
@@ -7296,9 +7485,9 @@ body:has(#stage.vh-jeep) #devBanner{ display:none; }
    }
   },
   "track": {
-   "bits": "00000000001100001111000111000001110000111100011111000000000000000000000000011111000001111100000000011100000001100011000111111111001110011100000011000000000111000000111111111111100000000110000000011110000000000000000",
+   "bits": "0000000000000110000011000001111110000011111111111110000110000111000000000000000000000111110000011111000000000001100000000011000110001110011110011110011000001110000000011000000001111001111110000110000000111111100000000000000000",
    "step_ms": 25,
-   "ms": 5400
+   "ms": 5664
   }
  }
 }</script>
@@ -7714,7 +7903,7 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "0d09384fc34a";
+var __AUDIO_V = "6c019e4c3464";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
@@ -20662,7 +20851,10 @@ if(document.fonts && document.fonts.load){
         const sp = document.createElement("span");
         sp.className = "wh-w";
         sp.dataset.i = String(i);
-        sp.innerHTML = '<span class="ink-box"><span class="wh-txt ink-glyph">' + t.w + "</span></span>" +
+        /* 2026-12-08 «kuch alignment upar kuch neeche»: no ink-glyph here - the engine's ink fit shrank and shifted
+           each word on its OWN ink (each .ink-box holds one word, so it never saw the row): पास/लाल/है। came out
+           40px and up to 14px off the others. Plain text in one font size shares one baseline. */
+        sp.innerHTML = '<span class="ink-box"><span class="wh-txt">' + t.w + "</span></span>" +
                        (t.cat ? '<span class="wh-cat wh-cat-off">' + t.cat + "</span>" : "");
         line.appendChild(sp);
         chips[i] = sp;
@@ -21037,7 +21229,11 @@ if(document.fonts && document.fonts.load){
       });
       row.appendChild(colL); row.appendChild(pic); row.appendChild(colR); wrap.appendChild(row);
       const rule = document.createElement("div"); rule.className = "vl-rule vl-hidden";
-      rule.innerHTML = "<span>" + (d.rule || "") + "</span>";
+      /* 2026-12-08 «jab रंग, आकार, स्वाद, गुण bola tab ye word highlight ho»: those words are their own spans, lit at
+         their measured onsets in the rule clip (data.rule_hl = [[word, ms], ...]) and kept orange */
+      let ruleHtml = d.rule || "";
+      (d.rule_hl || []).forEach(([w], i) => { ruleHtml = ruleHtml.replace(w, '<b class="vl-rw" data-i="' + i + '">' + w + "</b>"); });
+      rule.innerHTML = "<span>" + ruleHtml + "</span>";
       if(d.rule) wrap.appendChild(rule);
       host.appendChild(wrap);
 
@@ -21070,17 +21266,20 @@ if(document.fonts && document.fonts.load){
            the words' letters (speech ~ first 85% of the clip). */
         let hlT = [];
         const hlOff = ()=>{ hlT.forEach(clearTimeout); hlT = []; wrap.querySelectorAll(".vl-w-on").forEach(n => n.classList.remove("vl-w-on")); };
-        const karaoke = (src, els, part)=>{
+        /* 2026-12-08 «word pehle highlight hota hai, bolta baad mein»: the studio clips open with ~.3s of breath, so
+           the highlight now follows each clip's measured speech span (line.t = [start, end] ms, from _tools/vo_marks.py) */
+        const karaoke = (src, els, part, tm)=>{
           hlOff();
           hlT.push(setTimeout(()=>{
             if(!live()) return;
             const ms = (typeof _curVoMs === "number" && _curVoMs) || (typeof _clipMs === "function" ? _clipMs(src) : 1500);
-            const span = ms * (part || .85), tot = els.reduce((a, e)=> a + e.textContent.length + 2, 0);
-            let t = 0;
+            const span = tm ? tm[1] - tm[0] : ms * (part || .85), tot = els.reduce((a, e)=> a + e.textContent.length + 2, 0);
+            let t = tm ? tm[0] : 0;
+            const t0 = t;
             els.forEach(e => { hlT.push(setTimeout(()=>{ if(!live()) return;
               wrap.querySelectorAll(".vl-w-on").forEach(n => n.classList.remove("vl-w-on")); e.classList.add("vl-w-on"); }, t));
               t += span * (e.textContent.length + 2) / tot; });
-            hlT.push(setTimeout(()=>{ if(live()) wrap.querySelectorAll(".vl-w-on").forEach(n => n.classList.remove("vl-w-on")); }, span + 150));
+            hlT.push(setTimeout(()=>{ if(live()) wrap.querySelectorAll(".vl-w-on").forEach(n => n.classList.remove("vl-w-on")); }, t0 + span + 150));
           }, 60));
         };
         const next = ()=>{
@@ -21090,7 +21289,7 @@ if(document.fonts && document.fonts.load){
             lines[k].classList.remove("vl-hidden");
             if(typeof sfxPopSoft === "function") sfxPopSoft();
             const src = clip(d.lines[k].audio);
-            karaoke(src, [...lines[k].querySelectorAll(".vl-adj, .vl-noun")]);
+            karaoke(src, [...lines[k].querySelectorAll(".vl-adj, .vl-noun")], 0, d.lines[k].t);
             say(src, ()=>{ hlOff(); setTimeout(next, 350); });
             return;
           }
@@ -21103,6 +21302,11 @@ if(document.fonts && document.fonts.load){
           hlT.push(setTimeout(()=>{
             if(!live()) return;
             const ms = (typeof _curVoMs === "number" && _curVoMs) || (typeof _clipMs === "function" ? _clipMs(csrc) : 4000);
+            /* each word lights at its measured onset in the clip (close_t, from _tools/vo_marks.py) */
+            if(Array.isArray(d.close_t) && d.close_t.length === adjs.length){
+              adjs.forEach((e, i) => hlT.push(setTimeout(()=>{ if(live()) e.classList.add("vl-w-keep"); }, Math.max(0, d.close_t[i] - 40))));
+              return;
+            }
             const span = ms * .42, tot = adjs.reduce((a, e)=> a + e.textContent.length + 2, 0);
             let t = 0;
             adjs.forEach(e => { hlT.push(setTimeout(()=>{ if(live()) e.classList.add("vl-w-keep"); }, t));
@@ -21114,7 +21318,9 @@ if(document.fonts && document.fonts.load){
             if(!d.rule){ setTimeout(finish, 300); return; }
             rule.classList.remove("vl-hidden"); rule.classList.add("is-on");
             if(typeof sfxSparkle === "function") sfxSparkle();
-            say(clip(d.rule_audio), ()=> setTimeout(finish, 300));
+            (d.rule_hl || []).forEach(([, ms], i) => hlT.push(setTimeout(()=>{ if(!live()) return;
+              const w = rule.querySelector('.vl-rw[data-i="' + i + '"]'); if(w) w.classList.add("vl-w-keep"); }, 60 + Math.max(0, ms - 40))));
+            say(clip(d.rule_audio), ()=>{ rule.querySelectorAll(".vl-rw").forEach(w => w.classList.add("vl-w-keep")); setTimeout(finish, 300); });
           });
         };
         setTimeout(next, 250);
@@ -21237,14 +21443,31 @@ if(document.fonts && document.fonts.load){
         shake: (el, r)=> { shake(el); shake(r); },
         hint2: (el, r, done)=>{
           el.classList.add("is-reading");
-          say(clip(dataL(el).hint2) || A(slide, "hint2"), ()=>{ el.classList.remove("is-reading"); done(); });
+          /* 2026-12-08 «second hint mein (इनमें से कौन सी चीज़ गरम है?) right wale options bole aur highlight hon, ek ek
+             karke, jo bache hon»: after the question every picture not yet joined is named in turn, lit while it is said */
+          say(clip(dataL(el).hint2) || A(slide, "hint2"), ()=>{
+            el.classList.remove("is-reading");
+            const left = rights.filter(x => !x.classList.contains("is-matched"));
+            let n = 0;
+            const next = ()=>{
+              rights.forEach(x => x.classList.remove("is-reading"));
+              if(!live()) return;
+              if(n >= left.length){ done(); return; }
+              const c = left[n++]; c.classList.add("is-reading");
+              const src = clip(dataR(c).audio);
+              if(src) say(src, ()=> setTimeout(next, 250)); else setTimeout(next, 700);
+            };
+            setTimeout(next, 250);
+          });
         },
         reveal: (el, r, done)=>{
           revealFor = el;
           const ans = rightOf(el.dataset.key);
           lefts.concat(rights).forEach(x => x.classList.toggle("is-frozen", x !== el && x !== ans && !x.classList.contains("is-matched")));
           el.classList.add("mx-glow"); ans.classList.add("mx-glow");
-          revealHand(ans, slide);
+          /* 2026-12-08 «G4 matching mein hand animation aana chahiye hint 3 ke baad»: the hand DRAWS the join - from the
+             word's dot to its picture, the line following it - and repeats until the child joins them (like the demo) */
+          if(d.hint3_hand === false) revealHand(ans, slide); else hintDrag(el, ans);
           say(clip(dataL(el).reveal) || A(slide, "hint3"), done);
         },
         idle: ()=> pulseIdle(L)
@@ -21257,7 +21480,7 @@ if(document.fonts && document.fonts.load){
         el.classList.remove("mx-glow", "is-linking"); r.classList.remove("mx-glow", "is-hover");
         kPlay("sfx_k_join", .65);
         if(typeof confettiCannon === "function") confettiCannon();
-        if(then) setTimeout(then, 260);
+        if(then) setTimeout(()=>{ if(live()) then(); }, 260);   /* not on the next screen (2026-12-08) */
       };
 
       function attempt(el, r){
@@ -21282,7 +21505,7 @@ if(document.fonts && document.fonts.load){
                 first_try: state.attempts === 0, attempts: state.attempts + 1, latency_ms: Date.now() - state.slideStart });
               const fin = ()=> setTimeout(()=> navOn(slide, ()=> completeSlide(state.attempts === 0)), 500);
               kPlay("sfx_k_fanfare", .55);
-              setTimeout(()=>{ if(A(slide, "done")) sayLocked(host, A(slide, "done"), fin); else fin(); }, 900);
+              setTimeout(()=>{ if(!live()) return; if(A(slide, "done")) sayLocked(host, A(slide, "done"), fin); else fin(); }, 900);
             };
             if(said) sayLocked(host, said, after);
             else sayLocked(host, clip(dataL(el).audio), ()=> sayLocked(host, clip(dataR(r).audio), after));
@@ -21343,6 +21566,53 @@ if(document.fonts && document.fonts.load){
           window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
         });
       });
+
+      /* Hint 3 hand: word dot -> picture dot, the rubber line drawn behind it, again every ~1s pause, while this
+         word is still the one being guided; any touch on a card stops it */
+      let hdTok = 0;
+      const hintDragStop = ()=>{ hdTok++; const nh = $("nudgeHand");
+        if(nh){ nh.getAnimations().forEach(a => a.cancel()); nh.classList.remove("show", "mx-demo-hand"); }
+        host.querySelectorAll(".mx-hintrub").forEach(x => x.remove()); };
+      const hintDrag = (el, r)=>{
+        hintDragStop(); const tok = hdTok, nh = $("nudgeHand");
+        if(!nh || typeof stopNudge !== "function") { revealHand(r, slide); }
+        if(typeof stopNudge === "function") stopNudge();
+        if(!nh) return;
+        const ok = ()=> tok === hdTok && live() && revealFor === el && !el.classList.contains("is-matched");
+        const ss = document.querySelector(".slide-stage").getBoundingClientRect();
+        const sc = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scale")) || 1;
+        const at = (e2)=>{ const q = e2.getBoundingClientRect(), isL = e2.classList.contains("mx-word");
+          return { left: ((isL ? q.right : q.left) - ss.left) / sc - 96 * .42, top: ((q.top + q.bottom) / 2 - ss.top) / sc - 8 }; };
+        const DUR = 1500;
+        const loop = ()=>{
+          if(!ok()){ if(tok === hdTok) hintDragStop(); return; }
+          const A0 = at(el), B0 = at(r), a = dot(el), b = dot(r);
+          nh.style.left = A0.left + "px"; nh.style.top = A0.top + "px";
+          nh.classList.add("show", "mx-demo-hand");
+          const rub = mkLine("mx-rubber"); rub.classList.add("mx-hintrub"); setLine(rub, a, a);
+          setTimeout(()=>{
+            if(!ok()){ rub.remove(); if(tok === hdTok) hintDragStop(); return; }
+            nh.animate([{ left: A0.left + "px", top: A0.top + "px" }, { left: B0.left + "px", top: B0.top + "px" }],
+                       { duration: DUR, easing: "cubic-bezier(.45,.02,.35,1)", fill: "forwards" });
+            const t0 = performance.now(), ease = (t)=> t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+            const step = (now)=>{
+              if(!ok()){ rub.remove(); if(tok === hdTok) hintDragStop(); return; }
+              const t = Math.min(1, (now - t0) / DUR), e = ease(t);
+              setLine(rub, a, { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e });
+              if(t < 1) requestAnimationFrame(step);
+              else setTimeout(()=>{ rub.remove(); nh.getAnimations().forEach(x => x.cancel()); nh.classList.remove("show");
+                setTimeout(loop, 700); }, 600);
+            };
+            requestAnimationFrame(step);
+          }, 400);
+        };
+        loop();
+      };
+      host.addEventListener("pointerdown", ()=>{ if(!(hdTok && revealFor)) return; hintDragStop();
+        /* still not joined after a few quiet seconds: the hand shows it again */
+        const g = revealFor, t = hdTok;
+        setTimeout(()=>{ if(live() && revealFor === g && hdTok === t && !host.querySelector(".is-linking") && !isPlaying)
+          hintDrag(g, rightOf(g.dataset.key)); }, 4000); }, true);
 
       /* worked example: the hand starts on the plug dot and travels to the socket, the line drawing behind it */
       const runDemo = (next)=>{
@@ -21422,8 +21692,10 @@ if(document.fonts && document.fonts.load){
       const d = slide.data, mine = state.idx, live = ()=> state.idx === mine;
       const stage = document.createElement("div"); stage.className = "st-stage";
       stage.innerHTML = '<div class="st-scene">' + imgOrEmoji(d.scene_img, d.scene_emoji, "st-img", "st-emoji") + "</div>" +
-        '<div class="st-sentence"><span class="st-txt">' + (d.sentence_pre || "").trim() + '</span><span class="st-blank"><span class="st-fill"></span></span><span class="st-txt">' +
-        (d.sentence_post || "").trim() + "</span></div>" + '<div class="st-opts"></div>';
+        /* each word its own span so the read-out can light them one at a time (2026-12-08) */
+        '<div class="st-sentence"><span class="st-txt">' + (d.sentence_pre || "").trim().split(/\s+/).filter(Boolean).map(w => '<span class="st-w">' + w + "</span>").join(" ") +
+        '</span><span class="st-blank"><span class="st-fill"></span></span><span class="st-txt">' +
+        (d.sentence_post || "").trim().split(/\s+/).filter(Boolean).map(w => '<span class="st-w">' + w + "</span>").join(" ") + "</span></div>" + '<div class="st-opts"></div>';
       host.appendChild(stage);
       const row = stage.querySelector(".st-opts"), blank = stage.querySelector(".st-blank"), fill = stage.querySelector(".st-fill");
       const list = d.options.slice();
@@ -21477,10 +21749,19 @@ if(document.fonts && document.fonts.load){
         const sent = stage.querySelector(".st-sentence");
         /* ONE line (2026-12-04 «VO bahut extra»): «शाबाश! आसमान में काले बादल हैं।» already says the sentence, so it is
            not read twice; after the Hint-3 help only the sentence, no praise */
+        /* 2026-12-08 «pura sentence orange nahi; sentence bola jaaye to ek ek word highlight ho»: the word being said
+           turns orange, then the next (onsets measured per clip by _tools/vo_marks.py into data.sent_t) */
         setTimeout(()=>{
-          sent.classList.add("st-reading");
+          const lineId = revealed ? list[i].sentence_audio : ((slide.audio && slide.audio.correct) || list[i].sentence_audio);
           const line = revealed ? clip(list[i].sentence_audio) : (A(slide, "correct") || clip(list[i].sentence_audio));
-          say(line, ()=>{ sent.classList.remove("st-reading"); setTimeout(unlock, 300); });
+          const ws = [...sent.querySelectorAll(".st-txt")[0].querySelectorAll(".st-w"), fill, ...sent.querySelectorAll(".st-txt")[1].querySelectorAll(".st-w")];
+          const tm = d.sent_t && d.sent_t[lineId];
+          const T = [];
+          const off = ()=>{ T.forEach(clearTimeout); ws.forEach(w => w.classList.remove("st-say")); };
+          if(Array.isArray(tm) && tm.length === ws.length){
+            ws.forEach((w, k) => T.push(setTimeout(()=>{ if(!live()) return; ws.forEach(x => x.classList.remove("st-say")); w.classList.add("st-say"); }, 60 + Math.max(0, tm[k] - 40))));
+          } else sent.classList.add("st-reading");
+          say(line, ()=>{ off(); sent.classList.remove("st-reading"); setTimeout(unlock, 300); });
         }, 350);
       });
       /* the prompt first, then the cards pop in one by one */
@@ -21518,7 +21799,7 @@ if(document.fonts && document.fonts.load){
       state.ownsAudio = true; setNavActive(false);
       state.replayAudio = ()=> say(A(slide, "prompt"), ()=>{});
       let revealed = false, done = false;
-      const shake = (el)=>{ el.classList.remove("wc-shake"); void el.offsetWidth; el.classList.add("wc-shake");
+      const shake = (el)=>{ el.classList.add("wc-in"); el.classList.remove("wc-shake"); void el.offsetWidth; el.classList.add("wc-shake");
                             setTimeout(()=> el.classList.remove("wc-shake"), 520); };
       const hints = makeHints(slide, {
         host: host,
@@ -21647,6 +21928,15 @@ if(document.fonts && document.fonts.load){
       return r;
     };
  }), 0);
+  /* 2026-12-08 «next slide pe jaata hai, pichhli VO chalti rehti hai»: stopAudio() cuts the clip, but say()'s 9 s
+     safety timer then ran the rest of the old screen's chain (T2/T3's demo lines and summary were heard on G1, G2, P2;
+     G3's sentence on G4). The engine's own screens start a new voice epoch on mount, which drops such stale
+     callbacks; these screens never did. Now every one of them does, before it builds. */
+  setTimeout(()=> ["VISH_LIST", "WORD_CARDS", "WORD_HUNT", "ADJ_MATCH", "SENTENCE_COMPLETE", "SENTENCE_TAP", "JEEP_GAME"].forEach(name => {
+    const M = SlideModules[name]; if(!M || M.__vhEpoch) return; M.__vhEpoch = true;
+    const m0 = M.mount;
+    M.mount = function(){ try{ if(typeof newVoEpoch === "function") newVoEpoch(); }catch(e){} return m0.apply(this, arguments); };
+  }), 0);
   })();
 
 /* == HI03 MODULES :: END == */
