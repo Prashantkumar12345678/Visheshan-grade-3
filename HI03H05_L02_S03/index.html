@@ -60,7 +60,7 @@
   W0.addEventListener("pageshow", function(){ if(!document.hidden) resume(); });
 })();
 </script>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><!-- [24a N9] pinch-zoom lock: a child two-finger-zooms the game off-centre in any real browser without it -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><!-- [24a N9] pinch-zoom lock: a child two-finger-zooms the game off-centre in any real browser without it -->
 <title>SwiftPAL · MTKGA02_L02_S02 · क्रम में लगाओ</title>
 <!-- OFFLINE BUILD — factory.py replaces the marker below with a <style>@font-face…</style>.
      Baloo 2 (Devanagari) is ALSO embedded in the inlined style.css below; by CSS order the
@@ -4889,7 +4889,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 body:not(.is-start,.is-end) #stage.g0d-background::before,
 body:not(.is-start,.is-end) #stage.g0d-background::after{
   content:""; position:absolute; bottom:30px; width:132px; height:59px; pointer-events:none;
-  background:url("assets/Images/g0d_wildflowers.webp?v=88e28aa76bf9") center bottom / contain no-repeat;
+  background:url("assets/Images/g0d_wildflowers.webp?v=ed05828e2119") center bottom / contain no-repeat;
 }
 #stage.g0d-background::before{ left:8%; }
 #stage.g0d-background::after{ right:10%; scale:-.85 .85; transform-origin:center bottom; }
@@ -4909,7 +4909,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 .hi03-cover .sg-card {
   height: 536px;
   background: linear-gradient(rgba(255, 255, 255, .37), rgba(255, 255, 255, .12)),
-    #bce5fa url("assets/Images/bg_sky.webp?v=88e28aa76bf9") center bottom / cover no-repeat;
+    #bce5fa url("assets/Images/bg_sky.webp?v=ed05828e2119") center bottom / cover no-repeat;
   border-radius: 44px;
   box-shadow: inset 0 0 0 9px #fff;
 }
@@ -5543,11 +5543,12 @@ body:has(#stage.vh-jeep) #devBanner{ display:none; }
 
 /* Landing: the four illustrations sit on the meadow with their describing words. */
 #startGate.vh-lesson-cover .sg-card{
-  background:#c7e6d1 url("assets/UI/title_meadow.webp?v=88e28aa76bf9") center / cover no-repeat;
+  background:#c7e6d1 url("assets/UI/title_meadow.webp?v=ed05828e2119") center / cover no-repeat;
   box-shadow:inset 0 0 0 9px #fff;
 }
-#startGate.vh-lesson-cover .sg-content{ inset:70px 36px auto; gap:20px; }
-#startGate.vh-lesson-cover .sg-title{ font-size:66px !important; }
+/* 2026-12-10 «Bindu jaisa title»: the title 72px, 28px from the card's top, as in HI03H11_L01_S01 (was 66px / 70px) */
+#startGate.vh-lesson-cover .sg-content{ inset:28px 36px auto; gap:20px; }
+#startGate.vh-lesson-cover .sg-title{ font-size:72px !important; }
 #startGate.vh-lesson-cover .sg-btn{ bottom:20px; width:122px; height:122px; }
 #sgHero.vh-landing{ display:flex; gap:34px; justify-content:center; align-items:flex-end; margin-top:44px; }
 #sgHero.vh-landing .sg-acell{ width:176px; gap:12px; animation:vhPop .5s cubic-bezier(.34,1.56,.64,1) both; }
@@ -5935,20 +5936,60 @@ body.auto-next #navBtn.nav-btn, body.auto-next #navBtn.nav-btn.active{ visibilit
 /* P2/P3 read-out: one word orange at a time (2026-12-08) */
 .st-sentence .st-w{ transition:color .15s; }
 .st-sentence .st-w.st-say{ color:#FF8A00; }
-/* 2026-12-08 «neela box 16:9 chahiye»: the T1–T3 frame was 1145x639 (1.791); now exactly 16:9 at its width */
-.tut-card{ flex:0 0 auto; aspect-ratio:16 / 9; height:auto; min-height:0; }
-/* 2026-12-08 «16:9 responsive ho blue box aur title box»: the cover frame was 1220x640 (1.906); now 1138x640 = 16:9.
-   Both frames live in the 1280x720 stage, which the engine scales to every screen, so they stay 16:9 at any size. */
-.hi03-cover .sg-card, #startGate.vh-lesson-cover .sg-card{ width:1138px !important; height:640px !important; }
 
 /* P2/P3: bigger option boxes */
 .st-opts{ gap:26px; margin-top:14px; }
 .st-opt{ min-width:200px; height:104px; padding:0 38px; border-radius:18px; }
 .st-opt .st-word, .st-word{ font-size:46px; }
 
+/* 2026-12-10 «Bindu (HI03H11_L01_S01) jaisa: title box, blue box, responsiveness» - the same rules as that build
+   (hi03_styles.css 2026-12-08/09 there), measured to match it on 1470x956 and 1200x900:
+   the blue board and the cover card are 1229x646 on the 1333x750 stage, 52 px in from the edges; the cover card has
+   an 8 px white rim, radius 40; on the teach screens the content block sits 42 px higher. */
+#stage.tut:not([data-slide="T2D"]) .tut-card{ flex:0 0 auto !important; width:1229px !important; height:646px !important;
+  min-height:0 !important; align-self:flex-start !important; margin:8px auto auto !important; }
+#stage.tut .tut-content{ translate:0 -42px; }
+/* T2/T3 (WORD_HUNT: picture + sentence + tray) are taller than any Bindu teach screen - lifted 42px the picture
+   crossed the board's top line, so these two keep their content where it was */
+#stage.tut .tut-content:has(.wh-stage){ translate:none; }
+.stage.tut .nav-btn{ bottom:87px !important; }   /* the आगे button 15 px higher on the teach screens, as in Bindu */
+.hi03-cover .sg-card, #startGate.vh-lesson-cover .sg-card{ width:1229px !important; height:646px !important; border-radius:40px !important;
+  box-shadow:inset 0 0 0 8px #fff, 0 18px 40px rgba(0,47,118,.25) !important; }
+/* the page around the 16:9 stage: white behind the teach screens, as in Bindu */
+body:has(#stage.tut){ background:#FFFFFF !important; }
+/* notch: the 16:9 stage sits in the middle of the SAFE AREA (fit() sets --safe-dx / --safe-dy, 0 on a desktop) */
+.stage-wrap{ position:relative; left:var(--safe-dx,0px) !important; top:var(--safe-dy,0px) !important; }
+
+/* 2026-12-10 «title screen mein Bindu file jaisa highlight ho, box mein nahi, card mein nahi»: the tile being spoken
+   gets Bindu's title-sign glow - a warm gold glow around the picture's own shape and one soft bounce; its word goes
+   orange. No box, no card behind it. */
+#sgHero.vh-landing .sg-ex img{ transition:filter .35s ease; }
+#sgHero.vh-landing .sg-acell.vh-say .sg-ex img{
+  filter:drop-shadow(0 0 3px #FFFFFF) drop-shadow(0 0 12px #FFE27A) drop-shadow(0 0 26px #FFC93C) !important; }
+#sgHero.vh-landing .sg-acell.vh-say .sg-ex{ animation:vhLdGlow 1.1s ease-out 1; }
+@keyframes vhLdGlow{ 0%{ scale:1; } 30%{ scale:1.14; } 65%{ scale:1.04; } 100%{ scale:1; } }
+/* 2026-12-10 «jab ek ek karke aa raha hai tab word pop ho aur white colour mein, phir normal jab second aaya»: the word
+   being said turns WHITE (a navy outline keeps it readable on the meadow) and pops once; it goes back to navy as soon
+   as the next tile is said */
+#sgHero.vh-landing .sg-acell.vh-say .vh-ld-word{ color:#FFFFFF !important; -webkit-text-stroke:7px #173A8A; paint-order:stroke fill;
+  transform:none; animation:vhLdWordPop .55s cubic-bezier(.3,1.6,.5,1) 1; }
+@keyframes vhLdWordPop{ 0%{ scale:1; } 40%{ scale:1.25; } 100%{ scale:1.08; } }
+@media (prefers-reduced-motion:reduce){ #sgHero.vh-landing .sg-acell.vh-say .vh-ld-word{ animation:none; } }
+@media (prefers-reduced-motion:reduce){ #sgHero.vh-landing .sg-acell.vh-say .sg-ex{ animation:none; } }
+
+/* 2026-12-10 «play button ka mechanics Bindu jaisa»: Play is hidden while the greeting plays (start_during_greeting
+   off, as in Bindu) and also while the four words are read the first time; then it fades in, in colour */
+#startGate.vh-ld-reading #sgBtn{ visibility:hidden !important; opacity:0 !important; pointer-events:none !important; }
+#startGate #sgBtn.lt-play-shown{ transition:opacity .35s ease; }
+#startGate.vh-ld-busy #sgVo{ pointer-events:none !important; opacity:.45 !important; filter:grayscale(.75) !important; }
+#startGate.vh-ld-busy #sgBtn{ pointer-events:none !important; animation:none !important; }
+#startGate.vh-ld-busy #sgBtn.idle-pulse{ animation:none !important; }
+/* 2026-12-10 «isko thoda neeche karo» (the four tiles): the row 40px lower, below the bigger title */
+#sgHero.vh-landing{ margin-top:44px !important; }
+
 /* == TRAIN STYLES :: END == */
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_meadow.webp?v=88e28aa76bf9"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_laal.webp?v=88e28aa76bf9"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_bada.webp?v=88e28aa76bf9"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_meetha.webp?v=88e28aa76bf9"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_sundar.webp?v=88e28aa76bf9"><style id="swcKitCss">
+<link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_meadow.webp?v=ed05828e2119"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_laal.webp?v=ed05828e2119"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_bada.webp?v=ed05828e2119"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_meetha.webp?v=ed05828e2119"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_sundar.webp?v=ed05828e2119"><style id="swcKitCss">
 /* Swiftie celebration kit — the sprite fills its host's HEIGHT; the art is 420/358 of the host so the
    jump's head-room rises above the host box (the layout box, and anything placed under it, keeps the
    standard 358 px mascot geometry). Give the host a height (e.g. 358px) and a width (~300px). */
@@ -6099,7 +6140,7 @@ body.auto-next #navBtn.nav-btn, body.auto-next #navBtn.nav-btn.active{ visibilit
  "landing_hero": {
   "kind": "concept_strip",
   "balloon_colors": [],
-  "start_during_greeting": true,
+  "start_during_greeting": false,
   "cells": [
    {
     "type": "image",
@@ -7502,13 +7543,28 @@ const CARD = JSON.parse(document.getElementById('cardData').textContent);
 const $ = id => document.getElementById(id);
 
 /* ---------- 1. SCALE THE 1333x750 STAGE ---------- */
+let _safeProbe = null;
+function _safeArea(){
+  if(!_safeProbe){ _safeProbe = document.createElement("div"); _safeProbe.setAttribute("aria-hidden", "true");
+    _safeProbe.style.cssText = "position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;" +
+      "padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
+    (document.body || document.documentElement).appendChild(_safeProbe); }
+  const cs = getComputedStyle(_safeProbe);
+  return { t: parseFloat(cs.paddingTop) || 0, r: parseFloat(cs.paddingRight) || 0, b: parseFloat(cs.paddingBottom) || 0, l: parseFloat(cs.paddingLeft) || 0 };
+}
 function fit(){
   const vw = (window.visualViewport ? window.visualViewport.width  : document.documentElement.clientWidth)  || window.innerWidth;
   const vh = (window.visualViewport ? window.visualViewport.height : document.documentElement.clientHeight) || window.innerHeight;
   // contain-fit, scaling UP to fill the screen (no 1× cap, no margin) so a 16:9
   // viewport is covered edge-to-edge. Any leftover bars on non-16:9 are blue, not white.
-  const s = Math.min(vw/1333, vh/750);
+  /* [HI03] 2026-12-10 (as HI03H11_L01_S01 «notch se bachna»): on a phone with a notch / camera cut-out / home bar
+     the page still fills the whole screen (viewport-fit=cover), but the 16:9 stage is fitted inside the SAFE AREA
+     and centred in it - no button sits under the notch or the home bar. On a desktop nothing changes. */
+  const sa = _safeArea(), aw = Math.max(1, vw - sa.l - sa.r), ah = Math.max(1, vh - sa.t - sa.b);
+  const s = Math.min(aw/1333, ah/750);
   document.documentElement.style.setProperty("--scale", s);
+  document.documentElement.style.setProperty("--safe-dx", (sa.l - sa.r) / 2 + "px");
+  document.documentElement.style.setProperty("--safe-dy", (sa.t - sa.b) / 2 + "px");
   _fitSkyHole();
 }
 /* [r28] THE HOLE IN THE SKY HAS TO SIT ON THE CARD, NOT IN THE MIDDLE OF THE WINDOW.
@@ -7907,7 +7963,7 @@ var __AUDIO_V = "6c019e4c3464";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
-var __IMG_V = "88e28aa76bf9";
+var __IMG_V = "ed05828e2119";
 const _iv = (u)=> (/^__IMG/.test(__IMG_V) ? u : u + "?v=" + __IMG_V);
 function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
@@ -20629,15 +20685,38 @@ if(document.fonts && document.fonts.load){
                  "sfx_k_land", "sfx_k_bloom", "sfx_k_zip", "sfx_k_join", "sfx_k_fanfare", "sfx_k_whoosh"];
   const kUrl = (n)=> (typeof _av === "function" ? _av("assets/Audio/" + n + "." + AUDIO_EXT) : "assets/Audio/" + n + ".ogg");
   function kWarm(){ K_SFX.forEach(n => { try{ _loadVoiceBuffer(kUrl(n)).catch(()=>{}); }catch(e){} }); }
-  function kPlay(n, vol){
+  function kPlay(n, vol, rate){
     try{
       if(typeof isMuted !== "undefined" && isMuted) return;
       const c = (typeof _resumeVoiceAudio === "function") ? _resumeVoiceAudio() : null; if(!c) return;
       const go = (buf)=>{ if(!buf || c.state !== "running") return;
         const src = c.createBufferSource(), g = c.createGain(); src.buffer = buf; g.gain.value = (vol == null ? .6 : vol);
+        if(rate) src.playbackRate.value = rate;
+        /* 2026-12-10 «sfx bahut kam, bg music zyada»: the lesson music steps back under every effect of this file too */
+        try{ if(window.__lessonBgm && window.__lessonBgm.duckFor) window.__lessonBgm.duckFor(buf.duration / (rate || 1)); }catch(e){}
         src.connect(g); g.connect(c.destination); src.start(); };
       const b = (typeof _voiceBuffers !== "undefined") ? _voiceBuffers.get(kUrl(n)) : null;
       if(b) go(b); else _loadVoiceBuffer(kUrl(n)).then(go).catch(()=>{});
+    }catch(e){}
+  }
+  /* 2026-12-10 «T1 mein haathi aane ki sfx chahiye»: a short elephant trumpet, synthesised (a brassy saw that
+     rises, holds with a wobble and falls, through a band-pass + low rumble) - no file needed */
+  function kTrumpet(vol){
+    try{
+      if(typeof isMuted !== "undefined" && isMuted) return;
+      const c = (typeof _resumeVoiceAudio === "function") ? _resumeVoiceAudio() : null; if(!c || c.state !== "running") return;
+      const t = c.currentTime, out = c.createGain(), bp = c.createBiquadFilter();
+      bp.type = "bandpass"; bp.frequency.value = 1100; bp.Q.value = 1.2; bp.connect(out); out.connect(c.destination);
+      const v = vol == null ? .5 : vol;
+      out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(v, t + .08);
+      out.gain.setValueAtTime(v, t + .55); out.gain.exponentialRampToValueAtTime(0.0001, t + .95);
+      const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 11; lg.gain.value = 22; lfo.connect(lg);
+      [[1, .55], [2.01, .3], [3.02, .15]].forEach(([m, a]) => {
+        const o = c.createOscillator(), og = c.createGain(); o.type = "sawtooth"; og.gain.value = a;
+        o.frequency.setValueAtTime(330 * m, t); o.frequency.exponentialRampToValueAtTime(620 * m, t + .18);
+        o.frequency.setValueAtTime(620 * m, t + .55); o.frequency.exponentialRampToValueAtTime(420 * m, t + .95);
+        lg.connect(o.frequency); o.connect(og); og.connect(bp); o.start(t); o.stop(t + 1); });
+      lfo.start(t); lfo.stop(t + 1);
     }catch(e){}
   }
   setTimeout(kWarm, 1500);
@@ -21344,7 +21423,9 @@ if(document.fonts && document.fonts.load){
       /* the entry is heard too: हाथी's footsteps, the fruit's whistle-down and its bonk, the flower growing */
       if(!still){
         const at = (ms, fn)=> setTimeout(()=>{ if(live()) fn(); }, ms);
-        if(kind === "walk") for(let k = 0, n = Math.floor((enterMs2 - 150) / 330); k < n; k++) at(150 + k * 330, ()=> kPlay("sfx_k_step", .45));
+        /* 2026-12-10 «haathi ka pehle wala chalne ka sfx, thoda loud»: the same step sound as before, louder
+           (.45 -> .8). The trumpet / low-pitch try was not wanted (kTrumpet kept unused). */
+        if(kind === "walk") for(let k = 0, n = Math.floor((enterMs2 - 150) / 330); k < n; k++) at(150 + k * 330, ()=> kPlay("sfx_k_step", 1.5));
         else if(kind === "fall" && leafKey){
           at(0, ()=> kPlay("sfx_k_fall", .45)); at(630, ()=> kPlay("sfx_k_land", .6)); at(1090, ()=> kPlay("sfx_k_tap", .3));
           at(1400, ()=> kPlay("sfx_k_grow", .5));
@@ -21859,21 +21940,41 @@ if(document.fonts && document.fonts.load){
       c.style.animationDelay = (0.25 + i * 0.18) + "s"; });
     /* 2026-12-07 «ek ek karke aaye, jaise बड़ा bola VO mein»: the tiles wait hidden; when the greeting ends
        each one pops in while its word is spoken. A replay of the greeting says the words again (orange as spoken). */
+    /* 2026-12-10 «haathi aane ka sfx nahi aaya»: the train engine's sfxPopSoft lives inside its own closure
+       (typeof was "undefined" here), so no tile ever made a sound. Play the lesson's real pop file instead. */
+    const vhPop = ()=>{ try{ const ext = (CARD.assets && CARD.assets.audio_ext) || "ogg";
+        const src = "assets/Audio/sfx_pop." + ext;
+        const a = new Audio(typeof _av === "function" ? _av(src) : src); a.volume = 0.9;
+        if(window.__lessonBgm && window.__lessonBgm.track) window.__lessonBgm.track(a);
+        const pr = a.play(); if(pr && pr.catch) pr.catch(()=>{}); }catch(e){} };
     if(!el.dataset.vhSeq){
       el.dataset.vhSeq = "1"; el.classList.add("vh-ld-wait");
       const vo = document.getElementById("sgVo");
       let seen = false, running = false;
+      /* 2026-12-10 «Bindu jaisa play button»: Play stays hidden from the start until the last word of the first
+         read-out is said (or the tiles have popped in silently), then shows in colour; the 5 s idle pulse is counted
+         from that moment. A later replay (speaker) does not hide it again. 30 s fail-safe. */
+      const gate0 = document.getElementById("startGate");
+      if(gate0) gate0.classList.add("vh-ld-reading");
+      /* «speaker dabane par grey, Bindu jaisa»: from the greeting's end to the last word (first time AND on a speaker
+         replay) the speaker stays grey and Play cannot be pressed - one unbroken busy state, as Bindu's single clip */
+      const readEnd = ()=>{ if(!gate0) return;
+        const was = gate0.classList.contains("vh-ld-reading") || gate0.classList.contains("vh-ld-busy");
+        gate0.classList.remove("vh-ld-reading", "vh-ld-busy");
+        if(was) try{ if(window.__sgRearmNudge) window.__sgRearmNudge(); }catch(e){} };
+      setTimeout(readEnd, 30000);
       const run = ()=>{
         if(running) return; running = true;
         const gate = document.getElementById("startGate");
+        if(gate) gate.classList.add("vh-ld-busy");
         const live = ()=> gate && !gate.classList.contains("hidden");
         const step = (i)=>{
-          if(!live()){ cells.forEach(c => c.classList.add("vh-in")); running = false; return; }
-          if(i >= cells.length){ running = false; cells.forEach(c => c.classList.remove("vh-say")); return; }
+          if(!live()){ cells.forEach(c => c.classList.add("vh-in")); running = false; readEnd(); return; }
+          if(i >= cells.length){ running = false; cells.forEach(c => c.classList.remove("vh-say")); readEnd(); return; }
           const c = cells[i], id = (hero.cells[i] || {}).audio;
           cells.forEach(x => x.classList.remove("vh-say"));
           c.classList.add("vh-in", "vh-say");
-          if(typeof sfxPopSoft === "function" && !c.dataset.popped){ c.dataset.popped = "1"; sfxPopSoft(); }
+          if(!c.dataset.popped){ c.dataset.popped = "1"; vhPop(); }
           const url = id && typeof clip === "function" ? clip(id) : null;
           let done = false; const nx = ()=>{ if(done) return; done = true; setTimeout(()=> step(i + 1), 260); };
           if(url && typeof say === "function"){ say(url, nx); setTimeout(nx, 2600); } else setTimeout(nx, 700);
@@ -21882,14 +21983,15 @@ if(document.fonts && document.fonts.load){
       };
       if(vo) new MutationObserver(()=>{
         if(vo.classList.contains("playing")) seen = true;
-        else if(seen){ seen = false; setTimeout(run, 250); }
+        else if(seen){ seen = false; if(gate0) gate0.classList.add("vh-ld-busy"); setTimeout(run, 250); }
       }).observe(vo, { attributes:true, attributeFilter:["class"] });
       /* never leave the tiles hidden. On a real site (Vercel) the browser blocks sound until the first tap, so the
          greeting cannot start by itself: if it has not started ~2 s after the loader, the tiles pop in one by one
          silently; a greeting heard later (tap on the speaker) still reads the words, each going orange. */
       const popSilently = ()=>{ if(seen || running || cells[0].classList.contains("vh-in")) return;
+        setTimeout(readEnd, (cells.length - 1) * 380 + 500);
         cells.forEach((c, i) => setTimeout(()=>{ c.classList.add("vh-in");
-          if(typeof sfxPopSoft === "function" && !c.dataset.popped){ c.dataset.popped = "1"; try{ sfxPopSoft(); }catch(e){} } }, i * 380)); };
+          if(!c.dataset.popped){ c.dataset.popped = "1"; vhPop(); } }, i * 380)); };
       const blocked = ()=>{ try{ if(navigator.userActivation && navigator.userActivation.hasBeenActive) return false;
         const c = typeof _voiceContext === "function" ? _voiceContext() : null; return !!c && c.state !== "running"; }catch(e){ return false; } };
       const waitLoaded = (n)=>{ if(document.body.classList.contains("loaded") || n > 60){
@@ -24458,6 +24560,7 @@ function boot(){
       btn.classList.add("idle-pulse");
     }, 5000);
   };
+  try{ window.__sgRearmNudge = ()=>{ disarmStartNudge(); armStartNudge(); }; }catch(e){}   /* [VISH] 2026-12-10: the cover's word read-out re-arms the 5 s pulse wait once Play shows */
   setStartBtnReady(startDuringGreeting);
   { const sg = $("startGate");
     if(sg) sg.addEventListener("pointerdown", ()=>{ disarmStartNudge(); armStartNudge(); }, true); }

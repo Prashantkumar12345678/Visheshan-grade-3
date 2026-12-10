@@ -18,7 +18,7 @@
  "landing_hero": {
   "kind": "concept_strip",
   "balloon_colors": [],
-  "start_during_greeting": true,
+  "start_during_greeting": false,
   "cells": [
    {
     "type": "image",
