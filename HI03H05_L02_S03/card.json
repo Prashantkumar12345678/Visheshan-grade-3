@@ -13,7 +13,7 @@
  },
  "subtitle_hi": "",
  "theme": "toybox",
- "skill_description_hi": "कहानी या वाक्यों में आने वाले विशेषता बताने वाले शब्द (विशेषण) पहचानता है।",
+ "skill_description_hi": "कहानी या वाक्यों में आने वाले विशेषता बताने वाले शब्द पहचानता है।",
  "landing_audio": "vo_landing",
  "landing_hero": {
   "kind": "concept_strip",
@@ -57,7 +57,7 @@
   "practice": "अब आपकी बारी!"
  },
  "phase_distribution": {
-  "tutorial": 6,
+  "tutorial": 5,
   "guided": 4,
   "practice": 5
  },
@@ -236,20 +236,12 @@
    "vo_t1_l2": "assets/Audio/vo_t1_l2.ogg",
    "vo_t1_l3": "assets/Audio/vo_t1_l3.ogg",
    "vo_t1_l4": "assets/Audio/vo_t1_l4.ogg",
-   "vo_t1_prompt": "assets/Audio/vo_t1_prompt.ogg",
-   "vo_t1_rule": "assets/Audio/vo_t1_rule.ogg",
    "vo_t1b_close": "assets/Audio/vo_t1b_close.ogg",
    "vo_t1b_l1": "assets/Audio/vo_t1b_l1.ogg",
    "vo_t1b_l2": "assets/Audio/vo_t1b_l2.ogg",
    "vo_t1b_l3": "assets/Audio/vo_t1b_l3.ogg",
    "vo_t1b_l4": "assets/Audio/vo_t1b_l4.ogg",
    "vo_t1b_prompt": "assets/Audio/vo_t1b_prompt.ogg",
-   "vo_t1c_close": "assets/Audio/vo_t1c_close.ogg",
-   "vo_t1c_l1": "assets/Audio/vo_t1c_l1.ogg",
-   "vo_t1c_l2": "assets/Audio/vo_t1c_l2.ogg",
-   "vo_t1c_l3": "assets/Audio/vo_t1c_l3.ogg",
-   "vo_t1c_l4": "assets/Audio/vo_t1c_l4.ogg",
-   "vo_t1c_prompt": "assets/Audio/vo_t1c_prompt.ogg",
    "vo_t1d_close": "assets/Audio/vo_t1d_close.ogg",
    "vo_t1d_l1": "assets/Audio/vo_t1d_l1.ogg",
    "vo_t1d_l2": "assets/Audio/vo_t1d_l2.ogg",
@@ -257,17 +249,12 @@
    "vo_t1d_l4": "assets/Audio/vo_t1d_l4.ogg",
    "vo_t1d_prompt": "assets/Audio/vo_t1d_prompt.ogg",
    "vo_t2_d1": "assets/Audio/vo_t2_d1.ogg",
-   "vo_t2_d2": "assets/Audio/vo_t2_d2.ogg",
    "vo_t2_line": "assets/Audio/vo_t2_line.ogg",
    "vo_t2_prompt": "assets/Audio/vo_t2_prompt.ogg",
-   "vo_t2_summary": "assets/Audio/vo_t2_summary.ogg",
    "vo_t3_d1": "assets/Audio/vo_t3_d1.ogg",
-   "vo_t3_d2": "assets/Audio/vo_t3_d2.ogg",
    "vo_t3_d3": "assets/Audio/vo_t3_d3.ogg",
-   "vo_t3_d4": "assets/Audio/vo_t3_d4.ogg",
    "vo_t3_line": "assets/Audio/vo_t3_line.ogg",
    "vo_t3_prompt": "assets/Audio/vo_t3_prompt.ogg",
-   "vo_t3_summary": "assets/Audio/vo_t3_summary.ogg",
    "vo_try_again": "assets/Audio/vo_try_again.ogg",
    "vo_why_gaay": "assets/Audio/vo_why_gaay.ogg",
    "vo_why_ghaas": "assets/Audio/vo_why_ghaas.ogg",
@@ -299,52 +286,39 @@
    "vo_t1_l2": "भारी हाथी।",
    "vo_t1_l3": "भूरा हाथी।",
    "vo_t1_l4": "ताकतवर हाथी।",
-   "vo_t1_close": "बड़ा, भारी, भूरा, ताकतवर, ये शब्द बताते हैं कि हाथी कैसा है।",
-   "vo_t1_prompt": "आइए, देखें कि विशेषता बताने वाले शब्द क्या होते हैं।",
+   "vo_t1_close": "ये सभी शब्द हाथी की विशेषता बता रहे हैं।",
    "vo_t1b_l1": "पीला आम।",
    "vo_t1b_l2": "मीठा आम।",
    "vo_t1b_l3": "रसीला आम।",
    "vo_t1b_l4": "पका आम।",
    "vo_t1b_close": "पीला, मीठा, रसीला, पका, ये शब्द बताते हैं कि आम कैसा है।",
-   "vo_t1b_prompt": "अब आम को देखिए।",
-   "vo_t1c_l1": "लाल सेब।",
-   "vo_t1c_l2": "गोल सेब।",
-   "vo_t1c_l3": "मीठा सेब।",
-   "vo_t1c_l4": "रसीला सेब।",
-   "vo_t1c_close": "लाल, गोल, मीठा, रसीला, ये शब्द बताते हैं कि सेब कैसा है।",
-   "vo_t1c_prompt": "अब सेब को देखिए।",
+   "vo_t1b_prompt": "यह आम है। आम कैसा है?",
    "vo_t1d_l1": "पीला फूल।",
    "vo_t1d_l2": "सुंदर फूल।",
    "vo_t1d_l3": "खिला फूल।",
    "vo_t1d_l4": "ताज़ा फूल।",
    "vo_t1d_close": "पीला, सुंदर, खिला, ताज़ा, ये शब्द बताते हैं कि फूल कैसा है।",
-   "vo_t1_rule": "जो शब्द किसी नाम वाले शब्द का रंग, आकार, स्वाद या गुण बताए, वह विशेषता बताने वाला शब्द होता है। इसे विशेषण कहते हैं।",
    "vo_t1d_prompt": "अब फूल को देखिए।",
    "vo_name_laal": "लाल",
-   "vo_t2_d1": "लाल, गुब्बारे का रंग बताता है। यह विशेषता वाला शब्द है।",
-   "vo_t2_d2": "गुब्बारा, यह नाम वाला शब्द है, विशेषता नहीं।",
-   "vo_t2_prompt": "आइए, इस वाक्य में विशेषता वाला शब्द ढूँढें।",
+   "vo_t2_d1": "लाल, गुब्बारे के लिए बोला गया है, तो लाल गुब्बारे की विशेषता बता रहा है।",
+   "vo_t2_prompt": "आइए, इस वाक्य में विशेषता बताने वाला शब्द ढूँढें।",
    "vo_t2_line": "मीना के पास लाल गुब्बारा है।",
-   "vo_t2_summary": "इस वाक्य में विशेषता वाला शब्द है: लाल। लाल, गुब्बारे की विशेषता बताता है।",
    "vo_name_bade": "बड़े",
    "vo_name_meethe": "मीठे",
-   "vo_t3_d1": "बड़े, पेड़ का आकार बताता है।",
-   "vo_t3_d2": "पेड़, यह नाम वाला शब्द है, विशेषता नहीं।",
-   "vo_t3_d3": "मीठे, आम का स्वाद बताता है।",
-   "vo_t3_d4": "आम, यह नाम वाला शब्द है, विशेषता नहीं।",
+   "vo_t3_d1": "बड़े, पेड़ के लिए बोला गया है, तो बड़े पेड़ की विशेषता बता रहा है।",
+   "vo_t3_d3": "मीठे, आम के लिए बोला गया है, तो मीठे आम की विशेषता बता रहा है।",
    "vo_t3_prompt": "आइए, एक और वाक्य देखें।",
    "vo_t3_line": "बड़े पेड़ पर मीठे आम लगे हैं।",
-   "vo_t3_summary": "इस वाक्य में दो विशेषता वाले शब्द हैं: बड़े और मीठे।",
-   "vo_g1_prompt": "विशेषता वाले शब्द पर टैप कीजिए।",
-   "vo_g1_hint1": "फिर से पढ़िए। विशेषता वाले शब्द पर टैप कीजिए।",
+   "vo_g1_prompt": "चित्र देखकर विशेषता बताने वाला शब्द चुनिए।",
+   "vo_g1_hint1": "फिर से पढ़िए। विशेषता बताने वाले शब्द पर टैप कीजिए।",
    "vo_g1_hint2": "जो शब्द रंग, आकार, स्वाद या गुण बताए, उस पर टैप कीजिए।",
    "vo_g1_hint3": "पीला एक रंग बताता है। पीला पर टैप कीजिए।",
    "vo_g1_correct": "शाबाश! पीला एक रंग बताता है।",
    "vo_name_phool": "फूल",
    "vo_name_peela": "पीला",
    "vo_name_daudna": "दौड़ना",
-   "vo_g2_prompt": "विशेषता वाले शब्द पर टैप कीजिए।",
-   "vo_g2_hint1": "फिर से पढ़िए। विशेषता वाले शब्द पर टैप कीजिए।",
+   "vo_g2_prompt": "चित्र देखकर विशेषता बताने वाला शब्द चुनिए।",
+   "vo_g2_hint1": "फिर से पढ़िए। विशेषता बताने वाले शब्द पर टैप कीजिए।",
    "vo_g2_hint2": "जो शब्द रंग, आकार, स्वाद या गुण बताए, उस पर टैप कीजिए।",
    "vo_g2_hint3": "खट्टा एक स्वाद बताता है। खट्टा पर टैप कीजिए।",
    "vo_g2_correct": "शाबाश! खट्टा एक स्वाद बताता है।",
@@ -353,18 +327,18 @@
    "vo_name_khatta": "खट्टा",
    "vo_name_kaali": "काली",
    "vo_rev_g3_kaali": "काली, गाय का रंग बताता है। काली पर टैप कीजिए।",
-   "vo_why_gaay": "गाय, यह नाम वाला शब्द है, विशेषता नहीं।",
+   "vo_why_gaay": "गाय, यह नाम वाला शब्द है। गाय कैसी है, यह बताने वाला शब्द ढूँढिए।",
    "vo_name_hari": "हरी",
    "vo_rev_g3_hari": "हरी, घास का रंग बताता है। हरी पर टैप कीजिए।",
-   "vo_why_ghaas": "घास, यह नाम वाला शब्द है, विशेषता नहीं।",
-   "vo_why_khaati": "खाती, यह काम बताता है, विशेषता नहीं।",
-   "vo_why_hai": "है, यह शब्द किसी की विशेषता नहीं बताता।",
-   "vo_g3_prompt": "वाक्य पढ़िए। हर विशेषता वाले शब्द पर टैप कीजिए।",
+   "vo_why_ghaas": "घास, यह नाम वाला शब्द है। घास कैसी है, यह बताने वाला शब्द ढूँढिए।",
+   "vo_why_khaati": "खाती, यह काम बताने वाला शब्द है। विशेषता बताने वाला शब्द ढूँढिए।",
+   "vo_why_hai": "है, यह वाक्य पूरा करने वाला शब्द है। विशेषता बताने वाला शब्द ढूँढिए।",
+   "vo_g3_prompt": "वाक्य पढ़िए। हर विशेषता बताने वाले शब्द पर टैप कीजिए।",
    "vo_g3_hint1": "फिर से पढ़िए। रंग, आकार, स्वाद या गुण बताने वाला शब्द ढूँढिए।",
-   "vo_g3_hint2": "विशेषता वाला शब्द बताता है कि कोई चीज़ कैसी है।",
-   "vo_g3_correct": "शाबाश! आपने सारे विशेषता वाले शब्द ढूँढ लिए।",
+   "vo_g3_hint2": "विशेषता बताने वाला शब्द बताता है कि कोई चीज़ कैसी है।",
+   "vo_g3_correct": "शाबाश! आपने सारे विशेषता बताने वाले शब्द ढूँढ लिए।",
    "vo_g3_line": "काली गाय हरी घास खाती है।",
-   "vo_g4_prompt": "विशेषण को उसके सही शब्द से मिलाइए।",
+   "vo_g4_prompt": "विशेषता बताने वाले शब्द को उसके सही शब्द से मिलाइए।",
    "vo_g4_hint1": "फिर से कोशिश कीजिए।",
    "vo_g4_hint2": "सोचिए, यह शब्द किसकी विशेषता बताता है?",
    "vo_name_bada": "बड़ा",
@@ -387,21 +361,21 @@
    "vo_name_gend": "गेंद",
    "vo_name_haathi": "हाथी",
    "vo_name_chaay": "चाय",
-   "vo_why_sonu": "सोनू, यह नाम वाला शब्द है, विशेषता नहीं।",
-   "vo_why_ka": "का, यह शब्द किसी की विशेषता नहीं बताता।",
+   "vo_why_sonu": "सोनू, यह नाम वाला शब्द है। विशेषता बताने वाला शब्द ढूँढिए।",
+   "vo_why_ka": "का, यह जोड़ने वाला शब्द है। विशेषता बताने वाला शब्द ढूँढिए।",
    "vo_name_bhoora": "भूरा",
    "vo_rev_g6_bhoora": "भूरा, कुत्ते का रंग बताता है। भूरा पर टैप कीजिए।",
-   "vo_why_kutta": "कुत्ता, यह नाम वाला शब्द है, विशेषता नहीं।",
+   "vo_why_kutta": "कुत्ता, यह नाम वाला शब्द है। कुत्ता कैसा है, यह बताने वाला शब्द ढूँढिए।",
    "vo_rev_g6_chhota": "छोटा, कुत्ते का आकार बताता है। छोटा पर टैप कीजिए।",
-   "vo_why_kutte": "कुत्ते, यह नाम वाला शब्द है, विशेषता नहीं।",
-   "vo_why_ki": "की, यह शब्द किसी की विशेषता नहीं बताता।",
-   "vo_why_poonchh": "पूँछ, यह नाम वाला शब्द है, विशेषता नहीं।",
+   "vo_why_kutte": "कुत्ते, यह नाम वाला शब्द है। विशेषता बताने वाला शब्द ढूँढिए।",
+   "vo_why_ki": "की, यह जोड़ने वाला शब्द है। विशेषता बताने वाला शब्द ढूँढिए।",
+   "vo_why_poonchh": "पूँछ, यह नाम वाला शब्द है। पूँछ कैसी है, यह बताने वाला शब्द ढूँढिए।",
    "vo_name_lambi": "लंबी",
    "vo_rev_g6_lambi": "लंबी, पूँछ का आकार बताता है। लंबी पर टैप कीजिए।",
-   "vo_g6_prompt": "कहानी पढ़िए। हर विशेषता वाले शब्द पर टैप कीजिए।",
+   "vo_g6_prompt": "कहानी पढ़िए। हर विशेषता बताने वाले शब्द पर टैप कीजिए।",
    "vo_g6_hint1": "फिर से पढ़िए। रंग, आकार, स्वाद या गुण बताने वाला शब्द ढूँढिए।",
-   "vo_g6_hint2": "विशेषता वाला शब्द बताता है कि कोई चीज़ कैसी है।",
-   "vo_g6_correct": "शाबाश! आपने कहानी के सारे विशेषता वाले शब्द ढूँढ लिए।",
+   "vo_g6_hint2": "विशेषता बताने वाला शब्द बताता है कि कोई चीज़ कैसी है।",
+   "vo_g6_correct": "शाबाश! आपने कहानी के सारे विशेषता बताने वाले शब्द ढूँढ लिए।",
    "vo_g6_line": "सोनू का भूरा कुत्ता छोटा है। कुत्ते की पूँछ लंबी है।",
    "vo_name_suraj": "सूरज",
    "vo_sent_g7_suraj": "आसमान में सूरज बादल हैं।",
@@ -450,24 +424,23 @@
    "obj_kitab": "assets/Images/obj_kitab.webp",
    "obj_likhna": "assets/Images/obj_likhna.webp",
    "obj_padhna": "assets/Images/obj_padhna.webp",
-   "obj_peela": "assets/Images/obj_peela.webp",
    "obj_phool": "assets/Images/obj_phool.webp",
    "obj_suraj": "assets/Images/obj_suraj.webp",
    "obj_t1_aam": "assets/Images/obj_t1_aam.webp",
    "obj_t1_haathi": "assets/Images/obj_t1_haathi.webp",
    "obj_t1_phool": "assets/Images/obj_t1_phool.webp",
-   "obj_t1_seb": "assets/Images/obj_t1_seb.webp",
    "obj_udna": "assets/Images/obj_udna.webp",
    "scn_gaay_ghaas": "assets/Images/scn_gaay_ghaas.webp",
    "scn_hara_tota": "assets/Images/scn_hara_tota.webp",
+   "scn_hara_tota_perched": "assets/Images/scn_hara_tota_perched.webp",
    "scn_kaale_badal": "assets/Images/scn_kaale_badal.webp",
+   "scn_kaale_badal_rain": "assets/Images/scn_kaale_badal_rain.webp",
    "scn_meena_gubbara": "assets/Images/scn_meena_gubbara.webp",
    "scn_ped_aam": "assets/Images/scn_ped_aam.webp",
    "scn_sonu_kutta": "assets/Images/scn_sonu_kutta.webp",
    "t1_aam_intro": "assets/Images/t1_aam_intro.webp",
    "t1_haathi_intro": "assets/Images/t1_haathi_intro.webp",
-   "t1_phool_intro": "assets/Images/t1_phool_intro.webp",
-   "t1_seb_intro": "assets/Images/t1_seb_intro.webp"
+   "t1_phool_intro": "assets/Images/t1_phool_intro.webp"
   },
   "audio_ext": "ogg",
   "img_ext": "webp"
@@ -479,9 +452,7 @@
    "eis": "iconic",
    "type": "VISH_LIST",
    "prompt_hi": "",
-   "audio": {
-    "prompt": "vo_t1_prompt"
-   },
+   "audio": {},
    "data": {
     "noun": "हाथी",
     "img": "obj_t1_haathi",
@@ -522,12 +493,7 @@
      }
     ],
     "close_audio": "vo_t1_close",
-    "close_t": [
-     332,
-     1155,
-     2094,
-     3133
-    ],
+    "close_all": true,
     "no_heading": true
    }
   },
@@ -590,64 +556,6 @@
    }
   },
   {
-   "id": "T1C",
-   "phase": "tutorial",
-   "eis": "iconic",
-   "type": "VISH_LIST",
-   "prompt_hi": "",
-   "audio": {
-    "prompt": "vo_t1c_prompt"
-   },
-   "data": {
-    "noun": "सेब",
-    "img": "obj_t1_seb",
-    "img_intro": "t1_seb_intro",
-    "emoji": "🍎",
-    "lines": [
-     {
-      "adj": "लाल",
-      "audio": "vo_t1c_l1",
-      "t": [
-       342,
-       1358
-      ]
-     },
-     {
-      "adj": "गोल",
-      "audio": "vo_t1c_l2",
-      "t": [
-       336,
-       1355
-      ]
-     },
-     {
-      "adj": "मीठा",
-      "audio": "vo_t1c_l3",
-      "t": [
-       316,
-       1953
-      ]
-     },
-     {
-      "adj": "रसीला",
-      "audio": "vo_t1c_l4",
-      "t": [
-       327,
-       1462
-      ]
-     }
-    ],
-    "close_audio": "vo_t1c_close",
-    "close_t": [
-     353,
-     1235,
-     2207,
-     3210
-    ],
-    "no_heading": true
-   }
-  },
-  {
    "id": "T1D",
    "phase": "tutorial",
    "eis": "iconic",
@@ -697,31 +605,11 @@
      }
     ],
     "close_audio": "vo_t1d_close",
-    "rule": "रंग, आकार, स्वाद या गुण बताने वाले शब्द विशेषण कहलाते हैं।",
-    "rule_audio": "vo_t1_rule",
     "close_t": [
      319,
      1176,
      2318,
      3332
-    ],
-    "rule_hl": [
-     [
-      "रंग",
-      2960
-     ],
-     [
-      "आकार",
-      3800
-     ],
-     [
-      "स्वाद",
-      4780
-     ],
-     [
-      "गुण",
-      5970
-     ]
     ],
     "no_heading": true
    }
@@ -734,8 +622,7 @@
    "prompt_hi": "",
    "audio": {
     "prompt": "vo_t2_prompt",
-    "line": "vo_t2_line",
-    "summary": "vo_t2_summary"
+    "line": "vo_t2_line"
    },
    "data": {
     "tokens": [
@@ -768,15 +655,12 @@
      {
       "i": 3,
       "audio": "vo_t2_d1"
-     },
-     {
-      "i": 4,
-      "audio": "vo_t2_d2"
      }
     ],
     "scene_img": "scn_meena_gubbara",
     "scene_emoji": "🎈",
     "deck_plain": true,
+    "no_links": true,
     "no_heading": true
    }
   },
@@ -788,8 +672,7 @@
    "prompt_hi": "",
    "audio": {
     "prompt": "vo_t3_prompt",
-    "line": "vo_t3_line",
-    "summary": "vo_t3_summary"
+    "line": "vo_t3_line"
    },
    "data": {
     "tokens": [
@@ -832,21 +715,14 @@
       "audio": "vo_t3_d1"
      },
      {
-      "i": 1,
-      "audio": "vo_t3_d2"
-     },
-     {
       "i": 3,
       "audio": "vo_t3_d3"
-     },
-     {
-      "i": 4,
-      "audio": "vo_t3_d4"
      }
     ],
     "scene_img": "scn_ped_aam",
     "scene_emoji": "🌳",
     "deck_plain": true,
+    "no_links": true,
     "no_heading": true
    }
   },
@@ -855,7 +731,7 @@
    "phase": "guided",
    "eis": "symbolic",
    "type": "WORD_CARDS",
-   "prompt_hi": "विशेषता वाले शब्द पर टैप कीजिए।",
+   "prompt_hi": "चित्र देखकर विशेषता बताने वाला शब्द चुनिए।",
    "audio": {
     "prompt": "vo_g1_prompt",
     "hint1": "vo_g1_hint1",
@@ -878,8 +754,8 @@
       "word": "पीला",
       "correct": true,
       "audio": "vo_name_peela",
-      "img": "obj_peela",
-      "emoji": "🟨"
+      "img": "obj_t1_aam",
+      "emoji": "🥭"
      },
      {
       "word": "दौड़ना",
@@ -896,7 +772,7 @@
    "phase": "guided",
    "eis": "symbolic",
    "type": "WORD_CARDS",
-   "prompt_hi": "विशेषता वाले शब्द पर टैप कीजिए।",
+   "prompt_hi": "चित्र देखकर विशेषता बताने वाला शब्द चुनिए।",
    "audio": {
     "prompt": "vo_g2_prompt",
     "hint1": "vo_g2_hint1",
@@ -937,7 +813,7 @@
    "phase": "guided",
    "eis": "enactive",
    "type": "WORD_HUNT",
-   "prompt_hi": "वाक्य में विशेषता वाले शब्दों पर टैप कीजिए।",
+   "prompt_hi": "वाक्य में विशेषता बताने वाले शब्दों पर टैप कीजिए।",
    "audio": {
     "prompt": "vo_g3_prompt",
     "hint1": "vo_g3_hint1",
@@ -983,7 +859,8 @@
     "hint3_hand": true,
     "scene_img": "scn_gaay_ghaas",
     "scene_emoji": "🐄",
-    "deck_plain": true
+    "deck_plain": true,
+    "no_links": true
    }
   },
   {
@@ -991,7 +868,7 @@
    "phase": "guided",
    "eis": "enactive",
    "type": "ADJ_MATCH",
-   "prompt_hi": "विशेषण शब्द को उसके सही शब्द से मिलाइए।",
+   "prompt_hi": "विशेषता बताने वाले शब्द को उसके सही शब्द से मिलाइए।",
    "audio": {
     "prompt": "vo_g4_prompt",
     "hint1": "vo_g4_hint1",
@@ -1073,7 +950,7 @@
    "phase": "practice",
    "eis": "enactive",
    "type": "WORD_HUNT",
-   "prompt_hi": "कहानी में विशेषता वाले शब्दों पर टैप कीजिए।",
+   "prompt_hi": "कहानी में विशेषता बताने वाले शब्दों पर टैप कीजिए।",
    "audio": {
     "prompt": "vo_g6_prompt",
     "hint1": "vo_g6_hint1",
@@ -1145,7 +1022,8 @@
     ],
     "hint3_hand": true,
     "scene_img": "scn_sonu_kutta",
-    "scene_emoji": "🐕"
+    "scene_emoji": "🐕",
+    "no_links": true
    }
   },
   {
@@ -1167,6 +1045,7 @@
     "answer": "काले",
     "hint3_hand": false,
     "scene_img": "scn_kaale_badal",
+    "scene_anim": "scn_kaale_badal_rain",
     "scene_emoji": "🌧️",
     "options": [
      {
@@ -1228,6 +1107,7 @@
     "answer": "हरा",
     "hint3_hand": false,
     "scene_img": "scn_hara_tota",
+    "scene_anim": "scn_hara_tota_perched",
     "scene_emoji": "🦜",
     "options": [
      {

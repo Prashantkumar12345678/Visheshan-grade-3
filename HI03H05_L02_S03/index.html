@@ -4889,7 +4889,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 body:not(.is-start,.is-end) #stage.g0d-background::before,
 body:not(.is-start,.is-end) #stage.g0d-background::after{
   content:""; position:absolute; bottom:30px; width:132px; height:59px; pointer-events:none;
-  background:url("assets/Images/g0d_wildflowers.webp?v=ed05828e2119") center bottom / contain no-repeat;
+  background:url("assets/Images/g0d_wildflowers.webp?v=5bccaddfcfbd") center bottom / contain no-repeat;
 }
 #stage.g0d-background::before{ left:8%; }
 #stage.g0d-background::after{ right:10%; scale:-.85 .85; transform-origin:center bottom; }
@@ -4909,7 +4909,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 .hi03-cover .sg-card {
   height: 536px;
   background: linear-gradient(rgba(255, 255, 255, .37), rgba(255, 255, 255, .12)),
-    #bce5fa url("assets/Images/bg_sky.webp?v=ed05828e2119") center bottom / cover no-repeat;
+    #bce5fa url("assets/Images/bg_sky.webp?v=5bccaddfcfbd") center bottom / cover no-repeat;
   border-radius: 44px;
   box-shadow: inset 0 0 0 9px #fff;
 }
@@ -5543,7 +5543,7 @@ body:has(#stage.vh-jeep) #devBanner{ display:none; }
 
 /* Landing: the four illustrations sit on the meadow with their describing words. */
 #startGate.vh-lesson-cover .sg-card{
-  background:#c7e6d1 url("assets/UI/title_meadow.webp?v=ed05828e2119") center / cover no-repeat;
+  background:#c7e6d1 url("assets/UI/title_meadow.webp?v=5bccaddfcfbd") center / cover no-repeat;
   box-shadow:inset 0 0 0 9px #fff;
 }
 /* 2026-12-10 «Bindu jaisa title»: the title 72px, 28px from the card's top, as in HI03H11_L01_S01 (was 66px / 70px) */
@@ -5987,9 +5987,60 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
 /* 2026-12-10 «isko thoda neeche karo» (the four tiles): the row 40px lower, below the bigger title */
 #sgHero.vh-landing{ margin-top:44px !important; }
 
+/* 2026-12-11 SME: the cover title on a true arc (vhCurveTitle) - same deep blue, white outline, soft shadow */
+#startGate .sg-title:has(.vh-title-arc){ line-height:0; margin-bottom:-6px; }
+#startGate .vh-title-arc{ display:block; margin:0 auto; overflow:visible; }
+#startGate .vh-title-text{ font-family:"Baloo 2","Noto Sans Devanagari",system-ui,sans-serif; font-weight:800; font-size:72px;
+  fill:#163A9E; stroke:#fff; stroke-width:14px; stroke-linejoin:round; paint-order:stroke fill; }
+/* 2026-12-11 SME «object sizes to reflect real-life proportions»: हाथी and फूल bigger, सेब and शहद a little smaller.
+   Cells: 1 लाल (सेब) · 2 बड़ा (हाथी) · 3 मीठा (शहद) · 4 सुंदर (फूल). Scaled from the ground line, so all still stand on it. */
+#sgHero.vh-landing .sg-acell .sg-ex img{ transform-origin:50% 92%; }
+#sgHero.vh-landing .sg-acell:nth-child(1) .sg-ex img{ transform:scale(.84); }
+#sgHero.vh-landing .sg-acell:nth-child(2) .sg-ex img{ transform:scale(1.3); }
+#sgHero.vh-landing .sg-acell:nth-child(3) .sg-ex img{ transform:scale(.84); }
+#sgHero.vh-landing .sg-acell:nth-child(4) .sg-ex img{ transform:scale(1.14); }
+#sgHero.vh-landing{ margin-top:8px !important; }   /* the arched title is taller - the tiles keep their place */
+/* 2026-12-11 SME: T1 / आम / फूल - the «<describing word> <noun>» lines cover at least 1.5 grid cells (cell = 46px),
+   one size on every one of these screens (the rule on T1 no longer shrinks them) */
+.vl-tap .vl-line, .vl-tap.vl-has-rule .vl-line, .vl-has-rule .vl-line{ font-size:72px !important; padding:0 14px; }
+.vl-tap .vl-col{ gap:26px; }
+/* ... and a light colour-shaded background from the shared assets (the cover's soft sky rays, washed light) instead of
+   the plain grid paper */
+/* 2026-12-11 user «T1B aur T1D mein bhi grid hi lagao»: the shaded background is gone from all three; grid paper stays */
+.vl-tap .vl-line, .vl-tap.vl-has-rule .vl-line, .vl-has-rule .vl-line{ font-size:66px !important; }   /* 66px = 1.6 cells, and ताकतवर हाथी fits */
+.vl-tap.vl-has-rule .vl-row{ margin-top:44px; }      /* T1: the lines + the definition sit in the middle of the board */
+.vl-tap.vl-has-rule .vl-rule{ margin-top:10px; }
+.vl-tap.vl-has-rule .vl-row{ margin-top:14px; }
+.vl-tap.vl-has-rule .vl-rule{ margin:6px 0 0 150px; width:calc(100% - 190px); }   /* clear of Swifty's head */
+/* 2026-12-11 SME «fill-in-the-blank (P2, P3): image on the left, sentence centre-right, options enlarged» */
+.st-stage{ display:grid !important; grid-template-columns:auto 1fr; grid-template-rows:auto auto; align-items:center;
+  column-gap:44px; row-gap:40px; width:100%; max-width:1180px; margin:56px auto 0 !important; padding:0 24px; box-sizing:border-box; }
+.st-stage .st-scene{ grid-column:1; grid-row:1 / span 2; }
+.st-stage .st-img{ width:440px; height:auto; aspect-ratio:16/9; object-fit:contain; }
+.st-stage .st-sentence{ grid-column:2; grid-row:1; font-size:52px; }
+.st-stage .st-opts{ grid-column:2; grid-row:2; margin-top:0 !important; gap:24px !important; }
+.st-stage .st-opt{ min-width:200px; height:124px; padding:0 34px; border-radius:20px; }
+.st-stage .st-opt .st-word{ font-size:56px; }
+/* 2026-12-11 SME «heading font size 36pt across all instruction slides; all instruction lines 36pt, consistent» */
+.prompt-text{ font-size:36px !important; line-height:1.25 !important; }
+/* 2026-12-11 user «matching mein peeche bg daalna ki baat hui thi»: the same light shaded background behind G4 matching */
+body:has(#stage[data-slide="G4"]){
+  background:linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,.5)),
+             url("assets/UI/startnew_bg_plain.webp") center 70% / cover no-repeat fixed !important; }
+#stage[data-slide="G4"], .stage-wrap:has(#stage[data-slide="G4"]){ background:transparent !important; }
+/* 2026-12-11 «ek ke upar ek word overlap»: on the arc the white outlines of neighbouring words ran into each other -
+   more room between words, a slimmer outline, a touch smaller */
+#startGate .vh-title-text{ font-size:68px; word-spacing:24px; letter-spacing:.5px; stroke-width:11px; }
+#startGate .vh-title-text{ letter-spacing:0; word-spacing:20px; }   /* letter-spacing broke the शिरोरेखा joins */
+/* 2026-12-11 user «title screen par ye four word text nahi aaye, only inki VO jab image aaye»: the words are only spoken */
+#sgHero.vh-landing .vh-ld-word{ display:none !important; }
+/* 2026-12-11 user «thoda neeche, haathi aur bada, sab elements thoda neeche» (the words are gone, so there is room) */
+#sgHero.vh-landing{ margin-top:86px !important; }
+#sgHero.vh-landing .sg-acell:nth-child(2) .sg-ex img{ transform:scale(1.5); }
+
 /* == TRAIN STYLES :: END == */
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_meadow.webp?v=ed05828e2119"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_laal.webp?v=ed05828e2119"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_bada.webp?v=ed05828e2119"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_meetha.webp?v=ed05828e2119"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_sundar.webp?v=ed05828e2119"><style id="swcKitCss">
+<link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_meadow.webp?v=5bccaddfcfbd"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_laal.webp?v=5bccaddfcfbd"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_bada.webp?v=5bccaddfcfbd"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_meetha.webp?v=5bccaddfcfbd"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_sundar.webp?v=5bccaddfcfbd"><style id="swcKitCss">
 /* Swiftie celebration kit — the sprite fills its host's HEIGHT; the art is 420/358 of the host so the
    jump's head-room rises above the host box (the layout box, and anything placed under it, keeps the
    standard 358 px mascot geometry). Give the host a height (e.g. 358px) and a width (~300px). */
@@ -6135,7 +6186,7 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
  },
  "subtitle_hi": "",
  "theme": "toybox",
- "skill_description_hi": "कहानी या वाक्यों में आने वाले विशेषता बताने वाले शब्द (विशेषण) पहचानता है।",
+ "skill_description_hi": "कहानी या वाक्यों में आने वाले विशेषता बताने वाले शब्द पहचानता है।",
  "landing_audio": "vo_landing",
  "landing_hero": {
   "kind": "concept_strip",
@@ -6179,7 +6230,7 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
   "practice": "अब आपकी बारी!"
  },
  "phase_distribution": {
-  "tutorial": 6,
+  "tutorial": 5,
   "guided": 4,
   "practice": 5
  },
@@ -6358,20 +6409,12 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
    "vo_t1_l2": "assets/Audio/vo_t1_l2.ogg",
    "vo_t1_l3": "assets/Audio/vo_t1_l3.ogg",
    "vo_t1_l4": "assets/Audio/vo_t1_l4.ogg",
-   "vo_t1_prompt": "assets/Audio/vo_t1_prompt.ogg",
-   "vo_t1_rule": "assets/Audio/vo_t1_rule.ogg",
    "vo_t1b_close": "assets/Audio/vo_t1b_close.ogg",
    "vo_t1b_l1": "assets/Audio/vo_t1b_l1.ogg",
    "vo_t1b_l2": "assets/Audio/vo_t1b_l2.ogg",
    "vo_t1b_l3": "assets/Audio/vo_t1b_l3.ogg",
    "vo_t1b_l4": "assets/Audio/vo_t1b_l4.ogg",
    "vo_t1b_prompt": "assets/Audio/vo_t1b_prompt.ogg",
-   "vo_t1c_close": "assets/Audio/vo_t1c_close.ogg",
-   "vo_t1c_l1": "assets/Audio/vo_t1c_l1.ogg",
-   "vo_t1c_l2": "assets/Audio/vo_t1c_l2.ogg",
-   "vo_t1c_l3": "assets/Audio/vo_t1c_l3.ogg",
-   "vo_t1c_l4": "assets/Audio/vo_t1c_l4.ogg",
-   "vo_t1c_prompt": "assets/Audio/vo_t1c_prompt.ogg",
    "vo_t1d_close": "assets/Audio/vo_t1d_close.ogg",
    "vo_t1d_l1": "assets/Audio/vo_t1d_l1.ogg",
    "vo_t1d_l2": "assets/Audio/vo_t1d_l2.ogg",
@@ -6379,17 +6422,12 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
    "vo_t1d_l4": "assets/Audio/vo_t1d_l4.ogg",
    "vo_t1d_prompt": "assets/Audio/vo_t1d_prompt.ogg",
    "vo_t2_d1": "assets/Audio/vo_t2_d1.ogg",
-   "vo_t2_d2": "assets/Audio/vo_t2_d2.ogg",
    "vo_t2_line": "assets/Audio/vo_t2_line.ogg",
    "vo_t2_prompt": "assets/Audio/vo_t2_prompt.ogg",
-   "vo_t2_summary": "assets/Audio/vo_t2_summary.ogg",
    "vo_t3_d1": "assets/Audio/vo_t3_d1.ogg",
-   "vo_t3_d2": "assets/Audio/vo_t3_d2.ogg",
    "vo_t3_d3": "assets/Audio/vo_t3_d3.ogg",
-   "vo_t3_d4": "assets/Audio/vo_t3_d4.ogg",
    "vo_t3_line": "assets/Audio/vo_t3_line.ogg",
    "vo_t3_prompt": "assets/Audio/vo_t3_prompt.ogg",
-   "vo_t3_summary": "assets/Audio/vo_t3_summary.ogg",
    "vo_try_again": "assets/Audio/vo_try_again.ogg",
    "vo_why_gaay": "assets/Audio/vo_why_gaay.ogg",
    "vo_why_ghaas": "assets/Audio/vo_why_ghaas.ogg",
@@ -6421,52 +6459,39 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
    "vo_t1_l2": "भारी हाथी।",
    "vo_t1_l3": "भूरा हाथी।",
    "vo_t1_l4": "ताकतवर हाथी।",
-   "vo_t1_close": "बड़ा, भारी, भूरा, ताकतवर, ये शब्द बताते हैं कि हाथी कैसा है।",
-   "vo_t1_prompt": "आइए, देखें कि विशेषता बताने वाले शब्द क्या होते हैं।",
+   "vo_t1_close": "ये सभी शब्द हाथी की विशेषता बता रहे हैं।",
    "vo_t1b_l1": "पीला आम।",
    "vo_t1b_l2": "मीठा आम।",
    "vo_t1b_l3": "रसीला आम।",
    "vo_t1b_l4": "पका आम।",
    "vo_t1b_close": "पीला, मीठा, रसीला, पका, ये शब्द बताते हैं कि आम कैसा है।",
-   "vo_t1b_prompt": "अब आम को देखिए।",
-   "vo_t1c_l1": "लाल सेब।",
-   "vo_t1c_l2": "गोल सेब।",
-   "vo_t1c_l3": "मीठा सेब।",
-   "vo_t1c_l4": "रसीला सेब।",
-   "vo_t1c_close": "लाल, गोल, मीठा, रसीला, ये शब्द बताते हैं कि सेब कैसा है।",
-   "vo_t1c_prompt": "अब सेब को देखिए।",
+   "vo_t1b_prompt": "यह आम है। आम कैसा है?",
    "vo_t1d_l1": "पीला फूल।",
    "vo_t1d_l2": "सुंदर फूल।",
    "vo_t1d_l3": "खिला फूल।",
    "vo_t1d_l4": "ताज़ा फूल।",
    "vo_t1d_close": "पीला, सुंदर, खिला, ताज़ा, ये शब्द बताते हैं कि फूल कैसा है।",
-   "vo_t1_rule": "जो शब्द किसी नाम वाले शब्द का रंग, आकार, स्वाद या गुण बताए, वह विशेषता बताने वाला शब्द होता है। इसे विशेषण कहते हैं।",
    "vo_t1d_prompt": "अब फूल को देखिए।",
    "vo_name_laal": "लाल",
-   "vo_t2_d1": "लाल, गुब्बारे का रंग बताता है। यह विशेषता वाला शब्द है।",
-   "vo_t2_d2": "गुब्बारा, यह नाम वाला शब्द है, विशेषता नहीं।",
-   "vo_t2_prompt": "आइए, इस वाक्य में विशेषता वाला शब्द ढूँढें।",
+   "vo_t2_d1": "लाल, गुब्बारे के लिए बोला गया है, तो लाल गुब्बारे की विशेषता बता रहा है।",
+   "vo_t2_prompt": "आइए, इस वाक्य में विशेषता बताने वाला शब्द ढूँढें।",
    "vo_t2_line": "मीना के पास लाल गुब्बारा है।",
-   "vo_t2_summary": "इस वाक्य में विशेषता वाला शब्द है: लाल। लाल, गुब्बारे की विशेषता बताता है।",
    "vo_name_bade": "बड़े",
    "vo_name_meethe": "मीठे",
-   "vo_t3_d1": "बड़े, पेड़ का आकार बताता है।",
-   "vo_t3_d2": "पेड़, यह नाम वाला शब्द है, विशेषता नहीं।",
-   "vo_t3_d3": "मीठे, आम का स्वाद बताता है।",
-   "vo_t3_d4": "आम, यह नाम वाला शब्द है, विशेषता नहीं।",
+   "vo_t3_d1": "बड़े, पेड़ के लिए बोला गया है, तो बड़े पेड़ की विशेषता बता रहा है।",
+   "vo_t3_d3": "मीठे, आम के लिए बोला गया है, तो मीठे आम की विशेषता बता रहा है।",
    "vo_t3_prompt": "आइए, एक और वाक्य देखें।",
    "vo_t3_line": "बड़े पेड़ पर मीठे आम लगे हैं।",
-   "vo_t3_summary": "इस वाक्य में दो विशेषता वाले शब्द हैं: बड़े और मीठे।",
-   "vo_g1_prompt": "विशेषता वाले शब्द पर टैप कीजिए।",
-   "vo_g1_hint1": "फिर से पढ़िए। विशेषता वाले शब्द पर टैप कीजिए।",
+   "vo_g1_prompt": "चित्र देखकर विशेषता बताने वाला शब्द चुनिए।",
+   "vo_g1_hint1": "फिर से पढ़िए। विशेषता बताने वाले शब्द पर टैप कीजिए।",
    "vo_g1_hint2": "जो शब्द रंग, आकार, स्वाद या गुण बताए, उस पर टैप कीजिए।",
    "vo_g1_hint3": "पीला एक रंग बताता है। पीला पर टैप कीजिए।",
    "vo_g1_correct": "शाबाश! पीला एक रंग बताता है।",
    "vo_name_phool": "फूल",
    "vo_name_peela": "पीला",
    "vo_name_daudna": "दौड़ना",
-   "vo_g2_prompt": "विशेषता वाले शब्द पर टैप कीजिए।",
-   "vo_g2_hint1": "फिर से पढ़िए। विशेषता वाले शब्द पर टैप कीजिए।",
+   "vo_g2_prompt": "चित्र देखकर विशेषता बताने वाला शब्द चुनिए।",
+   "vo_g2_hint1": "फिर से पढ़िए। विशेषता बताने वाले शब्द पर टैप कीजिए।",
    "vo_g2_hint2": "जो शब्द रंग, आकार, स्वाद या गुण बताए, उस पर टैप कीजिए।",
    "vo_g2_hint3": "खट्टा एक स्वाद बताता है। खट्टा पर टैप कीजिए।",
    "vo_g2_correct": "शाबाश! खट्टा एक स्वाद बताता है।",
@@ -6475,18 +6500,18 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
    "vo_name_khatta": "खट्टा",
    "vo_name_kaali": "काली",
    "vo_rev_g3_kaali": "काली, गाय का रंग बताता है। काली पर टैप कीजिए।",
-   "vo_why_gaay": "गाय, यह नाम वाला शब्द है, विशेषता नहीं।",
+   "vo_why_gaay": "गाय, यह नाम वाला शब्द है। गाय कैसी है, यह बताने वाला शब्द ढूँढिए।",
    "vo_name_hari": "हरी",
    "vo_rev_g3_hari": "हरी, घास का रंग बताता है। हरी पर टैप कीजिए।",
-   "vo_why_ghaas": "घास, यह नाम वाला शब्द है, विशेषता नहीं।",
-   "vo_why_khaati": "खाती, यह काम बताता है, विशेषता नहीं।",
-   "vo_why_hai": "है, यह शब्द किसी की विशेषता नहीं बताता।",
-   "vo_g3_prompt": "वाक्य पढ़िए। हर विशेषता वाले शब्द पर टैप कीजिए।",
+   "vo_why_ghaas": "घास, यह नाम वाला शब्द है। घास कैसी है, यह बताने वाला शब्द ढूँढिए।",
+   "vo_why_khaati": "खाती, यह काम बताने वाला शब्द है। विशेषता बताने वाला शब्द ढूँढिए।",
+   "vo_why_hai": "है, यह वाक्य पूरा करने वाला शब्द है। विशेषता बताने वाला शब्द ढूँढिए।",
+   "vo_g3_prompt": "वाक्य पढ़िए। हर विशेषता बताने वाले शब्द पर टैप कीजिए।",
    "vo_g3_hint1": "फिर से पढ़िए। रंग, आकार, स्वाद या गुण बताने वाला शब्द ढूँढिए।",
-   "vo_g3_hint2": "विशेषता वाला शब्द बताता है कि कोई चीज़ कैसी है।",
-   "vo_g3_correct": "शाबाश! आपने सारे विशेषता वाले शब्द ढूँढ लिए।",
+   "vo_g3_hint2": "विशेषता बताने वाला शब्द बताता है कि कोई चीज़ कैसी है।",
+   "vo_g3_correct": "शाबाश! आपने सारे विशेषता बताने वाले शब्द ढूँढ लिए।",
    "vo_g3_line": "काली गाय हरी घास खाती है।",
-   "vo_g4_prompt": "विशेषण को उसके सही शब्द से मिलाइए।",
+   "vo_g4_prompt": "विशेषता बताने वाले शब्द को उसके सही शब्द से मिलाइए।",
    "vo_g4_hint1": "फिर से कोशिश कीजिए।",
    "vo_g4_hint2": "सोचिए, यह शब्द किसकी विशेषता बताता है?",
    "vo_name_bada": "बड़ा",
@@ -6509,21 +6534,21 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
    "vo_name_gend": "गेंद",
    "vo_name_haathi": "हाथी",
    "vo_name_chaay": "चाय",
-   "vo_why_sonu": "सोनू, यह नाम वाला शब्द है, विशेषता नहीं।",
-   "vo_why_ka": "का, यह शब्द किसी की विशेषता नहीं बताता।",
+   "vo_why_sonu": "सोनू, यह नाम वाला शब्द है। विशेषता बताने वाला शब्द ढूँढिए।",
+   "vo_why_ka": "का, यह जोड़ने वाला शब्द है। विशेषता बताने वाला शब्द ढूँढिए।",
    "vo_name_bhoora": "भूरा",
    "vo_rev_g6_bhoora": "भूरा, कुत्ते का रंग बताता है। भूरा पर टैप कीजिए।",
-   "vo_why_kutta": "कुत्ता, यह नाम वाला शब्द है, विशेषता नहीं।",
+   "vo_why_kutta": "कुत्ता, यह नाम वाला शब्द है। कुत्ता कैसा है, यह बताने वाला शब्द ढूँढिए।",
    "vo_rev_g6_chhota": "छोटा, कुत्ते का आकार बताता है। छोटा पर टैप कीजिए।",
-   "vo_why_kutte": "कुत्ते, यह नाम वाला शब्द है, विशेषता नहीं।",
-   "vo_why_ki": "की, यह शब्द किसी की विशेषता नहीं बताता।",
-   "vo_why_poonchh": "पूँछ, यह नाम वाला शब्द है, विशेषता नहीं।",
+   "vo_why_kutte": "कुत्ते, यह नाम वाला शब्द है। विशेषता बताने वाला शब्द ढूँढिए।",
+   "vo_why_ki": "की, यह जोड़ने वाला शब्द है। विशेषता बताने वाला शब्द ढूँढिए।",
+   "vo_why_poonchh": "पूँछ, यह नाम वाला शब्द है। पूँछ कैसी है, यह बताने वाला शब्द ढूँढिए।",
    "vo_name_lambi": "लंबी",
    "vo_rev_g6_lambi": "लंबी, पूँछ का आकार बताता है। लंबी पर टैप कीजिए।",
-   "vo_g6_prompt": "कहानी पढ़िए। हर विशेषता वाले शब्द पर टैप कीजिए।",
+   "vo_g6_prompt": "कहानी पढ़िए। हर विशेषता बताने वाले शब्द पर टैप कीजिए।",
    "vo_g6_hint1": "फिर से पढ़िए। रंग, आकार, स्वाद या गुण बताने वाला शब्द ढूँढिए।",
-   "vo_g6_hint2": "विशेषता वाला शब्द बताता है कि कोई चीज़ कैसी है।",
-   "vo_g6_correct": "शाबाश! आपने कहानी के सारे विशेषता वाले शब्द ढूँढ लिए।",
+   "vo_g6_hint2": "विशेषता बताने वाला शब्द बताता है कि कोई चीज़ कैसी है।",
+   "vo_g6_correct": "शाबाश! आपने कहानी के सारे विशेषता बताने वाले शब्द ढूँढ लिए।",
    "vo_g6_line": "सोनू का भूरा कुत्ता छोटा है। कुत्ते की पूँछ लंबी है।",
    "vo_name_suraj": "सूरज",
    "vo_sent_g7_suraj": "आसमान में सूरज बादल हैं।",
@@ -6572,24 +6597,23 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
    "obj_kitab": "assets/Images/obj_kitab.webp",
    "obj_likhna": "assets/Images/obj_likhna.webp",
    "obj_padhna": "assets/Images/obj_padhna.webp",
-   "obj_peela": "assets/Images/obj_peela.webp",
    "obj_phool": "assets/Images/obj_phool.webp",
    "obj_suraj": "assets/Images/obj_suraj.webp",
    "obj_t1_aam": "assets/Images/obj_t1_aam.webp",
    "obj_t1_haathi": "assets/Images/obj_t1_haathi.webp",
    "obj_t1_phool": "assets/Images/obj_t1_phool.webp",
-   "obj_t1_seb": "assets/Images/obj_t1_seb.webp",
    "obj_udna": "assets/Images/obj_udna.webp",
    "scn_gaay_ghaas": "assets/Images/scn_gaay_ghaas.webp",
    "scn_hara_tota": "assets/Images/scn_hara_tota.webp",
+   "scn_hara_tota_perched": "assets/Images/scn_hara_tota_perched.webp",
    "scn_kaale_badal": "assets/Images/scn_kaale_badal.webp",
+   "scn_kaale_badal_rain": "assets/Images/scn_kaale_badal_rain.webp",
    "scn_meena_gubbara": "assets/Images/scn_meena_gubbara.webp",
    "scn_ped_aam": "assets/Images/scn_ped_aam.webp",
    "scn_sonu_kutta": "assets/Images/scn_sonu_kutta.webp",
    "t1_aam_intro": "assets/Images/t1_aam_intro.webp",
    "t1_haathi_intro": "assets/Images/t1_haathi_intro.webp",
-   "t1_phool_intro": "assets/Images/t1_phool_intro.webp",
-   "t1_seb_intro": "assets/Images/t1_seb_intro.webp"
+   "t1_phool_intro": "assets/Images/t1_phool_intro.webp"
   },
   "audio_ext": "ogg",
   "img_ext": "webp"
@@ -6601,9 +6625,7 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
    "eis": "iconic",
    "type": "VISH_LIST",
    "prompt_hi": "",
-   "audio": {
-    "prompt": "vo_t1_prompt"
-   },
+   "audio": {},
    "data": {
     "noun": "हाथी",
     "img": "obj_t1_haathi",
@@ -6644,12 +6666,7 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
      }
     ],
     "close_audio": "vo_t1_close",
-    "close_t": [
-     332,
-     1155,
-     2094,
-     3133
-    ],
+    "close_all": true,
     "no_heading": true
    }
   },
@@ -6712,64 +6729,6 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
    }
   },
   {
-   "id": "T1C",
-   "phase": "tutorial",
-   "eis": "iconic",
-   "type": "VISH_LIST",
-   "prompt_hi": "",
-   "audio": {
-    "prompt": "vo_t1c_prompt"
-   },
-   "data": {
-    "noun": "सेब",
-    "img": "obj_t1_seb",
-    "img_intro": "t1_seb_intro",
-    "emoji": "🍎",
-    "lines": [
-     {
-      "adj": "लाल",
-      "audio": "vo_t1c_l1",
-      "t": [
-       342,
-       1358
-      ]
-     },
-     {
-      "adj": "गोल",
-      "audio": "vo_t1c_l2",
-      "t": [
-       336,
-       1355
-      ]
-     },
-     {
-      "adj": "मीठा",
-      "audio": "vo_t1c_l3",
-      "t": [
-       316,
-       1953
-      ]
-     },
-     {
-      "adj": "रसीला",
-      "audio": "vo_t1c_l4",
-      "t": [
-       327,
-       1462
-      ]
-     }
-    ],
-    "close_audio": "vo_t1c_close",
-    "close_t": [
-     353,
-     1235,
-     2207,
-     3210
-    ],
-    "no_heading": true
-   }
-  },
-  {
    "id": "T1D",
    "phase": "tutorial",
    "eis": "iconic",
@@ -6819,31 +6778,11 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
      }
     ],
     "close_audio": "vo_t1d_close",
-    "rule": "रंग, आकार, स्वाद या गुण बताने वाले शब्द विशेषण कहलाते हैं।",
-    "rule_audio": "vo_t1_rule",
     "close_t": [
      319,
      1176,
      2318,
      3332
-    ],
-    "rule_hl": [
-     [
-      "रंग",
-      2960
-     ],
-     [
-      "आकार",
-      3800
-     ],
-     [
-      "स्वाद",
-      4780
-     ],
-     [
-      "गुण",
-      5970
-     ]
     ],
     "no_heading": true
    }
@@ -6856,8 +6795,7 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
    "prompt_hi": "",
    "audio": {
     "prompt": "vo_t2_prompt",
-    "line": "vo_t2_line",
-    "summary": "vo_t2_summary"
+    "line": "vo_t2_line"
    },
    "data": {
     "tokens": [
@@ -6890,15 +6828,12 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
      {
       "i": 3,
       "audio": "vo_t2_d1"
-     },
-     {
-      "i": 4,
-      "audio": "vo_t2_d2"
      }
     ],
     "scene_img": "scn_meena_gubbara",
     "scene_emoji": "🎈",
     "deck_plain": true,
+    "no_links": true,
     "no_heading": true
    }
   },
@@ -6910,8 +6845,7 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
    "prompt_hi": "",
    "audio": {
     "prompt": "vo_t3_prompt",
-    "line": "vo_t3_line",
-    "summary": "vo_t3_summary"
+    "line": "vo_t3_line"
    },
    "data": {
     "tokens": [
@@ -6954,21 +6888,14 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
       "audio": "vo_t3_d1"
      },
      {
-      "i": 1,
-      "audio": "vo_t3_d2"
-     },
-     {
       "i": 3,
       "audio": "vo_t3_d3"
-     },
-     {
-      "i": 4,
-      "audio": "vo_t3_d4"
      }
     ],
     "scene_img": "scn_ped_aam",
     "scene_emoji": "🌳",
     "deck_plain": true,
+    "no_links": true,
     "no_heading": true
    }
   },
@@ -6977,7 +6904,7 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
    "phase": "guided",
    "eis": "symbolic",
    "type": "WORD_CARDS",
-   "prompt_hi": "विशेषता वाले शब्द पर टैप कीजिए।",
+   "prompt_hi": "चित्र देखकर विशेषता बताने वाला शब्द चुनिए।",
    "audio": {
     "prompt": "vo_g1_prompt",
     "hint1": "vo_g1_hint1",
@@ -7000,8 +6927,8 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
       "word": "पीला",
       "correct": true,
       "audio": "vo_name_peela",
-      "img": "obj_peela",
-      "emoji": "🟨"
+      "img": "obj_t1_aam",
+      "emoji": "🥭"
      },
      {
       "word": "दौड़ना",
@@ -7018,7 +6945,7 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
    "phase": "guided",
    "eis": "symbolic",
    "type": "WORD_CARDS",
-   "prompt_hi": "विशेषता वाले शब्द पर टैप कीजिए।",
+   "prompt_hi": "चित्र देखकर विशेषता बताने वाला शब्द चुनिए।",
    "audio": {
     "prompt": "vo_g2_prompt",
     "hint1": "vo_g2_hint1",
@@ -7059,7 +6986,7 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
    "phase": "guided",
    "eis": "enactive",
    "type": "WORD_HUNT",
-   "prompt_hi": "वाक्य में विशेषता वाले शब्दों पर टैप कीजिए।",
+   "prompt_hi": "वाक्य में विशेषता बताने वाले शब्दों पर टैप कीजिए।",
    "audio": {
     "prompt": "vo_g3_prompt",
     "hint1": "vo_g3_hint1",
@@ -7105,7 +7032,8 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
     "hint3_hand": true,
     "scene_img": "scn_gaay_ghaas",
     "scene_emoji": "🐄",
-    "deck_plain": true
+    "deck_plain": true,
+    "no_links": true
    }
   },
   {
@@ -7113,7 +7041,7 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
    "phase": "guided",
    "eis": "enactive",
    "type": "ADJ_MATCH",
-   "prompt_hi": "विशेषण शब्द को उसके सही शब्द से मिलाइए।",
+   "prompt_hi": "विशेषता बताने वाले शब्द को उसके सही शब्द से मिलाइए।",
    "audio": {
     "prompt": "vo_g4_prompt",
     "hint1": "vo_g4_hint1",
@@ -7195,7 +7123,7 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
    "phase": "practice",
    "eis": "enactive",
    "type": "WORD_HUNT",
-   "prompt_hi": "कहानी में विशेषता वाले शब्दों पर टैप कीजिए।",
+   "prompt_hi": "कहानी में विशेषता बताने वाले शब्दों पर टैप कीजिए।",
    "audio": {
     "prompt": "vo_g6_prompt",
     "hint1": "vo_g6_hint1",
@@ -7267,7 +7195,8 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
     ],
     "hint3_hand": true,
     "scene_img": "scn_sonu_kutta",
-    "scene_emoji": "🐕"
+    "scene_emoji": "🐕",
+    "no_links": true
    }
   },
   {
@@ -7289,6 +7218,7 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
     "answer": "काले",
     "hint3_hand": false,
     "scene_img": "scn_kaale_badal",
+    "scene_anim": "scn_kaale_badal_rain",
     "scene_emoji": "🌧️",
     "options": [
      {
@@ -7350,6 +7280,7 @@ body:has(#stage.tut){ background:#FFFFFF !important; }
     "answer": "हरा",
     "hint3_hand": false,
     "scene_img": "scn_hara_tota",
+    "scene_anim": "scn_hara_tota_perched",
     "scene_emoji": "🦜",
     "options": [
      {
@@ -7959,11 +7890,11 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "6c019e4c3464";
+var __AUDIO_V = "4061de3f21b5";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
-var __IMG_V = "ed05828e2119";
+var __IMG_V = "5bccaddfcfbd";
 const _iv = (u)=> (/^__IMG/.test(__IMG_V) ? u : u + "?v=" + __IMG_V);
 function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
@@ -20947,7 +20878,8 @@ if(document.fonts && document.fonts.load){
          curve to the naming word it describes — token.of = that noun's index in d.tokens. Each link is
          its own HTML layer so the demo can hide it with a *seq-hidden class (the capture strips those,
          which paints the settled state) and a test screen never shows one before the child finds it. */
-      const hasLinks = d.tokens.some(t => t && t.of != null);
+      /* 2026-12-11 SME «remove arrows»: data.no_links keeps the noun pairing in the data, draws no arrow */
+      const hasLinks = !d.no_links && d.tokens.some(t => t && t.of != null);
       const lk = document.createElement("div"); lk.className = "wh-links";
       const linkTo = {};
       if(hasLinks){ card.classList.add("has-links"); card.appendChild(lk); }
@@ -21118,7 +21050,7 @@ if(document.fonts && document.fonts.load){
         let k = 0, pk = 0;
         const step = ()=>{
           document.querySelectorAll(".wh-w.is-reading").forEach(n => n.classList.remove("is-reading"));
-          if(k >= steps.length){ say(A(slide, "summary"), ()=> setTimeout(finish, 300)); return; }
+          if(k >= steps.length){ if(A(slide, "summary")) say(A(slide, "summary"), ()=> setTimeout(finish, 300)); else setTimeout(finish, 300); return; }
           const s = steps[k++], c = chips[s.i];
           if(c){
             c.classList.add("is-reading");
@@ -21320,8 +21252,8 @@ if(document.fonts && document.fonts.load){
       state.ownsAudio = true; setNavActive(false);
       if(typeof setSwMood === "function") setSwMood("teach");
       let shown = 0, busy = true, finished = false, idleT = 0;
-      const all = ()=> [A(slide, "prompt")].concat(d.lines.slice(0, shown).map(l => clip(l.audio)));
-      state.replayAudio = ()=> say(A(slide, "prompt"), ()=>{});
+      const all = ()=> (A(slide, "prompt") ? [A(slide, "prompt")] : []).concat(d.lines.slice(0, shown).map(l => clip(l.audio)));
+      state.replayAudio = ()=>{ if(A(slide, "prompt")) say(A(slide, "prompt"), ()=>{}); };
       const arm = ()=>{ clearTimeout(idleT); if(finished) return;
         idleT = setTimeout(()=>{ if(!live() || finished || busy) return;
           pic.classList.remove("vl-nudge"); void pic.offsetWidth; pic.classList.add("vl-nudge");
@@ -21381,6 +21313,8 @@ if(document.fonts && document.fonts.load){
           hlT.push(setTimeout(()=>{
             if(!live()) return;
             const ms = (typeof _curVoMs === "number" && _curVoMs) || (typeof _clipMs === "function" ? _clipMs(csrc) : 4000);
+            /* 2026-12-11 «ये सभी शब्द हाथी की विशेषता बता रहे हैं»: the line names no single word - all four light together */
+            if(d.close_all){ hlT.push(setTimeout(()=>{ if(live()) adjs.forEach(e => e.classList.add("vl-w-keep")); }, 250)); return; }
             /* each word lights at its measured onset in the clip (close_t, from _tools/vo_marks.py) */
             if(Array.isArray(d.close_t) && d.close_t.length === adjs.length){
               adjs.forEach((e, i) => hlT.push(setTimeout(()=>{ if(live()) e.classList.add("vl-w-keep"); }, Math.max(0, d.close_t[i] - 40))));
@@ -21439,7 +21373,9 @@ if(document.fonts && document.fonts.load){
       if(typeof sfxPopSoft === "function") setTimeout(sfxPopSoft, enterMs2 - 150);
       setTimeout(()=>{ if(!live()) return; pic.classList.remove("vl-in", "vl-in-" + kind, "vl-in-clip", "vl-walking");
         if(walker) walker.remove();
-        say(A(slide, "prompt"), ()=>{ if(!live()) return; busy = false; pic.classList.add("vl-live"); arm(); }); }, enterMs2);
+        /* 2026-12-11 SME: T1 has no opening line any more - the elephant comes, then the tap */
+        const ready = ()=>{ if(!live()) return; busy = false; pic.classList.add("vl-live"); arm(); };
+        if(A(slide, "prompt")) say(A(slide, "prompt"), ready); else ready(); }, enterMs2);
     }
   };
 
@@ -21772,11 +21708,20 @@ if(document.fonts && document.fonts.load){
     mount(host, slide){
       const d = slide.data, mine = state.idx, live = ()=> state.idx === mine;
       const stage = document.createElement("div"); stage.className = "st-stage";
-      stage.innerHTML = '<div class="st-scene">' + imgOrEmoji(d.scene_img, d.scene_emoji, "st-img", "st-emoji") + "</div>" +
+      const animate = d.scene_anim && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      stage.innerHTML = '<div class="st-scene">' + imgOrEmoji(animate ? d.scene_anim : d.scene_img, d.scene_emoji, "st-img", "st-emoji") + "</div>" +
         /* each word its own span so the read-out can light them one at a time (2026-12-08) */
         '<div class="st-sentence"><span class="st-txt">' + (d.sentence_pre || "").trim().split(/\s+/).filter(Boolean).map(w => '<span class="st-w">' + w + "</span>").join(" ") +
         '</span><span class="st-blank"><span class="st-fill"></span></span><span class="st-txt">' +
         (d.sentence_post || "").trim().split(/\s+/).filter(Boolean).map(w => '<span class="st-w">' + w + "</span>").join(" ") + "</span></div>" + '<div class="st-opts"></div>';
+      const picture = stage.querySelector(".st-img");
+      if(animate && d.scene_img && picture){
+        const showEmoji = picture.onerror;
+        picture.onerror = () => {
+          picture.onerror = showEmoji;
+          picture.src = _iv(`assets/Images/${d.scene_img}.${IMG_EXT}`);
+        };
+      }
       host.appendChild(stage);
       const row = stage.querySelector(".st-opts"), blank = stage.querySelector(".st-blank"), fill = stage.querySelector(".st-fill");
       const list = d.options.slice();
@@ -21928,6 +21873,19 @@ if(document.fonts && document.fonts.load){
       setTimeout(()=>{ if(state.revealing && !isPlaying){ state.revealing = false; hints.arm(); } }, 14000);
     }
   };
+
+  /* ---- 2026-12-11 SME «title text not in curve; needs proper curve applied»: the cover title is written ON a true
+     arc (SVG textPath), so every letter follows one smooth curve - the old per-word tilt (hi03ArcTitle) looked broken */
+  function vhCurveTitle(){
+    const t = document.getElementById("sgTitle"); if(!t || t.dataset.vhCurve) return;
+    const txt = ((typeof CARD !== "undefined" && CARD.title && CARD.title.hi) || t.textContent).trim(); if(!txt) return;
+    t.dataset.vhCurve = "1";
+    const W = 860, H = 128, R = 1600, y0 = 118, half = 410, cx = W / 2;
+    t.innerHTML = '<svg class="vh-title-arc" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + txt + '">' +
+      '<defs><path id="vhTitlePath" d="M ' + (cx - half) + ' ' + y0 + ' A ' + R + ' ' + R + ' 0 0 1 ' + (cx + half) + ' ' + y0 + '"/></defs>' +
+      '<text class="vh-title-text"><textPath href="#vhTitlePath" startOffset="50%" text-anchor="middle">' + txt + '</textPath></text></svg>';
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", vhCurveTitle); else vhCurveTitle();
 
   /* ---- landing: each picture tile carries its describing word (the engine's concept_strip shows only the picture) */
   function vhLandingLabels(){
