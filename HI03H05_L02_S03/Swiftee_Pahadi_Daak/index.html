@@ -51,7 +51,7 @@ h1,h2,p{margin:0 0 .55em}h1{font-size:2em;line-height:1.25}
 .farewell-wave{position:absolute;width:11%;transform:translate(-50%,-96%);pointer-events:none}
 .title-scene{position:absolute;inset:0;pointer-events:none;--walk-start:11%}
 .title-scene img{display:block;width:100%;height:auto}
-.title-jeep,.title-wave,.title-walk,.title-flag,.title-driver,.title-wheel{position:absolute}
+.title-jeep,.title-speech,.title-walk,.title-flag,.title-driver,.title-wheel{position:absolute}
 .title-jeep{width:55%;left:30%;bottom:11%}
 .title-jeep::before{content:"";position:absolute;z-index:-1;inset:auto -4% -3% -5%;height:16%;
   background:radial-gradient(ellipse,#4b352a92,transparent 68%)}
@@ -66,13 +66,14 @@ h1,h2,p{margin:0 0 .55em}h1{font-size:2em;line-height:1.25}
   background:url('assets/Title/title_jeep.webp') 20.27% 100% / 573% auto no-repeat}
 .title-wheel.rear{left:16.74%}
 .title-wheel.front{left:67.37%;background-position:81.62% 100%}
-.title-wave{width:13%;left:calc(var(--walk-start) + 1%);bottom:13%}
+.title-speech{aspect-ratio:380 / 410;
+  background:url('assets/Title/swifty_intro_speech_v2_strip.webp') 0% 0 / 1500% 100% no-repeat}
 .title-walk{display:none;left:var(--walk-start);bottom:13%;width:15%;aspect-ratio:1;
   background:url('assets/Art/swiftee_walk.webp') 0% 0 / 400% 100% no-repeat}
 .title-flag{width:7%;right:9.2%;bottom:31.2%}
 .title-flag::before{content:"";position:absolute;z-index:-1;left:28%;bottom:1%;width:37%;height:6%;
   background:radial-gradient(ellipse,#46361978,transparent 72%)}
-.title-cover[data-stage=boarding] .title-wave,.title-cover[data-stage=departing] .title-wave{display:none}
+.title-cover[data-stage=boarding] .title-speech,.title-cover[data-stage=departing] .title-speech{display:none}
 .title-cover[data-stage=boarding] .title-walk{display:block;
   animation:title-board 2s linear both,title-stride .46s steps(4,jump-none) infinite}
 .title-cover:is([data-stage=seated],[data-stage=idling],[data-stage=departing]) :is(.title-driver,.title-driver-legs,.title-footwell,.title-wheel,.title-steering-column){display:block}
@@ -191,7 +192,7 @@ canvas{transform-origin:21% 50%;transition:transform .55s cubic-bezier(.25,.7,.3
 .qwrap.is-leaving .puzzle-layout{animation:puzzle-out .28s ease-in both}
 /* 2026-12-07 «Swiftee ko itna bada, is jagah par» (the box drawn on the cover): Swiftee waves big, bottom-left on the
    path; the walk-to-the-jeep sprite is the same size so nothing jumps when he starts walking */
-.title-wave{width:20%;left:3.2%;bottom:9.6%}
+.title-speech{width:20%;left:3.5%;bottom:10.3%}
 .title-walk{width:21%;bottom:9.6%}
 .title-scene{--walk-start:2.4%}
 @keyframes title-board{
@@ -203,7 +204,7 @@ canvas{transform-origin:21% 50%;transition:transform .55s cubic-bezier(.25,.7,.3
 /* 2026-12-07 slower cover: a longer walk, a «seated» beat (Swiftee at the wheel, jeep still), a longer drive-off */
 /* 2026-12-10 «Swiftee chal ke gaadi mein baithe, utna hi animation thoda tez»: the walk + hop in 3.4 s -> 2.2 s (steps quicker too) */
 .title-cover[data-stage=boarding] .title-walk{animation:title-board 2.2s linear both,title-stride .36s steps(4,jump-none) infinite}
-.title-cover:is([data-stage=seated],[data-stage=idling]) .title-wave{display:none}
+.title-cover:is([data-stage=seated],[data-stage=idling]) .title-speech{display:none}
 .title-cover:is([data-stage=seated],[data-stage=idling]) .title-jeep>img:first-child{
   clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,
     50% 28%,58.8% 28%,58.8% 40.7%,60.5% 41.7%,59.1% 48.5%,58.8% 51.1%,50% 51.1%,50% 28%,0 0)}
@@ -227,7 +228,10 @@ canvas{transform-origin:21% 50%;transition:transform .55s cubic-bezier(.25,.7,.3
 @keyframes opt-slide{from{opacity:0;transform:translateX(1.5cqw)}}
 @keyframes opt-light{from{opacity:0;filter:brightness(.65)}}
 .gm-hand{position:absolute;width:clamp(27px,4.7cqw,68px);pointer-events:none;z-index:5;left:0;top:0;
-  filter:drop-shadow(0 .3em .5em rgba(0,0,0,.3));transition:left .55s ease-in-out,top .55s ease-in-out}
+  filter:drop-shadow(0 .3em .5em rgba(0,0,0,.3))}
+/* 2026-12-14 «hand nudge right se kyu aata hai»: no sliding across from the right option - it pops in on each option's centre */
+.gm-hand.pop{animation:gm-hand-pop .3s ease-out}
+@keyframes gm-hand-pop{from{opacity:0;transform:scale(.7)}}
 .gm-hand[hidden]{display:none}
 .gm-hand.tap{animation:gm-tap .5s ease-in-out}
 @keyframes gm-tap{50%{transform:translateY(-.4em) scale(.92)}}
@@ -295,8 +299,8 @@ canvas{transform-origin:21% 50%;transition:transform .55s cubic-bezier(.25,.7,.3
   color:#ff8a00;-webkit-text-stroke:.1em #fff;paint-order:stroke fill;text-shadow:0 .05em .12em #0b1e2e66}
 .qwrap[data-kind] #question .blank.say{background:#ffffff55;box-shadow:0 0 0 .08em #ff8a0099}
 
-/* Keep the question and its choices above the buffalo’s sitting silhouette. */
-.qwrap[data-kind="buffalo"] .puzzle-layout{top:3.8%;right:3.5%}
+/* Keep the question and its choices above the grazing buffalo. */
+.qwrap[data-kind="buffalo"] .puzzle-layout{top:11%;right:3.5%}   /* 2026-12-14 «thoda niche» */
 
 /* 2026-12-14 «option box ka color change karo, text highlight ho tab outline puri white, option box ka color sahi karo»:
    golden-yellow option boxes (the jeep's yellow) with navy words; anything highlighted - the word being said, the
@@ -312,6 +316,10 @@ canvas{transform-origin:21% 50%;transition:transform .55s cubic-bezier(.25,.7,.3
   box-shadow:0 0 0 .3cqw #ff8a00,0 .36cqw 0 #c98a12}
 .qwrap[data-kind] #question .qw.say,.qwrap[data-kind] #question .blank.filled.say,.qwrap[data-kind] #question .blank.filled{
   color:#ff8a00;-webkit-text-stroke:.16em #fff;paint-order:stroke fill;text-shadow:none}
+/* 2026-12-14 bakriyaan question: a little higher, so the options stay clear of the goats' heads */
+.qwrap[data-kind="goats"] .puzzle-layout{top:5% !important}
+/* 2026-12-14 «itna niche karo sab question»: every question (कीचड़, बकरियाँ, गुफा, भैंस) sits lower, at the same height. */
+.qwrap[data-kind] .puzzle-layout{top:16% !important}
 </style>
 <main id="game" aria-label="स्विफ्टी की पहाड़ी यात्रा">
 <canvas width="1280" height="720" aria-label="पहाड़ी सड़क पर डाक जीप"></canvas>
@@ -361,11 +369,7 @@ canvas{transform-origin:21% 50%;transition:transform .55s cubic-bezier(.25,.7,.3
       <div class="title-wheel rear"></div><div class="title-wheel front"></div>
     </div>
     <div class="title-walk"></div>
-    <picture class="title-wave">
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/Title/title_swiftee_wave.webp">
-      <source type="image/webp" srcset="assets/Title/title_swiftee_wave_anim.webp">
-      <img src="assets/Title/title_swiftee_wave.gif" alt="">
-    </picture>
+    <div class="title-speech" id="title-speech"></div>
   </div>
 </section>
 <section class="retry-scene" id="out" aria-labelledby="retry-message" hidden>
@@ -391,11 +395,11 @@ const TRY = 'फिर से कोशिश कीजिए।';
 // Each of the three deliveries has one question on the preceding stretch.
 const events = [
   {kind:'mud', at:2680, name:'कीचड़', pre:['गाड़ी कीचड़ में फँस गई!','stuck'], sentence:'कीचड़ ___ है।', words:['गीला','सूखा'], answer:'गीला', hint:'कीचड़ में पानी दिख रहा है। कीचड़ कैसा है?', feedback:'गाड़ी कीचड़ से निकल गई!'},
-  {kind:'goats', at:4730, name:'बकरियाँ', pre:['रास्ते में बहुत सारी बकरियाँ हैं!','goats']},
+  {kind:'goats', at:4560, name:'बकरियाँ', pre:['रास्ते में बहुत सारी बकरियाँ हैं!','goats'], sentence:'बकरियाँ ___ हैं।', words:['काली','सफ़ेद'], answer:'सफ़ेद', hint:'बकरियाँ कैसी हैं?', feedback:'शाबाश!'},
   {kind:'house', at:5660, name:'पहला घर', style:0},
-  {kind:'cave', at:8600, name:'अँधेरी गुफा', pre:['गाड़ी की लाइट जलाने के लिए उत्तर दीजिए।','dark'], sentence:'गुफा का रास्ता ___ है।', words:['उजला','अँधेरा'], answer:'अँधेरा', hint:'गुफा में उजाला है या अँधेरा?', feedback:'लाइट जल गई! अब रास्ता दिख रहा है।'},
+  {kind:'cave', at:8600, name:'अँधेरी गुफा', pre:['गाड़ी की लाइट जलाने के लिए उत्तर दीजिए।','dark'], sentence:'गुफा में ___ है।', words:['अँधेरा','उजाला'], answer:'अँधेरा', hint:'गुफा में चारों तरफ़ क्या है?', feedback:'लाइट जल गई! अब रास्ता दिख रहा है।'},
   {kind:'house', at:12840, name:'दूसरा घर', style:1},
-  {kind:'buffalo', at:16620, name:'भैंस', pre:['आगे पहाड़ियों के बीच भैंस दिख रही है।','buffalo'], sentence:'सामने ___ भैंस दिख रही है।', words:['खड़ी','बैठी'], answer:'बैठी', hint:'भैंस के पैर मुड़े हैं। भैंस क्या कर रही है?', feedback:'सही! भैंस बैठी है।'},
+  {kind:'buffalo', at:16620, name:'भैंस', pre:['आगे पहाड़ियों के बीच भैंस दिख रही है।','buffalo'], sentence:'भैंस ___ है।', words:['काली','सफ़ेद'], answer:'काली', hint:'भैंस कैसी है?', feedback:'शाबाश!'},
   {kind:'house', at:23990, name:'तीसरा घर', style:2}
 ];
 const HOUSE_WIDTHS = [465,450,480];
@@ -404,7 +408,13 @@ let qn = 0; events.forEach(e => { if(e.sentence) e.q = ++qn; if(e.kind === 'hous
 const CAVE_INDEX = events.findIndex(e => e.kind === 'cave');
 const CAVE = [8120, 10310];
 const CAVE_MOUTH_DISTANCE = 1340;
-const CAVE_ENTRY_CUT = CAVE[0]+153;
+const CAVE_ENTRY_CUT = CAVE[0]+338;
+const CAVE_RIDGE_WIDTH = CAVE_MOUTH_DISTANCE/(.82-.17);
+const CAVE_RIDGE_HEIGHT = 450;
+const CAVE_ENTRANCE_X_SCALE = 1.65, CAVE_ENTRANCE_HEIGHT = 700;
+const CAVE_EXIT_X_SCALE = 1.42, CAVE_EXIT_HEIGHT = 675;
+const CAVE_RIDGE_PAST_EXIT = CAVE_RIDGE_WIDTH*(1-.82)*CAVE_EXIT_X_SCALE+2;
+const CAVE_RIDGE_FOOT = 35;
 const CLEAR_TIME = {mud:.55, goats:5.3, cave:.7};
 const GOAT_SPEED = 175;
 const VIEW_WIDTH = 1280;
@@ -413,15 +423,20 @@ const VIEW_WIDTH = 1280;
 const DRIVE_PACE = 1.5;
 const JX = 290, MAXV = 335, SAFE = 240, GREEN = 230, RED = 290;   // 2026-12-09 speed meter zones: green < 230 < yellow < 290 < red   // 2026-12-07 «thoda aur left»: was 360
 const BUFFALO_SPOT = 345, BUFFALO_SIZE = 252;
-const BUFFALO_RISE = .68, BUFFALO_TURN = .28, BUFFALO_SPEED = 245;
+// 2026-12-14 «face dusari side, chalna thoda tez»: grazes facing the road ahead, so no turn; faster walk.
+const BUFFALO_RISE = .50, BUFFALO_TURN = 0, BUFFALO_SPEED = 310;
+const BUFFALO_TURN_FRAMES = 6, BUFFALO_WALK_FRAMES = 12;
+const BUFFALO_STRIDE = 144, BUFFALO_BITE_PERIOD = 1.44;
 const BUFFALO_WALK_START = BUFFALO_RISE+BUFFALO_TURN;
 const BUFFALO_EXIT_DISTANCE = VIEW_WIDTH-JX-BUFFALO_SPOT+BUFFALO_SIZE/2+12;
 const BUFFALO_EXIT_SECONDS = BUFFALO_WALK_START+BUFFALO_EXIT_DISTANCE/BUFFALO_SPEED;
 
+const CAVE_EXIT_APPROACH_DISTANCE = 1400;
 const CAVE_EXIT_SCREEN_X = 1110;
 const CAVE_EXIT_CAMERA_X = CAVE[1]-CAVE_EXIT_SCREEN_X;
 const CAVE_EXIT_HOLD_FROM = CAVE_EXIT_CAMERA_X+JX;
-const CAVE_EXIT_HOLD_TO = CAVE[1]+105;
+const CAVE_EXIT_HOLD_TO = CAVE[1]-230;
+const CAVE_EXIT_DAYLIGHT_AT = CAVE[1]+105;
 const JEEP_DRAW = 1.18;                     // 2026-12-07 «Swiftee thoda bada»: the jeep + Swiftee drawn 18% bigger (from the road contact point)
 const JEEP_WHEEL_SCALE = 1.5, JEEP_BODY_WIDTH = 1.69, JEEP_BODY_HEIGHT = 1.78;
 const JEEP_BODY_Y = 24 * (JEEP_BODY_HEIGHT - JEEP_WHEEL_SCALE);
@@ -448,7 +463,8 @@ const roadPoints = [
   [-620,535],[0,526],[200,478],[510,414],[770,435],[1020,457],
   [1300,448],[1460,426],[1660,389],[1860,408],[2100,438],[2340,421],
   [2580,405],[2830,405],[3460,620],[3730,455],[3990,325],[4230,383],
-  [4500,489],[4810,470],[5280,358],[5490,360],[5800,360],[6150,360],
+  /* 2026-12-14 «bakriyaan plain raaste mein ho, pahadi ke upar ya neeche nahi»: level ground for the jeep and the herd */
+  [4460,470],[5260,470],[5490,360],[5800,360],[6150,360],
   [6400,360],[6540,385],[6790,437],[7050,414],[7260,381],[7700,515],
   [7980,497],[8180,491],[8480,481],[8820,510],[9090,461],[9370,487],
   [9660,443],[9950,500],[10250,484],[10470,447],[10700,390],[10930,365],
@@ -477,11 +493,14 @@ const slope = x => (road(x+6) - road(x-6))/12;                          // > 0 =
 const viewRoad = x => road(x)-cameraY;
 function caveExitCameraWeight(){
   return ease((position-CAVE_EXIT_HOLD_FROM+290)/290)*
-    (1-ease((position-CAVE_EXIT_HOLD_TO)/520));
+    (1-ease((position-CAVE_EXIT_HOLD_TO)/640));
 }
 function cameraX(){
   if(mode === 'exit_drive' || mode === 'finish') return FINAL_CAMERA_X;
-  return lerp(position-JX,CAVE_EXIT_CAMERA_X,caveExitCameraWeight());
+  // Frame the jeep farther to the right until the cave mouth has passed behind it.
+  const lookBack = 250 * (1-ease((position-CAVE[1]-570)/520));
+  const followX = position-JX-(position >= CAVE_EXIT_HOLD_TO ? lookBack : 0);
+  return lerp(followX,CAVE_EXIT_CAMERA_X,caveExitCameraWeight());
 }
 function fitWheel(x){
   const radius = JEEP_WHEEL_RADIUS;
@@ -538,8 +557,10 @@ const voQ = []; let voCur = null;
    Re-measure if these clips are re-recorded. */
 const SAY_T = {
   q1:[350,700,1080], full1:[0,480,790],
-  q2:[0,330,490,850,1180], full2:[0,370,520,890,1290],
-  q3:[0,450,830,1250,1570,1880], full3:[0,400,770,1130,1450,1750]
+  /* 2026-12-14 studio clips: bakriyaan (q2) and bhains (q4) new, gufa is now q3 */
+  q2:[300,900,1250], full2:[300,900,1450],
+  q3:[330,800,1130,1580], full3:[330,800,1230,1830],
+  q4:[300,840,1200], full4:[300,1020,1450]
 };
 function sayTrack(a, t){
   const step = () => {
@@ -572,7 +593,8 @@ const lerp = (a, b, k) => a + (b - a)*Math.max(0, Math.min(1, k));
 
 /* ---------- sound effects: assets/Audio/sfx_gm_<name>.ogg ---------- */
 const SFX_NAMES = ['tap','correct','wrong','horn','brake','mud','mud_exit','goats','cave','question',
-  'deliver','parcel_fall','parcel_load','win','engine','engine_load','engine_start','road','step','headlights','rev','slow','fast'];
+  'deliver','parcel_fall','parcel_load','win','engine','engine_load','engine_start','road','step','headlights','rev','slow','fast',
+  'buffalo_graze','buffalo_hoof'];
 const GOAT_BLEAT_AT = .75, GOAT_VOICE_AT = 1.92;
 let AC = null; const SB = {};
 let musicBuffer = null, musicSource = null, musicGain = null, musicLevel = 0;
@@ -725,6 +747,8 @@ function arrive(e){
     return;
   }
   if(e.kind === 'mud' || e.kind === 'cave') sfx(e.kind, .65);
+  // 2026-12-14: no «आगे पहाड़ियों के बीच भैंस दिख रही है।» line — go straight to the question.
+  if(e.kind === 'buffalo'){ sfx('horn', 1.02); preDone = true; return; }   // 2026-12-14: horn at the buffalo
   setMsg(e.pre[0], e.pre[1], () => { preDone = true; });
 }
 function renderQ(e, word){
@@ -789,9 +813,9 @@ function handStart(){
     const bs = [...$('options').children]; if(!bs.length) return;
     h.hidden = false;
     const r = bs[i % bs.length].getBoundingClientRect(), hw = h.getBoundingClientRect().width;
-    h.style.left = (r.left - box.left + r.width*.79 - hw*.38) + 'px';
-    h.style.top = (r.top - box.top + r.height*.80) + 'px';
-    h.classList.remove('tap');
+    h.style.left = (r.left - box.left + r.width*.5 - hw*.38) + 'px';
+    h.style.top = (r.top - box.top + r.height*.62) + 'px';
+    h.classList.remove('tap','pop'); void h.offsetWidth; h.classList.add('pop');
     setTimeout(() => { if(tok === handTok){ void h.offsetWidth; h.classList.add('tap'); } }, 600);
     i++; setTimeout(go, 1400);
   };
@@ -832,6 +856,7 @@ function closeQ(){
   handStop();
   const e = events[ev];
   if(e.kind === 'mud') sfx('mud_exit', .75);
+  if(e.kind === 'goats') gone[ev] = 0;                            // the right answer: the herd walks off the road
   pauseDrive('after'); phaseT = 0;
   $('message').textContent = e.feedback;                         // already spoken on the card
 }
@@ -921,10 +946,34 @@ function recoverParcel(){
 }
 $('retry').onclick = startRecovery;
 $('restart').onclick = () => reset();
+// Mouth poses sampled every 50 ms from the title narration. Gesture changes fall in pauses.
+const TITLE_SPEECH_CUES = [
+  '0000001343222332000000013224420143333023200044444244332230034321331234',
+  '2132210000000032433102433331032233034331000003324323332034233033332333',
+  '3301033134123210013333320000000000000222233333333023322101233343113333',
+  '321233300000003231330033311333333330000032043313331431243313331000000'
+].join('');
+const titleSpeech = $('title-speech');
+let titleSpeechFrame = 0;
+function updateTitleSpeech(audio){
+  const seconds = audio?.currentTime ?? 0;
+  const pose = audio ? (seconds < 3.95 ? 0 : seconds < 8.35 ? 5 : 10) : Math.floor(titleSpeechFrame / 5) * 5;
+  const mouth = audio && !audio.paused && !audio.muted && audio.volume > 0 ?
+    Number(TITLE_SPEECH_CUES[Math.floor(seconds / .05)] ?? 0) : 0;
+  const frame = reducedMotion.matches ? 0 : pose + mouth;
+  if(frame === titleSpeechFrame) return;
+  titleSpeech.style.backgroundPosition = (frame / 14 * 100) + '% 0';
+  titleSpeechFrame = frame;
+}
 function beginIntro(){
   if(mode !== 'intro' || introStarted) return;
   introStarted = true;
-  const go = () => { if(!introVoDone){ introVoDone = true; phaseT = 0; } };
+  const go = () => {
+    if(introVoDone) return;
+    introVoDone = true;
+    phaseT = 0;
+    updateTitleSpeech();
+  };
   say('intro', go);
   setTimeout(go, 20000);            // never stuck on the cover if the clip stalls
 }
@@ -966,7 +1015,8 @@ window.addEventListener('blur', () => { setControl('gas', false); setControl('br
 function drive(dt){
   clock += dt;
   if(mode === 'intro'){
-    if(!introStarted || !introVoDone) return;          // Swiftee waves while the title line is spoken
+    if(!introStarted) return;
+    if(!introVoDone){ updateTitleSpeech(voCur); return; }
     phaseT += dt;
     const intro = $('intro');
     const before = phaseT - dt;
@@ -1017,10 +1067,10 @@ function drive(dt){
       if(before < GOAT_BLEAT_AT && phaseT >= GOAT_BLEAT_AT) sfx('goats', .65);
       if(before < GOAT_VOICE_AT && phaseT >= GOAT_VOICE_AT) say(e.pre[1], () => { preDone = true; });
     }
-    if(phaseT > 2.3 && e.kind === 'goats' && (preDone || phaseT > 6)){
+    if(phaseT > 2.3 && e.kind === 'goats' && !e.sentence && (preDone || phaseT > 6)){
       gone[ev] = 0;
       pauseDrive('after'); phaseT = 0;
-    } else if(e.sentence && phaseT > 1.6 && (preDone || phaseT > 7)) openQ();
+    } else if(e.sentence && phaseT > (e.kind === 'goats' ? 2.3 : 1.6) && (preDone || phaseT > 7)) openQ();
     return;
   }
   if(mode === 'ask'){ if(e.kind === 'mud') wheelA += 9*dt; return; }
@@ -1091,11 +1141,12 @@ for(const name of ['bg_sky', 'bg_mountains_far', 'bg_hills_mid', 'bg_hills_near'
   'jeep_body_empty', 'jeep_wheel', 'swiftee_driver', 'swiftee_drive_calm_grip', 'swiftee_drive_worried_grip',
   'parcel', 'mud_pit', 'mud_splash',
   'goat_white', 'cave_ridge', 'goat_walk', 'goat_graze', 'goat_bank',
-  'buffalo_resting', 'buffalo_walk', 'buffalo_pond_bank', 'delivery_house_1', 'delivery_house_2', 'delivery_house_3', 'swiftee_walk', 'swiftee_carry',
+  'buffalo_grazing', 'buffalo_turn', 'buffalo_walk', 'buffalo_pond_bank', 'delivery_house_1', 'delivery_house_2', 'delivery_house_3', 'swiftee_walk', 'swiftee_carry',
   'hill_valley', 'hill_meadow', 'cave_interior', 'cave_ground']){
   const img = new Image();
   img.onload = () => {
     art[name] = img;
+    if(name === 'cave_ridge') art.caveRidgeSurface = makeCaveRidgeSurface(img);
     if(name === 'jeep_body_empty'){
       const body = document.createElement('canvas');
       body.width = img.naturalWidth; body.height = img.naturalHeight;
@@ -1119,7 +1170,7 @@ for(const name of ['bg_sky', 'bg_mountains_far', 'bg_hills_mid', 'bg_hills_near'
       art.caveRoadEdge = edge;
     }
   };
-  img.src = 'assets/Art/' + name + '.webp' + (name.startsWith('buffalo_') ? '?v=cartoon-walk' : '');
+  img.src = 'assets/Art/' + name + '.webp' + (name.startsWith('buffalo_') ? '?v=turn-and-stride' : '');
 }
 function drawLayer(img, cam, y, width, height, rate, extendBelow = false, paint = ctx){
   if(!img) return;
@@ -1160,9 +1211,11 @@ function drawHerd(e, cam, progress, approachTime){
   if(progress >= 1) return;
   const walk = art.goat_walk;
   /* 2026-12-07 «bakriyaan badi»: the goats are 1.45x taller, spaced wider so they do not pile up */
-  const offsets = [306, 400, 494, 588, 682];   // first goat clear of the (bigger) jeep's bumper
+  const offsets = [300, 385, 470, 555, 640];   // 2026-12-14 a little closer, so all five stand on the level stretch   // first goat clear of the (bigger) jeep's bumper
   const heights = [63, 59, 65, 58, 68].map(h => h*1.45);
-  const facingLeft = progress === undefined;
+  /* 2026-12-14 «bakri ki gif thi ghaas khata hua»: the herd stands on the road GRAZING (goat_graze) until the answer,
+     then walks off - never the old run-in facing the jeep */
+  const facingLeft = false;
   const elapsed = (progress ?? 0)*CLEAR_TIME.goats;
   offsets.forEach((offset, i) => {
     const height = heights[i];
@@ -1176,7 +1229,7 @@ function drawHerd(e, cam, progress, approachTime){
     if(x < -65 || x > VIEW_WIDTH+65) return;
     const y = viewRoad(world)+3;
     ctx.save(); ctx.translate(x, y); ctx.rotate(Math.atan(slope(world)));
-    ellipse(0,1,height*.46,7,'#513b2460');
+    // 2026-12-14 «bakri ke neeche shadow hatao»: no shadow under the goats.
     if(facingLeft) ctx.scale(-1,1);
     const strideDistance = facingLeft ? 760-approach : distance;
     if(art.goat_graze && strideDistance < 1 && !facingLeft){
@@ -1235,11 +1288,19 @@ function drawHouse(e, cam, active){
   if(x < -width || x > VIEW_WIDTH+width) return;
   const house = art['delivery_house_' + (e.style+1)];
   const height = house ? width*house.naturalHeight/house.naturalWidth : 310;
-  // The verge covers the rear planting and the sprite's lower rim.
-  if(art.goat_bank){
-    const shrubs = art.goat_bank, shrubWidth = [210,185,215][e.style];
-    const shrubHeight = shrubWidth*shrubs.naturalHeight/shrubs.naturalWidth;
-    ctx.drawImage(shrubs,x+[-268,131,111][e.style],y+2-shrubHeight,shrubWidth,shrubHeight);
+  const shrubs = art.goat_bank;
+  if(shrubs){
+    // Sink both ends of the planting into the road so the house's grass skirt meets the hillside.
+    for(const side of [-1,1]){
+      const vergeWidth = side === -1 ? 152 : 176;
+      const vergeHeight = vergeWidth*shrubs.naturalHeight/shrubs.naturalWidth;
+      const vergeX = x+side*(width/2-24);
+      ctx.save();
+      ctx.translate(vergeX,viewRoad(vergeX+cam)+9);
+      ctx.scale(side,1);
+      ctx.drawImage(shrubs,-vergeWidth/2,-vergeHeight,vergeWidth,vergeHeight);
+      ctx.restore();
+    }
   }
   if(house) ctx.drawImage(house,x-width/2,y+14-height,width,height);
   else {
@@ -1259,52 +1320,76 @@ function drawDoorstep(e, cam){
   polygon([[x-26,y-5],[x+26,y-5],[x+43,y+19],[x-49,y+19]],path);
   if(e.done) parcel(x,y);
 }
+function makeCaveRidgeSurface(ridge){
+  const width = CAVE_RIDGE_WIDTH, foot = CAVE_RIDGE_FOOT;
+  const entryHeight = CAVE_ENTRANCE_HEIGHT, height = CAVE_RIDGE_HEIGHT;
+  const entryEnd = .31, exitStart = .69;
+  const entryWidth = width*entryEnd*CAVE_ENTRANCE_X_SCALE;
+  const origin = width*.17*CAVE_ENTRANCE_X_SCALE;
+  const exitX = origin+CAVE[1]-CAVE[0]+width*(exitStart-.82)*CAVE_EXIT_X_SCALE;
+  const exitWidth = width*(1-exitStart)*CAVE_EXIT_X_SCALE;
+  const middleWidth = exitX-entryWidth;
+  const {naturalWidth:srcW,naturalHeight:srcH} = ridge;
+  const surface = document.createElement('canvas');
+  surface.width = Math.ceil(exitX+exitWidth);
+  surface.height = entryHeight+foot;
+  const paint = surface.getContext('2d');
+  paint.drawImage(ridge,0,0,srcW*entryEnd,srcH,0,0,entryWidth+1,surface.height);
+  // Bake the height change once at pixel resolution so the ridge blends cleanly in motion.
+  const middleStart = Math.round(entryWidth), middleEnd = Math.round(exitX);
+  const middleSrc = srcW*(exitStart-entryEnd)/(middleEnd-middleStart);
+  for(let x=middleStart;x<middleEnd;x++){
+    const step = x-middleStart;
+    const middleHeight = lerp(entryHeight,height,ease(step/(middleWidth*.55)));
+    const h = lerp(middleHeight,CAVE_EXIT_HEIGHT,ease((step/middleWidth-.55)/.45));
+    paint.drawImage(ridge,srcW*entryEnd+step*middleSrc,0,middleSrc,srcH,x,entryHeight-h,1,h+foot);
+  }
+  paint.drawImage(ridge,srcW*exitStart,0,srcW*(1-exitStart),srcH,
+    middleEnd,entryHeight-CAVE_EXIT_HEIGHT,exitWidth,CAVE_EXIT_HEIGHT+foot);
+  return {surface,origin};
+}
 function drawCaveRidge(cam){
   const [entrance, exit] = CAVE;
   const entranceX = entrance-cam, exitX = exit-cam;
-  if(exitX+290 < 0 || entranceX-290 > VIEW_WIDTH) return;
+  if(exitX+CAVE_RIDGE_PAST_EXIT < 0 || entranceX-600 > VIEW_WIDTH) return;
   const entranceY = viewRoad(entrance), exitY = viewRoad(exit);
-  const width = CAVE_MOUTH_DISTANCE/(.82-.17), height = 450;
-  const extension = exit-entrance-CAVE_MOUTH_DISTANCE;
   ctx.save();
-  // Align the two mouths in the artwork with the road at each end of the tunnel.
   ctx.transform(1,(exitY-entranceY)/(exit-entrance),0,1,entranceX,entranceY+10);
-  if(art.cave_ridge){
-    const ridge = art.cave_ridge;
-    // Stretch the mountain between the mouths while keeping both openings the same size.
-    const cuts = [0,.31,.69,1];
-    for(let i=0;i<3;i++){
-      const left = cuts[i], fraction = cuts[i+1]-left;
-      const x = width*(left-.17)+(i === 2 ? extension : 0);
-      const segmentWidth = width*fraction+(i === 1 ? extension : 0);
-      ctx.drawImage(ridge,ridge.naturalWidth*left,0,ridge.naturalWidth*fraction,ridge.naturalHeight,
-        x,-height,segmentWidth,height+35);
-    }
+  if(art.caveRidgeSurface){
+    const {surface,origin} = art.caveRidgeSurface;
+    ctx.drawImage(surface,-origin,-CAVE_ENTRANCE_HEIGHT);
   } else {
-    polygon([[-220,22],[-115,-122],[65,-244],[(exit-entrance)*.46,-351],
-      [exit-entrance-230,-268],[exit-entrance+105,-201],[exit-entrance+220,22]],'#566575');
-    ellipse(0,0,87,132,'#141b28'); ellipse(exit-entrance,0,87,132,'#141b28');
+    polygon([[-380,22],[-175,-215],[80,-410],[(exit-entrance)*.46,-460],[exit-entrance-230,-268],[exit-entrance+220,22]],'#566575');
+    ellipse(0,0,230,278,'#141b28'); ellipse(exit-entrance,0,87,132,'#141b28');
   }
   ctx.restore();
 }
 function drawCaveForeground(cam, caveMix){
-  const entering = position < (CAVE[0]+CAVE[1])/2;
-  const gate = entering ? CAVE[0] : CAVE[1];
-  if(Math.abs(position-gate) > 235 || caveMix >= 1) return;
-  const x = gate-cam, y = viewRoad(gate), dir = entering ? 1 : -1;
+  const [entrance, exit] = CAVE;
+  if(position < entrance-225 || position >= CAVE_ENTRY_CUT || caveMix >= 1) return;
+  const x = entrance-cam, y = viewRoad(entrance)+10;
+  const incline = (viewRoad(exit)-viewRoad(entrance))/(exit-entrance);
+  function point(u,v){
+    const dx = CAVE_RIDGE_WIDTH*CAVE_ENTRANCE_X_SCALE*(u-.17);
+    return [x+dx,y+dx*incline-CAVE_ENTRANCE_HEIGHT+(CAVE_ENTRANCE_HEIGHT+CAVE_RIDGE_FOOT)*v];
+  }
   ctx.save();
-  // The near rock lip covers the hood first on entry, then releases the hood first on exit.
+  // Keep the near lip off the road, and trace the artwork's right-hand arch edge.
   ctx.beginPath();
-  ctx.moveTo(x+dir*33,y-196);
-  ctx.bezierCurveTo(x+dir*100,y-167,x+dir*105,y-85,x+dir*103,y+2);
-  ctx.lineTo(x+dir*350,y+2); ctx.lineTo(x+dir*350,y-278);
-  ctx.lineTo(x+dir*33,y-278); ctx.closePath(); ctx.clip();
-  ctx.globalAlpha = 1-caveMix;
+  ctx.moveTo(0,0); ctx.lineTo(VIEW_WIDTH,0);
+  for(let sx=VIEW_WIDTH;sx>=0;sx-=8) ctx.lineTo(sx,viewRoad(sx+cam));
+  ctx.closePath(); ctx.clip();
+  ctx.beginPath();
+  ctx.moveTo(...point(.174,.581));
+  ctx.bezierCurveTo(...point(.218,.592),...point(.240,.661),...point(.243,.738));
+  ctx.bezierCurveTo(...point(.251,.818),...point(.248,.914),...point(.247,1));
+  ctx.lineTo(...point(.345,1)); ctx.lineTo(...point(.345,.37));
+  ctx.lineTo(...point(.174,.37)); ctx.closePath(); ctx.clip();
   drawCaveRidge(cam);
   ctx.restore();
 }
 function caveDepth(){
-  return position >= CAVE_ENTRY_CUT ? 1-ease((position-CAVE[1]+45)/(CAVE_EXIT_HOLD_TO-CAVE[1]+45)) : 0;
+  return position >= CAVE_ENTRY_CUT ? 1-ease((position-CAVE[1]+45)/(CAVE_EXIT_DAYLIGHT_AT-CAVE[1]+45)) : 0;
 }
 function caveExitGeometry(cam){
   return {x:CAVE[1]-cam, y:viewRoad(CAVE[1])+36, width:610, height:397};
@@ -1326,7 +1411,7 @@ function caveExitOpening(exit, paint = ctx){
 const caveExitLayer = document.createElement('canvas');
 caveExitLayer.width = VIEW_WIDTH; caveExitLayer.height = 720;
 const caveExitPaint = caveExitLayer.getContext('2d');
-function drawCaveExitWall(cam,exit,caveMix){
+function drawCaveExitWall(cam,exit,caveMix,exitLight){
   const paint = caveExitPaint;
   const daylight = ease((position-CAVE[1]+220)/370);
   const edge = lerp(VIEW_WIDTH+180,exit.x+exit.width*.44,daylight)-190*ease((position-CAVE[1])/205);
@@ -1340,14 +1425,15 @@ function drawCaveExitWall(cam,exit,caveMix){
   sunlight.addColorStop(0,'#f5ce9460');
   sunlight.addColorStop(.54,'#e8c6a032');
   sunlight.addColorStop(1,'#e8c6a000');
+  paint.globalAlpha = exitLight;
   paint.fillStyle = sunlight; paint.fillRect(0,0,VIEW_WIDTH,720);
+  paint.globalAlpha = 1;
   const fade = paint.createLinearGradient(edge-104,0,edge+60,0);
   fade.addColorStop(0,'#000'); fade.addColorStop(1,'#0000');
   paint.globalCompositeOperation = 'destination-in';
   paint.fillStyle = fade; paint.fillRect(0,0,VIEW_WIDTH,720);
-  // Reveal the opening after the camera settles, with the geometry locked to the road.
+  // The opening is already in the wall as it comes into frame.
   paint.globalCompositeOperation = 'destination-out';
-  paint.globalAlpha = ease((position-CAVE_EXIT_HOLD_FROM)/95);
   paint.beginPath(); caveExitOpening(exit,paint); paint.fill();
   paint.restore();
   ctx.save(); ctx.globalAlpha = caveMix;
@@ -1365,54 +1451,73 @@ function drawBuffalo(e, cam, index){
   }
 
   const walking = art.buffalo_walk;
-  const resting = art.buffalo_resting;
-  if(!resting) return;
+  const grazing = art.buffalo_grazing;
+  const turning = art.buffalo_turn;
+  let sheet = grazing || walking;
+  if(!sheet) return;
 
   let world = bankWorld;
-  let pose = -1;
-  let facing = 1;
+  const chew = Math.floor((clock % BUFFALO_BITE_PERIOD)*9/BUFFALO_BITE_PERIOD);
+  let pose = grazing && !reducedMotion.matches ? [0,1,1,2,2,1,2,0,0][chew] : 0;
+  let facing = -1;   // the grazing art faces left; flip it so she looks ahead (right), like her walk
   if(solved[index] && (ev !== index || mode === 'after')){
     if(ev !== index || !walking || reducedMotion.matches || phaseT >= BUFFALO_EXIT_SECONDS) return;
     if(phaseT < BUFFALO_RISE){
-      pose = phaseT < .14 ? -1 : phaseT < .38 ? 4 : 3;
+      pose = grazing ? 3+Math.min(2,Math.floor(phaseT*3/BUFFALO_RISE)) : 0;
     } else if(phaseT < BUFFALO_WALK_START){
-      pose = 0;
-      const turn = ease((phaseT-BUFFALO_RISE)/BUFFALO_TURN);
-      facing = turn < .5 ? 1-.6*turn : -.7-.6*(turn-.5);
+      const turn = (phaseT-BUFFALO_RISE)/BUFFALO_TURN;
+      if(turning){
+        sheet = turning;
+        pose = Math.min(BUFFALO_TURN_FRAMES-1,Math.floor(turn*BUFFALO_TURN_FRAMES));
+      } else {
+        pose = grazing ? 5 : 0;
+        facing = grazing && turn >= .5 ? -1 : 1;
+      }
     } else {
-      facing = -1;
+      sheet = walking; facing = 1;
       const distance = (phaseT-BUFFALO_WALK_START)*BUFFALO_SPEED;
       world += distance;
-      pose = buffaloWalkPose(distance);
+      pose = Math.floor(distance*BUFFALO_WALK_FRAMES/BUFFALO_STRIDE)%BUFFALO_WALK_FRAMES;
     }
   }
   const x = world-cam, size = BUFFALO_SIZE;
   if(x < -size/2 || x > VIEW_WIDTH+size/2) return;
-  const y = viewRoad(world)-5;
-  ellipse(x,y,pose < 0 ? 89 : 77,7,'#30322355');
-  const baseline = size*.92;
+  // Hooves are at 92% of each frame, so this puts them on the grass line (was -5 → floating).
+  const y = viewRoad(world)+4;
+  const columns = sheet === walking ? 4 : 3;
+  const cell = sheet.naturalWidth/columns;
   ctx.save();
   ctx.translate(x,y);
   ctx.scale(facing,1);
-  if(pose < 0){
-    ctx.drawImage(resting,-size/2,-baseline,size,size);
-  } else {
-    const cell = walking.naturalWidth/3;
-    ctx.drawImage(walking,(pose%3)*cell,Math.floor(pose/3)*cell,cell,cell,-size/2,-baseline,size,size);
-  }
+  ctx.drawImage(sheet,(pose%columns)*cell,Math.floor(pose/columns)*cell,cell,cell,
+    -size/2,-size*.92,size,size);
   ctx.restore();
 }
-function buffaloWalkPose(distance){
-  const step = Math.floor(distance/25)%4;
-  return step === 0 ? 1 : step === 2 ? 2 : 0;
+function buffaloSoundTick(dt, previousPhase){
+  const e = events[ev];
+  if(e?.kind !== 'buffalo' || document.hidden || AC?.state !== 'running') return;
+  if(!solved[ev] && ['drive','pre','ask'].includes(mode) && position > e.at-525){
+    const bite = Math.floor((clock-.18)/BUFFALO_BITE_PERIOD);
+    if(bite > Math.floor((clock-dt-.18)/BUFFALO_BITE_PERIOD)){
+      sfx('buffalo_graze',voCur ? .21 : .38, bite%2 ? .96 : 1.03);
+    }
+  }
+  if(mode !== 'after' || reducedMotion.matches || !art.buffalo_walk || phaseT >= BUFFALO_EXIT_SECONDS) return;
+  const hoofInterval = BUFFALO_STRIDE/(3*BUFFALO_SPEED);
+  const beat = Math.floor((phaseT-BUFFALO_WALK_START)/hoofInterval);
+  if(beat >= 0 && beat > Math.floor((previousPhase-BUFFALO_WALK_START)/hoofInterval)){
+    sfx('buffalo_hoof',.56,beat%2 ? 1.08 : .94);
+  }
 }
 function draw(){
   const cam = cameraX();
   const W = VIEW_WIDTH;
   const caveMix = caveDepth();
   const crossingShade = .98*(1-ease(Math.abs(position-CAVE_ENTRY_CUT)/66));
-  const exitView = position > CAVE[1]-1200 && position < CAVE[1]+430;
+  const exitDistance = CAVE[1]-position;
+  const exitView = exitDistance < CAVE_EXIT_APPROACH_DISTANCE && CAVE[1]-cam+CAVE_RIDGE_PAST_EXIT > 0;
   const exit = exitView ? caveExitGeometry(cam) : null;
+  const exitLight = ease((CAVE_EXIT_APPROACH_DISTANCE-exitDistance)/580);
   const lit = !!solved[CAVE_INDEX];
   if(art.hill_valley){
     drawLayer(art.hill_valley,cam,-41-cameraY*.14,1510,810,.13);
@@ -1424,13 +1529,13 @@ function draw(){
     drawLayer(art.bg_hills_mid, cam, -240, 1536, 750, .28, true);
     drawLayer(art.bg_hills_near, cam, -221, 1664, 830, .48, true);
   }
-  if(caveMix < 1 && !exitView) drawCaveRidge(cam);
-  if(exit && caveMix < 1){
-    ctx.save(); ctx.globalAlpha = ease((position-CAVE[1]-150)/280);
-    ctx.beginPath(); ctx.rect(0,0,Math.max(0,exit.x+exit.width*.66),720); ctx.clip();
-    drawCaveRidge(cam); ctx.restore();
+  if(caveMix < 1){
+    ctx.save();
+    ctx.globalAlpha = 1-caveMix;
+    drawCaveRidge(cam);
+    ctx.restore();
   }
-  if(exit && caveMix > 0) drawCaveExitWall(cam,exit,caveMix);
+  if(exit && caveMix > 0) drawCaveExitWall(cam,exit,caveMix,exitLight);
   else if(caveMix > 0){
     ctx.save(); ctx.globalAlpha = caveMix;
     ctx.fillStyle = '#242b3d'; ctx.fillRect(0,0,W,720);
@@ -1448,8 +1553,8 @@ function draw(){
   ctx.beginPath(); for(let x=0;x<=W;x+=8) ctx.lineTo(x,viewRoad(x+cam)+15);
   ctx.strokeStyle = '#ae8053'; ctx.lineWidth = 30; ctx.stroke();
   if(art.ground_tile && (caveMix < 1 || exitView)) drawRoadTexture(art.ground_tile,cam,0,W);
-  if(caveMix > 0){
-    ctx.save(); ctx.globalAlpha = caveMix;
+  if(caveMix > 0 || exit){
+    ctx.save(); ctx.globalAlpha = exit ? 1 : caveMix;
     if(exit){
       const rock = ctx.createLinearGradient(exit.x-110,0,exit.x+125,0);
       rock.addColorStop(0,'#2a3448'); rock.addColorStop(1,'#2a344800');
@@ -1468,10 +1573,10 @@ function draw(){
     ctx.restore();
   }
 
-  if(exit && exit.x < W+240 && caveMix > 0){
+  if(exit && exit.x < W+265 && caveMix > 0){
     const glow = ctx.createRadialGradient(exit.x,exit.y-29,16,exit.x,exit.y-29,265);
     glow.addColorStop(0,'#fff3bf48'); glow.addColorStop(1,'#ffe6ac00');
-    ctx.save(); ctx.globalAlpha = caveMix*ease((position-CAVE_EXIT_HOLD_FROM)/95);
+    ctx.save(); ctx.globalAlpha = caveMix*exitLight;
     ellipse(exit.x,exit.y-29,265,140,glow);
     ctx.restore();
   }
@@ -1486,7 +1591,7 @@ function draw(){
         ellipse(x+62,y+3,36,2.5,'#512815');
       }
     }
-    if(e.kind === 'goats') drawHerd(e,cam,gone[i],i === ev && mode === 'pre' ? phaseT : 0);
+    if(e.kind === 'goats') drawHerd(e,cam,gone[i],99);   /* 2026-12-14 «bakri jaise pehle khadi thi waisa hi chahiye, ek dam se kyun aa rahi hai»: the herd already stands on the road, it does not run in */
     if(e.kind === 'house') drawDoorstep(e,cam);
   });
   // the jeep
@@ -1503,8 +1608,8 @@ function draw(){
   const lostParcel = parcelOnRoad || (mode === 'recover' && phaseT < PARCEL_LOADED_AT);
   const onJeep = 3 - delivered - (lostParcel || sw?.carry ? 1 : 0);
   const cargo = [[-65, -59], [-48, -59], [-56, -71]];
-  const portalShade = ease((position-CAVE[0]+67)/145)*(1-caveMix)*
-    (1-ease((position-CAVE[0]-110)/143));
+  // Darken only while driving into the cave mouth — not for the rest of the road after the cave.
+  const portalShade = position < CAVE_ENTRY_CUT ? ease((position-CAVE[0]+155)/235)*(1-caveMix) : 0;
   if((mode === 'drive' || mode === 'exit_drive') && speed > (brake ? 42 : 100) && caveMix < .7){
     const braking = brake && !reducedMotion.matches;
     const dust = Math.min(braking ? .53 : .4,speed/(braking ? 460 : 800));
@@ -1703,8 +1808,10 @@ function draw(){
 function frame(time){
   const dt = Math.min(.04, (time - (lastTime || time))/1000);
   const lastStep = sw?.walk;
+  const lastAfterPhase = mode === 'after' ? phaseT : 0;
   lastTime = time;
   drive(dt); updateRide(dt); draw();
+  buffaloSoundTick(dt,lastAfterPhase);
   if(lastStep && sw?.walk && Math.floor(sw.walk*5) > Math.floor(lastStep*5)){
     sfx('step', .38, Math.floor(sw.walk*5)%2 ? .92 : 1.07);
   }

@@ -255,6 +255,7 @@
    "vo_t1_l2": "assets/Audio/vo_t1_l2.ogg",
    "vo_t1_l3": "assets/Audio/vo_t1_l3.ogg",
    "vo_t1_l4": "assets/Audio/vo_t1_l4.ogg",
+   "vo_t1_prompt": "assets/Audio/vo_t1_prompt.ogg",
    "vo_t1b_close": "assets/Audio/vo_t1b_close.ogg",
    "vo_t1b_l1": "assets/Audio/vo_t1b_l1.ogg",
    "vo_t1b_l2": "assets/Audio/vo_t1b_l2.ogg",
@@ -311,13 +312,13 @@
    "vo_t1b_l3": "रसीला आम।",
    "vo_t1b_l4": "पका आम।",
    "vo_t1b_close": "पीला, मीठा, रसीला, पका, ये शब्द बताते हैं कि आम कैसा है।",
-   "vo_t1b_prompt": "यह आम है। आम कैसा है?",
+   "vo_t1b_prompt": "यह आम है। आम कैसा है? आम पर टैप कीजिए।",
    "vo_t1d_l1": "पीला फूल।",
    "vo_t1d_l2": "सुंदर फूल।",
    "vo_t1d_l3": "खिला फूल।",
    "vo_t1d_l4": "ताज़ा फूल।",
    "vo_t1d_close": "पीला, सुंदर, खिला, ताज़ा, ये शब्द बताते हैं कि फूल कैसा है।",
-   "vo_t1d_prompt": "अब फूल को देखिए।",
+   "vo_t1d_prompt": "अब फूल को देखिए। फूल पर टैप कीजिए।",
    "vo_name_laal": "लाल",
    "vo_t2_d1": "लाल शब्द, हमें बताता है कि गुब्बारा कैसा है। इसलिए लाल शब्द विशेषता बताने वाला शब्द है।",
    "vo_t2_prompt": "आइए, इस वाक्य में विशेषता बताने वाला शब्द ढूँढें।",
@@ -446,6 +447,7 @@
    "vo_sent_g2_laal": "लाल चूड़ियाँ।",
    "vo_sent_g2_garam": "गरम चूड़ियाँ।",
    "vo_sent_g2_meethi": "मीठी चूड़ियाँ।",
+   "vo_t1_prompt": "यह देखिए हाथी। हाथी कैसा है? हाथी पर टैप कीजिए।",
    "vo_pt_guided": "चलिए, साथ में करें!",
    "vo_pt_practice": "अब आपकी बारी!"
   },
@@ -489,7 +491,9 @@
    "eis": "iconic",
    "type": "VISH_LIST",
    "prompt_hi": "",
-   "audio": {},
+   "audio": {
+    "prompt": "vo_t1_prompt"
+   },
    "data": {
     "noun": "हाथी",
     "img": "obj_t1_haathi",
@@ -699,6 +703,15 @@
     "scene_emoji": "🎈",
     "deck_plain": true,
     "no_links": true,
+    "line_t": [
+     316,
+     843,
+     1032,
+     1360,
+     1840,
+     2400,
+     2567
+    ],
     "no_heading": true
    }
   },
@@ -761,6 +774,16 @@
     "scene_emoji": "🌳",
     "deck_plain": true,
     "no_links": true,
+    "line_t": [
+     322,
+     812,
+     1155,
+     1320,
+     1820,
+     2080,
+     2380,
+     2553
+    ],
     "no_heading": true
    }
   },
@@ -918,7 +941,16 @@
     "scene_img": "scn_gaay_ghaas",
     "scene_emoji": "🐄",
     "deck_plain": true,
-    "no_links": true
+    "no_links": true,
+    "line_t": [
+     334,
+     720,
+     1100,
+     1620,
+     1920,
+     2340,
+     2487
+    ]
    }
   },
   {
@@ -1081,7 +1113,21 @@
     "hint3_hand": true,
     "scene_img": "scn_sonu_kutta",
     "scene_emoji": "🐕",
-    "no_links": true
+    "no_links": true,
+    "line_t": [
+     394,
+     1086,
+     1260,
+     1800,
+     2360,
+     3020,
+     3986,
+     4553,
+     4828,
+     5200,
+     5800,
+     6041
+    ]
    }
   },
   {

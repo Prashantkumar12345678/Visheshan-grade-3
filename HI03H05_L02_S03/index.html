@@ -6091,6 +6091,33 @@ body:has(#stage.vh-sky), body:has(#stage[data-slide="G4"]){
 /* 2026-12-14 «ye sab nahi chahiye» (the «कुत्ते का रंग» tag under a found word): no category tag under any found word */
 .wh-w .wh-cat, .wh-w.wh-hit .wh-cat:not(.wh-cat-off):not(.wh-seq-hidden){ display:none !important; }
 
+/* 2026-12-14 QA BUG_01: while the speaker replays (and whenever Play is disabled) Play is visibly GREY, not only dead */
+#startGate.vh-ld-busy #sgBtn, #startGate #sgBtn:disabled{ opacity:.45 !important; filter:grayscale(.85) !important;
+  pointer-events:none !important; animation:none !important; }
+
+/* 2026-12-14 speaker replay: आगे grey and not pressable until the replay ends (every screen) */
+body.spk-nav-lock #navBtn.nav-btn, body.spk-nav-lock #navBtn.nav-btn.active, body.spk-nav-lock #navBtn{ pointer-events:none !important; cursor:not-allowed !important;
+  background:#EDEDED !important; color:#C2C2C2 !important; box-shadow:0 4px 0 #D6D6D6 !important; animation:none !important;
+  filter:grayscale(1) !important; transform:translateX(-50%) !important; }
+
+/* 2026-12-14 «T screen pe text 2px bada»: T1/T1B/T1D lines 64 -> 66px, T2/T3 sentence words 46 -> 48px */
+.vl-tap .vl-line, .vl-tap .vl-line .vl-adj, .vl-tap .vl-line .vl-noun{ font-size:66px !important; }
+#stage.tut .wh-w .wh-txt{ font-size:48px !important; }
+/* speaker replay on T1/T1B/T1D: the line being said grows a little */
+.vl-tap .vl-line{ transition:transform .2s ease; }
+.vl-tap .vl-line.vl-replay-on{ transform:scale(1.1); }
+
+/* 2026-12-14 «matching thodi center align nahi lag rahi, ek baar saari screen check karo»: every G/P screen sits in the
+   middle of the space under the heading (it sat high, with an empty band at the bottom); measured centre ~y 400 */
+#stage[data-slide="G1"] #slideHost > .st-stage, #stage[data-slide="G2"] #slideHost > .st-stage{ position:relative; top:40px; }
+#stage[data-slide="P2"] #slideHost > .st-stage, #stage[data-slide="P3"] #slideHost > .st-stage{ position:relative; top:70px; }
+#stage[data-slide="G3"] #slideHost > .wh-stage{ position:relative; top:60px; }
+#stage[data-slide="P1"] #slideHost > .wh-stage{ position:relative; top:15px; }
+#stage[data-slide="G4"] #slideHost > .mx-stage{ position:relative; top:15px; }
+/* G4: the describing-word cards were narrow (160px) beside the wide picture cards - wider, so the two columns balance */
+#stage .mx-card.mx-word{ width:230px !important; }
+#stage[data-slide="P3"] #slideHost > .st-stage{ left:-17px; }   /* its wider «खिड़की» option pushed the row 17px right */
+
 /* == TRAIN STYLES :: END == */
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_meadow.webp?v=769f644822b1"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_laal.webp?v=769f644822b1"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_bada.webp?v=769f644822b1"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_meetha.webp?v=769f644822b1"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_sundar.webp?v=769f644822b1"><style id="swcKitCss">
@@ -6481,6 +6508,7 @@ body:has(#stage.vh-sky), body:has(#stage[data-slide="G4"]){
    "vo_t1_l2": "assets/Audio/vo_t1_l2.ogg",
    "vo_t1_l3": "assets/Audio/vo_t1_l3.ogg",
    "vo_t1_l4": "assets/Audio/vo_t1_l4.ogg",
+   "vo_t1_prompt": "assets/Audio/vo_t1_prompt.ogg",
    "vo_t1b_close": "assets/Audio/vo_t1b_close.ogg",
    "vo_t1b_l1": "assets/Audio/vo_t1b_l1.ogg",
    "vo_t1b_l2": "assets/Audio/vo_t1b_l2.ogg",
@@ -6537,13 +6565,13 @@ body:has(#stage.vh-sky), body:has(#stage[data-slide="G4"]){
    "vo_t1b_l3": "रसीला आम।",
    "vo_t1b_l4": "पका आम।",
    "vo_t1b_close": "पीला, मीठा, रसीला, पका, ये शब्द बताते हैं कि आम कैसा है।",
-   "vo_t1b_prompt": "यह आम है। आम कैसा है?",
+   "vo_t1b_prompt": "यह आम है। आम कैसा है? आम पर टैप कीजिए।",
    "vo_t1d_l1": "पीला फूल।",
    "vo_t1d_l2": "सुंदर फूल।",
    "vo_t1d_l3": "खिला फूल।",
    "vo_t1d_l4": "ताज़ा फूल।",
    "vo_t1d_close": "पीला, सुंदर, खिला, ताज़ा, ये शब्द बताते हैं कि फूल कैसा है।",
-   "vo_t1d_prompt": "अब फूल को देखिए।",
+   "vo_t1d_prompt": "अब फूल को देखिए। फूल पर टैप कीजिए।",
    "vo_name_laal": "लाल",
    "vo_t2_d1": "लाल शब्द, हमें बताता है कि गुब्बारा कैसा है। इसलिए लाल शब्द विशेषता बताने वाला शब्द है।",
    "vo_t2_prompt": "आइए, इस वाक्य में विशेषता बताने वाला शब्द ढूँढें।",
@@ -6672,6 +6700,7 @@ body:has(#stage.vh-sky), body:has(#stage[data-slide="G4"]){
    "vo_sent_g2_laal": "लाल चूड़ियाँ।",
    "vo_sent_g2_garam": "गरम चूड़ियाँ।",
    "vo_sent_g2_meethi": "मीठी चूड़ियाँ।",
+   "vo_t1_prompt": "यह देखिए हाथी। हाथी कैसा है? हाथी पर टैप कीजिए।",
    "vo_pt_guided": "चलिए, साथ में करें!",
    "vo_pt_practice": "अब आपकी बारी!"
   },
@@ -6715,7 +6744,9 @@ body:has(#stage.vh-sky), body:has(#stage[data-slide="G4"]){
    "eis": "iconic",
    "type": "VISH_LIST",
    "prompt_hi": "",
-   "audio": {},
+   "audio": {
+    "prompt": "vo_t1_prompt"
+   },
    "data": {
     "noun": "हाथी",
     "img": "obj_t1_haathi",
@@ -6925,6 +6956,15 @@ body:has(#stage.vh-sky), body:has(#stage[data-slide="G4"]){
     "scene_emoji": "🎈",
     "deck_plain": true,
     "no_links": true,
+    "line_t": [
+     316,
+     843,
+     1032,
+     1360,
+     1840,
+     2400,
+     2567
+    ],
     "no_heading": true
    }
   },
@@ -6987,6 +7027,16 @@ body:has(#stage.vh-sky), body:has(#stage[data-slide="G4"]){
     "scene_emoji": "🌳",
     "deck_plain": true,
     "no_links": true,
+    "line_t": [
+     322,
+     812,
+     1155,
+     1320,
+     1820,
+     2080,
+     2380,
+     2553
+    ],
     "no_heading": true
    }
   },
@@ -7144,7 +7194,16 @@ body:has(#stage.vh-sky), body:has(#stage[data-slide="G4"]){
     "scene_img": "scn_gaay_ghaas",
     "scene_emoji": "🐄",
     "deck_plain": true,
-    "no_links": true
+    "no_links": true,
+    "line_t": [
+     334,
+     720,
+     1100,
+     1620,
+     1920,
+     2340,
+     2487
+    ]
    }
   },
   {
@@ -7307,7 +7366,21 @@ body:has(#stage.vh-sky), body:has(#stage[data-slide="G4"]){
     "hint3_hand": true,
     "scene_img": "scn_sonu_kutta",
     "scene_emoji": "🐕",
-    "no_links": true
+    "no_links": true,
+    "line_t": [
+     394,
+     1086,
+     1260,
+     1800,
+     2360,
+     3020,
+     3986,
+     4553,
+     4828,
+     5200,
+     5800,
+     6041
+    ]
    }
   },
   {
@@ -8003,7 +8076,7 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "1a3e2df09a0c";
+var __AUDIO_V = "af3d9ef0c09d";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
@@ -21105,6 +21178,15 @@ if(document.fonts && document.fonts.load){
         if(!src){ if(cb) cb(); return; }
         const ws = chips.filter(Boolean), T = [];
         const off = ()=>{ T.forEach(clearTimeout); ws.forEach(w => w.classList.remove("wh-saying")); };
+        /* 2026-12-14 «P1 mein VO aur word highlight sync nahi hota»: each word lights at its MEASURED onset in the clip
+           (data.line_t from _tools/vo_marks.py: one onset per word + the voice's end), not by sharing out the length */
+        const LT = d.line_t;
+        if(Array.isArray(LT) && LT.length === ws.length + 1){
+          ws.forEach((w, i) => T.push(setTimeout(()=>{ ws.forEach(x => x.classList.remove("wh-saying")); if(card.isConnected) w.classList.add("wh-saying"); }, Math.max(0, LT[i] - 40))));
+          T.push(setTimeout(off, LT[ws.length] + 120));
+          say(src, ()=>{ off(); if(cb) cb(); });
+          return;
+        }
         T.push(setTimeout(()=>{
           if(!card.isConnected) return;
           const ms = (typeof _curVoMs === "number" && _curVoMs) || (typeof _clipMs === "function" ? _clipMs(src) : 3000);
@@ -21406,7 +21488,20 @@ if(document.fonts && document.fonts.load){
       const finish = ()=>{
         if(finished || !live()) return; finished = true; clearTimeout(idleT);
         pic.classList.remove("vl-live");
-        state.replayAudio = ()=> sayAll(all().concat([clip(d.close_audio)], d.rule_audio ? [clip(d.rule_audio)] : []), ()=>{});
+        /* 2026-12-14 «speaker button tap kiya tab VO wahan se start ho, ex- बड़ा हाथी se»: the replay skips the opening
+           «… पर टैप कीजिए» and starts at the first line; each line grows and glows while it is said */
+        state.replayAudio = ()=>{
+          const seq = d.lines.map((l, i) => ({ src: clip(l.audio), el: lines[i] }))
+            .concat([{ src: clip(d.close_audio) }], d.rule_audio ? [{ src: clip(d.rule_audio) }] : []);
+          let k = 0;
+          const step = ()=>{
+            lines.forEach(x => x.classList.remove("vl-replay-on"));
+            if(!live() || k >= seq.length) return;
+            const it = seq[k++]; if(it.el) it.el.classList.add("vl-replay-on");
+            say(it.src, ()=> setTimeout(step, it.el ? 250 : 0));
+          };
+          step();
+        };
         navOn(slide, ()=> completeSlide(true));
       };
       /* ONE tap (asked 2026-12-03 «bss ek bar click kar ke to 4 cheej batayega»): the four lines then come by
@@ -21641,7 +21736,8 @@ if(document.fonts && document.fonts.load){
         el.classList.add("is-matched"); r.classList.add("is-matched");
         el.classList.remove("mx-glow", "is-linking"); r.classList.remove("mx-glow", "is-hover");
         kPlay("sfx_k_join", .65);
-        if(typeof confettiCannon === "function") confettiCannon();
+        /* 2026-12-14 «jab ek bar sab mil jaya tab ayaa confetti ... jab शाबाश bol raha hai last mai»: no confetti per
+           pair - it bursts once, with the closing «शाबाश! सारी जोड़ियाँ मिल गईं।» */
         if(then) setTimeout(()=>{ if(live()) then(); }, 260);   /* not on the next screen (2026-12-08) */
       };
 
@@ -21667,10 +21763,17 @@ if(document.fonts && document.fonts.load){
                 first_try: state.attempts === 0, attempts: state.attempts + 1, latency_ms: Date.now() - state.slideStart });
               const fin = ()=> setTimeout(()=> navOn(slide, ()=> completeSlide(state.attempts === 0)), 500);
               kPlay("sfx_k_fanfare", .55);
-              setTimeout(()=>{ if(!live()) return; if(A(slide, "done")) sayLocked(host, A(slide, "done"), fin); else fin(); }, 900);
+              setTimeout(()=>{ if(!live()) return;
+                if(typeof confettiCannon === "function") confettiCannon();
+                if(A(slide, "done")) sayLocked(host, A(slide, "done"), fin); else fin(); }, 900);
             };
-            if(said) sayLocked(host, said, after);
-            else sayLocked(host, clip(dataL(el).audio), ()=> sayLocked(host, clip(dataR(r).audio), after));
+            /* 2026-12-14 «matching mein jab ek mil jaaye, jaise तेज़ चीता bolta hai, to highlight ho»: both cards of the
+               pair light up while the pair is said, and go back when it ends */
+            el.classList.add("is-reading"); r.classList.add("is-reading");
+            const after0 = after;
+            const afterLit = ()=>{ el.classList.remove("is-reading"); r.classList.remove("is-reading"); after0(); };
+            if(said) sayLocked(host, said, afterLit);
+            else sayLocked(host, clip(dataL(el).audio), ()=> sayLocked(host, clip(dataR(r).audio), afterLit));
           });
         } else {
           const bad = mkLine("mx-wrong"); setLine(bad, dot(el), dot(r));
@@ -21813,7 +21916,10 @@ if(document.fonts && document.fonts.load){
             nh.classList.remove("show", "mx-demo-hand");
             matched++;
             settle(el, r, true, ()=>{
-              say(clip(d.demo_audio) || clip(dataR(r).audio), ()=>{ state.demoRunning = false; demoDone = true; next(); });
+              /* 2026-12-14: the demo pair lights while «देखिए! तेज़ चीता।» is said, like every joined pair */
+              el.classList.add("is-reading"); r.classList.add("is-reading");
+              say(clip(d.demo_audio) || clip(dataR(r).audio), ()=>{ el.classList.remove("is-reading"); r.classList.remove("is-reading");
+                state.demoRunning = false; demoDone = true; next(); });
             });
           }, 250);
         };
@@ -22081,6 +22187,8 @@ if(document.fonts && document.fonts.load){
       /* «speaker dabane par grey, Bindu jaisa»: from the greeting's end to the last word (first time AND on a speaker
          replay) the speaker stays grey and Play cannot be pressed - one unbroken busy state, as Bindu's single clip */
       const readEnd = ()=>{ if(!gate0) return;
+        /* 2026-12-14 QA BUG_01: never end the busy state while a voice is still playing (the replay chains clips) */
+        if((typeof isPlaying !== "undefined" && isPlaying) || (vo && vo.classList.contains("playing"))){ setTimeout(readEnd, 300); return; }
         const was = gate0.classList.contains("vh-ld-reading") || gate0.classList.contains("vh-ld-busy");
         gate0.classList.remove("vh-ld-reading", "vh-ld-busy");
         if(was) try{ if(window.__sgRearmNudge) window.__sgRearmNudge(); }catch(e){} };
@@ -22103,6 +22211,21 @@ if(document.fonts && document.fonts.load){
         };
         step(0);
       };
+      /* 2026-12-14 QA (BUG_01 «Play button is not getting greyed-out when speaker is pressed»): a speaker tap makes the
+         page busy AT ONCE - Play grey and not pressable from the tap to the last word, with no gap between the greeting
+         and the word read-out. A watchdog ends it if nothing plays (e.g. a tap the speaker itself ignores). */
+      if(vo) vo.addEventListener("click", ()=>{
+        if(!gate0 || gate0.classList.contains("vh-ld-reading")) return;
+        if(typeof window.landingTrainReady === "function" && !window.__ltReady) return;
+        gate0.classList.add("vh-ld-busy");
+        let quietFor = 0;
+        const wd = setInterval(()=>{
+          if(!gate0.classList.contains("vh-ld-busy")){ clearInterval(wd); return; }
+          const busyNow = running || (typeof isPlaying !== "undefined" && isPlaying) || vo.classList.contains("playing");
+          quietFor = busyNow ? 0 : quietFor + 300;
+          if(quietFor >= 1500){ clearInterval(wd); readEnd(); }
+        }, 300);
+      }, true);
       if(vo) new MutationObserver(()=>{
         if(vo.classList.contains("playing")) seen = true;
         else if(seen){ seen = false; if(gate0) gate0.classList.add("vh-ld-busy"); setTimeout(run, 250); }
@@ -22162,6 +22285,38 @@ if(document.fonts && document.fonts.load){
     M.mount = function(){ try{ if(typeof newVoEpoch === "function") newVoEpoch(); }catch(e){} return m0.apply(this, arguments); };
   }), 0);
   })();
+
+/* 2026-12-14 «speaker button par tap karne par next button, jahan jahan bhi hai screen mein, wo grey aur disable hona
+   chahiye» (QA BUG_01 style, every screen): a speaker replay locks आगे - grey, not pressable - until the whole replay
+   (every clip of the chain) has finished; then आगे comes back exactly as it was (or as the replay left it). The
+   engine's replay calls navUnlock() at the START of a replay, so the lock is held here, outside the engine. */
+(function spkNavLock(){
+  const setup = ()=>{
+    const chip = document.getElementById("audioChip"), nav = document.getElementById("navBtn");
+    if(!chip || !nav){ setTimeout(setup, 300); return; }
+    let held = false;
+    /* both speakers: the header chip AND the teach-card chip (.tut-audio) on the T screens */
+    document.addEventListener("click", (e)=>{
+      if(!(e.target && e.target.closest && e.target.closest(".audio-chip, .tut-audio"))) return;
+      setTimeout(()=>{
+        if(held || !(typeof isPlaying !== "undefined" && isPlaying)) return;   // the replay did not start
+        held = true; const idx = state.idx;
+        document.body.classList.add("spk-nav-lock"); nav.disabled = true;
+        let quiet = 0;
+        const wd = setInterval(()=>{
+          const busy = isPlaying || state.revealing || state.demoRunning;
+          if(busy && state.idx === idx){ quiet = 0; if(!nav.disabled) nav.disabled = true; return; }
+          quiet += 150;
+          if(quiet < 600 && state.idx === idx) return;            // a gap between two clips of the chain
+          clearInterval(wd); held = false;
+          document.body.classList.remove("spk-nav-lock");
+          if(state.idx === idx) nav.disabled = !nav.classList.contains("active");
+        }, 150);
+      }, 60);
+    }, true);
+  };
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
+})();
 
 /* == HI03 MODULES :: END == */
 
