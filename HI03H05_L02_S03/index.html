@@ -22207,7 +22207,15 @@ if(document.fonts && document.fonts.load){
           if(!c.dataset.popped){ c.dataset.popped = "1"; vhPop(); }
           const url = id && typeof clip === "function" ? clip(id) : null;
           let done = false; const nx = ()=>{ if(done) return; done = true; setTimeout(()=> step(i + 1), 260); };
-          if(url && typeof say === "function"){ say(url, nx); setTimeout(nx, 2600); } else setTimeout(nx, 700);
+          /* 2026-12-15 (Vercel): wait for the word's clip to be downloaded BEFORE saying it. Asking for it cold
+             let the 2.6 s fallback move on while the clip was still coming, and on a slow line the words came
+             out late, on top of the next voice. */
+          let spoke = false;
+          const speak = ()=>{ if(spoke) return; spoke = true; if(!live()){ nx(); return; }
+            if(url && typeof say === "function"){ say(url, nx); setTimeout(nx, 2600); } else setTimeout(nx, 700); };
+          if(url && typeof _loadVoiceBuffer === "function"){
+            _loadVoiceBuffer(typeof _av === "function" ? _av(url) : url).then(speak, speak); setTimeout(speak, 5000);
+          } else speak();
         };
         step(0);
       };
@@ -22227,6 +22235,10 @@ if(document.fonts && document.fonts.load){
         }, 300);
       }, true);
       if(vo) new MutationObserver(()=>{
+        /* 2026-12-15: the speaker glows for EVERY voice, the words' own clips too. Only the greeting (a voice
+           that starts while the words are not being read) may start the read-out - a word clip ending used
+           to start the whole read-out again, so on Vercel the words were heard a second time behind Play. */
+        if(running){ seen = false; return; }
         if(vo.classList.contains("playing")) seen = true;
         else if(seen){ seen = false; if(gate0) gate0.classList.add("vh-ld-busy"); setTimeout(run, 250); }
       }).observe(vo, { attributes:true, attributeFilter:["class"] });
@@ -22316,6 +22328,33 @@ if(document.fonts && document.fonts.load){
     }, true);
   };
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
+})();
+
+/* 2026-12-15 «Vercel par kuch VO aur animation nahi aa rahe - preload karo».
+   1) The title's word clips (बड़ा, लाल ...) are fetched at once - they are read out on the cover, before the
+      lesson's own warm-up has reached them.
+   2) Once the lesson's voices are in, every file of the jeep game (Swiftee_Pahadi_Daak/preload.json) is fetched
+      in the background, two at a time, so the game opens with its voices and pictures already on the device. */
+(function vhPreload(){
+  const titleWords = ()=>{ try{
+      const hero = (typeof CARD !== "undefined" && CARD.landing_hero) || null; if(!hero || !hero.cells) return;
+      hero.cells.forEach(c => { if(!c || !c.audio || typeof _loadVoiceBuffer !== "function") return;
+        const u = "assets/Audio/" + c.audio + "." + ((CARD.assets && CARD.assets.audio_ext) || "ogg");
+        _loadVoiceBuffer(typeof _av === "function" ? _av(u) : u).catch(()=>{}); });
+    }catch(e){} };
+  const gameFiles = ()=>{ fetch("Swiftee_Pahadi_Daak/preload.json").then(r => r.ok ? r.json() : []).then(list => {
+      let k = 0; window.__gmWarm = [];
+      const next = ()=>{ if(k >= list.length) return; const f = "Swiftee_Pahadi_Daak/" + list[k++];
+        if(/\.(webp|png|gif|svg)$/.test(f)){ const im = new Image(); window.__gmWarm.push(im);
+          im.onload = im.onerror = next; im.src = f; }
+        else fetch(f).then(r => r.arrayBuffer()).catch(()=>{}).then(next); };
+      next(); next();
+    }).catch(()=>{}); };
+  const start = ()=>{ titleWords();
+    const after = ()=>{ try{ return (typeof _audioWarmPromise !== "undefined" && _audioWarmPromise) || Promise.resolve(); }catch(e){ return Promise.resolve(); } };
+    /* let the lesson's own warm-up begin first, then queue the game behind it (60 s cap) */
+    setTimeout(()=> Promise.race([after(), new Promise(r => setTimeout(r, 60000))]).then(gameFiles), 4000); };
+  if(document.readyState === "complete") start(); else window.addEventListener("load", start, { once:true });
 })();
 
 /* == HI03 MODULES :: END == */

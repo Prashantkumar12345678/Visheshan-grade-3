@@ -573,9 +573,17 @@ function sayTrack(a, t){
   };
   requestAnimationFrame(step);
 }
+let voWaiting = false;
 function voNext(){
-  if(voCur || !voQ.length) return;
-  const it = voQ.shift(), a = new Audio('assets/Audio/vo_gm_' + it.key + '.ogg');
+  if(voCur || voWaiting || !voQ.length) return;
+  /* 2026-12-15: a line still downloading is waited for (up to 6 s) instead of being streamed a second time */
+  if(!VOB[voQ[0].key] && typeof fetchVo === 'function'){
+    voWaiting = true; const want = voQ[0];
+    Promise.race([fetchVo(want.key), new Promise(done => setTimeout(done, 6000))]).then(() => {
+      voWaiting = false; if(voQ[0] === want && VOB[want.key]) voNext(); else if(voQ[0] === want){ VOB[want.key] = 'assets/Audio/vo_gm_' + want.key + '.ogg'; voNext(); } else voNext(); });
+    return;
+  }
+  const it = voQ.shift(), a = new Audio(VOB[it.key] || ('assets/Audio/vo_gm_' + it.key + '.ogg'));
   voCur = a;
   const done = () => { if(voCur !== a) return; voCur = null; if(it.cb) it.cb(); voNext(); };
   a.onended = done; a.onerror = done; a.play().catch(done);
@@ -596,10 +604,32 @@ const SFX_NAMES = ['tap','correct','wrong','horn','brake','mud','mud_exit','goat
   'deliver','parcel_fall','parcel_load','win','engine','engine_load','engine_start','road','step','headlights','rev','slow','fast',
   'buffalo_graze','buffalo_hoof'];
 const GOAT_BLEAT_AT = .75, GOAT_VOICE_AT = 1.92;
+/* 2026-12-15 «Vercel par kuch VO aur animation nahi aa rahe - preload karo»: on a real network every voice was
+   streamed only when it was due (and the sound effects only after the first tap), so a slow line arrived late or
+   not at all. Now EVERY voice (kept as an in-memory blob), every sound effect, the music and every picture is
+   fetched the moment the game opens, and Swiftee's intro waits for them (capped, so a bad network never strands
+   the child on the cover). */
+const VO_KEYS = ['intro','go','slow','try','stuck','goats','dark','house','delivered','finish']
+  .concat(...[1,2,3,4].map(n => ['q','hint','full','ok'].map(k => k + n)));
+const VOB = {}, VOP = {}, RAW = {}, PRE = [];
+const fetchVo = k => VOP[k] || (VOP[k] = fetch('assets/Audio/vo_gm_' + k + '.ogg')
+  .then(r => r.ok ? r.blob() : null).then(b => { if(b) VOB[k] = URL.createObjectURL(b); }).catch(() => {}));
+const fetchRaw = path => RAW[path] || (RAW[path] = fetch(path).then(r => { if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); }));
+const SFX_PATHS = SFX_NAMES.map(n => 'assets/Audio/sfx_gm_' + n + '.ogg');
+/* Swiftee's intro line comes first (the pictures load beside it); the other voices and sounds follow it in
+   the order the game needs them, so on a slow line the intro never queues behind 5 MB it does not need yet. */
+const introVo = fetchVo('intro');
+Promise.race([introVo, new Promise(done => setTimeout(done, 6000))]).then(() => {
+  ['engine','engine_load','road','engine_start','rev','tap','question','correct','wrong'].forEach(n => fetchRaw('assets/Audio/sfx_gm_' + n + '.ogg').catch(() => {}));
+  VO_KEYS.forEach(fetchVo);
+  SFX_PATHS.concat('assets/Audio/bgm_pahadi_daak.ogg').forEach(path => fetchRaw(path).catch(() => {}));
+});
+/* the cover waits for the intro voice and every picture (capped at 15 s) */
+const assetsReady = () => Promise.race([Promise.all(PRE.concat(introVo)), new Promise(done => setTimeout(done, 15000))]);
 let AC = null; const SB = {};
 let musicBuffer = null, musicSource = null, musicGain = null, musicLevel = 0;
 function loadSound(path){
-  return fetch(path).then(response => response.arrayBuffer()).then(bytes => AC.decodeAudioData(bytes));
+  return fetchRaw(path).then(bytes => AC.decodeAudioData(bytes.slice(0)));
 }
 function acx(){
   if(!AC){
@@ -974,8 +1004,10 @@ function beginIntro(){
     phaseT = 0;
     updateTitleSpeech();
   };
-  say('intro', go);
-  setTimeout(go, 20000);            // never stuck on the cover if the clip stalls
+  assetsReady().then(() => {        // 2026-12-15: every voice, sound and picture is in before Swiftee speaks
+    say('intro', go);
+    setTimeout(go, 20000);          // never stuck on the cover if the clip stalls
+  });
 }
 window.addEventListener('message', e => {
   if(e.source === parent && e.data?.type === 'swiftee:intro') beginIntro();
@@ -1144,6 +1176,7 @@ for(const name of ['bg_sky', 'bg_mountains_far', 'bg_hills_mid', 'bg_hills_near'
   'buffalo_grazing', 'buffalo_turn', 'buffalo_walk', 'buffalo_pond_bank', 'delivery_house_1', 'delivery_house_2', 'delivery_house_3', 'swiftee_walk', 'swiftee_carry',
   'hill_valley', 'hill_meadow', 'cave_interior', 'cave_ground']){
   const img = new Image();
+  PRE.push(new Promise(done => { img.addEventListener('load', done); img.addEventListener('error', done); }));
   img.onload = () => {
     art[name] = img;
     if(name === 'cave_ridge') art.caveRidgeSurface = makeCaveRidgeSurface(img);
@@ -1170,7 +1203,7 @@ for(const name of ['bg_sky', 'bg_mountains_far', 'bg_hills_mid', 'bg_hills_near'
       art.caveRoadEdge = edge;
     }
   };
-  img.src = 'assets/Art/' + name + '.webp' + (name.startsWith('buffalo_') ? '?v=turn-and-stride' : '');
+  img.src = 'assets/Art/' + name + '.webp';   // same URL the lesson prefetches (preload.json), so it comes from cache
 }
 function drawLayer(img, cam, y, width, height, rate, extendBelow = false, paint = ctx){
   if(!img) return;
