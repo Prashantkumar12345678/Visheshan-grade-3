@@ -112,6 +112,7 @@
   "scn_meena_gubbara": "🎈",
   "scn_ped_aam": "🌳",
   "scn_gaay_ghaas": "🐄",
+  "scn_gaay_safed": "🐄",
   "obj_chooha": "🐭",
   "obj_gend": "⚽",
   "obj_haathi": "🐘",
@@ -212,6 +213,7 @@
    "vo_name_padhna": "assets/Audio/vo_name_padhna.ogg",
    "vo_name_peela": "assets/Audio/vo_name_peela.ogg",
    "vo_name_phool": "assets/Audio/vo_name_phool.ogg",
+   "vo_name_safed": "assets/Audio/vo_name_safed.ogg",
    "vo_name_sundar": "assets/Audio/vo_name_sundar.ogg",
    "vo_name_suraj": "assets/Audio/vo_name_suraj.ogg",
    "vo_name_tez": "assets/Audio/vo_name_tez.ogg",
@@ -228,6 +230,7 @@
    "vo_pt_tutorial": "assets/Audio/vo_pt_tutorial.ogg",
    "vo_rev_g3_hari": "assets/Audio/vo_rev_g3_hari.ogg",
    "vo_rev_g3_kaali": "assets/Audio/vo_rev_g3_kaali.ogg",
+   "vo_rev_g3_safed": "assets/Audio/vo_rev_g3_safed.ogg",
    "vo_rev_g4_bada": "assets/Audio/vo_rev_g4_bada.ogg",
    "vo_rev_g4_chhota": "assets/Audio/vo_rev_g4_chhota.ogg",
    "vo_rev_g4_garam": "assets/Audio/vo_rev_g4_garam.ogg",
@@ -346,7 +349,9 @@
    "vo_name_likhna": "लिखना",
    "vo_name_khatta": "खट्टा",
    "vo_name_kaali": "काली",
+   "vo_name_safed": "सफ़ेद",
    "vo_rev_g3_kaali": "काली, गाय का रंग बताता है। काली पर टैप कीजिए।",
+   "vo_rev_g3_safed": "सफ़ेद, गाय का रंग बताता है। सफ़ेद पर टैप कीजिए।",
    "vo_why_gaay": "गाय, यह नाम वाला शब्द है। गाय कैसी है, यह बताने वाला शब्द ढूँढिए।",
    "vo_name_hari": "हरी",
    "vo_rev_g3_hari": "हरी, घास का रंग बताता है। हरी पर टैप कीजिए।",
@@ -357,7 +362,7 @@
    "vo_g3_hint1": "फिर से पढ़िए। रंग, आकार, स्वाद या गुण बताने वाला शब्द ढूँढिए।",
    "vo_g3_hint2": "विशेषता बताने वाला शब्द बताता है कि कोई चीज़ कैसी है।",
    "vo_g3_correct": "शाबाश! आपने सारे विशेषता बताने वाले शब्द ढूँढ लिए।",
-   "vo_g3_line": "काली गाय हरी घास खाती है।",
+   "vo_g3_line": "सफ़ेद गाय हरी घास खाती है।",
    "vo_g4_prompt": "विशेषता बताने वाले शब्द को उसके सही शब्द से मिलाइए।",
    "vo_g4_hint1": "फिर से कोशिश कीजिए।",
    "vo_g4_hint2": "सोचिए, यह शब्द किसकी विशेषता बताता है?",
@@ -465,7 +470,7 @@
    "obj_t1_haathi": "assets/Images/obj_t1_haathi.webp",
    "obj_t1_phool": "assets/Images/obj_t1_phool.webp",
    "obj_udna": "assets/Images/obj_udna.webp",
-   "scn_gaay_ghaas": "assets/Images/scn_gaay_ghaas.webp",
+   "scn_gaay_safed": "assets/Images/scn_gaay_safed.webp",
    "scn_hara_tota": "assets/Images/scn_hara_tota.webp",
    "scn_hara_tota_perched": "assets/Images/scn_hara_tota_perched.webp",
    "scn_kaale_badal": "assets/Images/scn_kaale_badal.webp",
@@ -910,11 +915,11 @@
    "data": {
     "tokens": [
      {
-      "w": "काली",
+      "w": "सफ़ेद",
       "cat": "गाय का रंग",
       "t": true,
-      "audio": "vo_name_kaali",
-      "reveal": "vo_rev_g3_kaali",
+      "audio": "vo_name_safed",
+      "reveal": "vo_rev_g3_safed",
       "of": 1
      },
      {
@@ -943,18 +948,18 @@
      }
     ],
     "hint3_hand": true,
-    "scene_img": "scn_gaay_ghaas",
+    "scene_img": "scn_gaay_safed",
     "scene_emoji": "🐄",
     "deck_plain": true,
     "no_links": true,
     "line_t": [
-     334,
-     720,
-     1100,
-     1620,
-     1920,
-     2340,
-     2487
+     353,
+     880,
+     1481,
+     1760,
+     2060,
+     2440,
+     2603
     ]
    }
   },
