@@ -559,7 +559,7 @@ const SAY_T = {
   q1:[350,700,1080], full1:[0,480,790],
   /* 2026-12-14 studio clips: bakriyaan (q2) and bhains (q4) new, gufa is now q3 */
   q2:[300,900,1250], full2:[300,900,1450],
-  q3:[330,800,1130,1580], full3:[330,800,1230,1830],
+  q3:[300,780,1120,2220], full3:[330,800,1230,1830],
   q4:[300,840,1200], full4:[300,1020,1450]
 };
 function sayTrack(a, t){
@@ -609,7 +609,7 @@ const GOAT_BLEAT_AT = .75, GOAT_VOICE_AT = 1.92;
    not at all. Now EVERY voice (kept as an in-memory blob), every sound effect, the music and every picture is
    fetched the moment the game opens, and Swiftee's intro waits for them (capped, so a bad network never strands
    the child on the cover). */
-const VO_KEYS = ['intro','go','slow','try','stuck','goats','dark','house','delivered','finish']
+const VO_KEYS = ['intro','go','slow','try','stuck','goats','dark','house','delivered','bye','finish']
   .concat(...[1,2,3,4].map(n => ['q','hint','full','ok'].map(k => k + n)));
 const VOB = {}, VOP = {}, RAW = {}, PRE = [];
 const fetchVo = k => VOP[k] || (VOP[k] = fetch('assets/Audio/vo_gm_' + k + '.ogg')
@@ -761,7 +761,7 @@ function reset(autoLaunch = false){
   if(!autoLaunch) sfx('engine_start', .70);
   position = 110; speed = 0; ev = delivered = 0; solved = []; over = 0; warnN = 0; gone = {}; sw = null;
   wheelA = phaseT = 0; updateRide(0,true);
-  events.forEach(e => { e.done = false; });
+  events.forEach(e => { e.done = false; e.bye = false; });
   for(const id of ['intro','out','finish','qwrap']) $(id).hidden = true;
   if(autoLaunch) pauseDrive('launch');
   else { voStop(); readyToDrive(); }
@@ -815,7 +815,14 @@ function openQ(){
   const voiceDelay = e.kind === 'mud' && !reducedMotion.matches
     ? parseFloat(getComputedStyle($('game')).getPropertyValue('--mud-camera-duration'))+60
     : 450;
-  setTimeout(() => { if(live()) say('q' + e.q, showOpts); }, voiceDelay);
+  /* 2026-12-15 «question aur option bahut late aata hai»: the options come as soon as the sentence itself has
+     been read (its last word + a beat), not after «सही शब्द चुनिए» as well */
+  setTimeout(() => { if(!live()) return; say('q' + e.q, showOpts);
+    const t = SAY_T['q' + e.q];
+    if(t) (function waitVoice(n){ if(!live() || shown) return;
+      if(voCur && !voCur.paused){ setTimeout(showOpts, t[t.length-1] + 550); return; }
+      if(n < 80) setTimeout(() => waitVoice(n + 1), 50); })(0);
+  }, voiceDelay);
   setTimeout(showOpts, 9000);                  // never stuck if the clip does not play
 }
 function placeBuffaloBoard(){
@@ -895,7 +902,7 @@ function closeQ(){
 function deliverStep(){
   /* seat and step-out points follow the jeep's drawn size (JEEP_DRAW, 2026-12-07) */
   const e = events[ev], finalHouse = e.style === HOUSE_WIDTHS.length-1;
-  const waveTime = finalHouse ? 1.65 : 0;
+  const waveTime = finalHouse ? 2.1 : 0;   // 2026-12-15: long enough for «बाय दोस्तों!»
   const t = phaseT < 3.55 ? phaseT : Math.max(3.55,phaseT-waveTime);
   const cabX = position + 5*JEEP_BODY_WIDTH*JEEP_DRAW;
   const cabY = road(position) + JEEP_DRAW*(JEEP_BODY_Y - 48*JEEP_BODY_HEIGHT);
@@ -907,6 +914,8 @@ function deliverStep(){
                     if(!e.done){ e.done = true; delivered++; sfx('deliver', .68,1+(delivered-1)*.085); } }
   else if(finalHouse && phaseT < 3.55+waveTime){
     sw = {x:door, y:road(door), dir:1, carry:false, walk:0, wave:true};
+    /* 2026-12-15 «last ghar mein bye karti hai, ye VO»: Swiftee says goodbye as he waves */
+    if(!e.bye){ e.bye = true; setMsg('बाय दोस्तों!', 'bye'); }
   }
   else if(t < 5.45){ const x = lerp(door, out0, (t - 3.55)/1.9); sw = {x, y:road(x), dir:-1, carry:false, walk:t}; }
   else if(t < 6.15){ const k = (t - 5.45)/.7; sw = {x:lerp(out0, cabX, k), y:lerp(road(out0), cabY, k) - 60*Math.sin(Math.PI*k), dir:-1, carry:false, walk:0}; }
@@ -1097,7 +1106,10 @@ function drive(dt){
     phaseT += dt; if(e.kind === 'mud') wheelA += 16*dt;
     if(e.kind === 'goats'){
       if(before < GOAT_BLEAT_AT && phaseT >= GOAT_BLEAT_AT) sfx('goats', .65);
-      if(before < GOAT_VOICE_AT && phaseT >= GOAT_VOICE_AT) say(e.pre[1], () => { preDone = true; });
+      // 2026-12-15 «bakri wala question bahut late aata hai»: with a question, no «रास्ते में बहुत सारी बकरियाँ हैं!» line -
+      // horn, bleat, then the question
+      if(e.sentence) preDone = true;
+      else if(before < GOAT_VOICE_AT && phaseT >= GOAT_VOICE_AT) say(e.pre[1], () => { preDone = true; });
     }
     if(phaseT > 2.3 && e.kind === 'goats' && !e.sentence && (preDone || phaseT > 6)){
       gone[ev] = 0;
@@ -1167,18 +1179,43 @@ function speedo(red){
 
 /* ---------- scenery ---------- */
 const art = {};
+const BUFFALO_SHEETS = ['buffalo_grazing', 'buffalo_turn', 'buffalo_walk'];
+function shadeBuffaloCoat(image){
+  const sheet = document.createElement('canvas');
+  sheet.width = image.naturalWidth;
+  sheet.height = image.naturalHeight;
+  const paint = sheet.getContext('2d');
+  paint.drawImage(image,0,0);
+  let pixels;
+  try { pixels = paint.getImageData(0,0,sheet.width,sheet.height); }
+  catch { return image; }
+  const {data} = pixels;
+  for(let i=0;i<data.length;i+=4){
+    if(!data[i+3]) continue;
+    const red = data[i], green = data[i+1], blue = data[i+2];
+    const light = .21*red+.72*green+.07*blue;
+    // Deepen the neutral coat while retaining warm horns and bright eye highlights.
+    const coat = (1-ease((red-blue-9)/25))*(1-ease((light-120)/75));
+    const shade = 1-.30*coat;
+    data[i] *= shade;
+    data[i+1] *= shade;
+    data[i+2] *= shade;
+  }
+  paint.putImageData(pixels,0,0);
+  return sheet;
+}
 const seatedLegs = new Image();
 seatedLegs.src = 'assets/Title/title_driver_legs.webp';
 for(const name of ['bg_sky', 'bg_mountains_far', 'bg_hills_mid', 'bg_hills_near', 'ground_tile',
   'jeep_body_empty', 'jeep_wheel', 'swiftee_driver', 'swiftee_drive_calm_grip', 'swiftee_drive_worried_grip',
   'parcel', 'mud_pit', 'mud_splash',
   'goat_white', 'cave_ridge', 'goat_walk', 'goat_graze', 'goat_bank',
-  'buffalo_grazing', 'buffalo_turn', 'buffalo_walk', 'buffalo_pond_bank', 'delivery_house_1', 'delivery_house_2', 'delivery_house_3', 'swiftee_walk', 'swiftee_carry',
+  ...BUFFALO_SHEETS, 'buffalo_pond_bank', 'delivery_house_1', 'delivery_house_2', 'delivery_house_3', 'swiftee_walk', 'swiftee_carry',
   'hill_valley', 'hill_meadow', 'cave_interior', 'cave_ground']){
   const img = new Image();
   PRE.push(new Promise(done => { img.addEventListener('load', done); img.addEventListener('error', done); }));
   img.onload = () => {
-    art[name] = img;
+    art[name] = BUFFALO_SHEETS.includes(name) ? shadeBuffaloCoat(img) : img;
     if(name === 'cave_ridge') art.caveRidgeSurface = makeCaveRidgeSurface(img);
     if(name === 'jeep_body_empty'){
       const body = document.createElement('canvas');
@@ -1518,7 +1555,7 @@ function drawBuffalo(e, cam, index){
   // Hooves are at 92% of each frame, so this puts them on the grass line (was -5 → floating).
   const y = viewRoad(world)+4;
   const columns = sheet === walking ? 4 : 3;
-  const cell = sheet.naturalWidth/columns;
+  const cell = sheet.width/columns;
   ctx.save();
   ctx.translate(x,y);
   ctx.scale(facing,1);
