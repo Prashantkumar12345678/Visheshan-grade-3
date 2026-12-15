@@ -12,7 +12,9 @@
 @font-face{font-family:"Baloo 2";src:url("assets/Title/Baloo2-Devanagari-800.woff2") format("woff2");font-weight:800;font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;background:#152f37;color:#173740;font-family:"Noto Sans Devanagari",system-ui,sans-serif;height:100dvh;display:grid;place-items:center;overflow:hidden}
-main{position:relative;width:min(100vw,177.78dvh);aspect-ratio:16/9;overflow:hidden;background:#a9e7ed;container-type:inline-size}
+/* 2026-12-15 «game title screen - side margins hatao»: on a screen wider than 16:9 the game grows to fill the width
+   and loses at most 5% top + 5% bottom (nothing important sits that close to the edge); beyond ~2:1 the rest is a dark band */
+main{position:relative;width:min(100vw,197.5dvh);flex:none;aspect-ratio:16/9;overflow:hidden;background:#a9e7ed;container-type:inline-size}
 canvas{width:100%;height:100%;display:block}
 button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:.65em;min-height:44px;color:#16333a;background:#fff5db;box-shadow:0 .23em 0 #b99762}
 button:focus-visible{outline:4px solid #3279f0;outline-offset:4px}

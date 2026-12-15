@@ -6118,6 +6118,19 @@ body.spk-nav-lock #navBtn.nav-btn, body.spk-nav-lock #navBtn.nav-btn.active, bod
 #stage .mx-card.mx-word{ width:230px !important; }
 #stage[data-slide="P3"] #slideHost > .st-stage{ left:-17px; }   /* its wider «खिड़की» option pushed the row 17px right */
 
+/* 2026-12-15 SME «Bangles screen and similar slides - text size and contrast» (G1, G2, P2, P3): the sentence and the
+   option words a little bigger (56 -> 62px), the blank bigger to match, and the sentence + blank on a white panel so
+   they stand out from the sky background */
+.st-stage .st-sentence{ font-size:62px !important; justify-self:center; background:rgba(255,255,255,.94);
+  border:3px solid #CFE3FA; border-radius:26px; padding:12px 34px; box-shadow:0 6px 18px rgba(11,61,140,.14);
+  white-space:nowrap; align-items:center; }
+.st-stage .st-opt .st-word{ font-size:62px !important; }
+.st-stage .st-blank{ min-width:190px; min-height:78px; display:inline-flex; align-items:center; justify-content:center; border-width:4px; }
+.st-stage .st-blank.st-filled{ border:none; border-bottom:6px solid #FF8A00; }
+/* 2026-12-15 MG1 covers the whole window (fitFull in JEEP_GAME): nothing between the stage and the game may clip it */
+.stage.vh-jeep, .stage.vh-jeep .stage-inner, .stage.vh-jeep .slide-stage, .stage.vh-jeep #slideHost{ overflow:visible !important; }
+.stage.vh-jeep .mg-stage{ z-index:5; }
+
 /* == TRAIN STYLES :: END == */
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_meadow.webp?v=769f644822b1"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_laal.webp?v=769f644822b1"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_bada.webp?v=769f644822b1"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_meetha.webp?v=769f644822b1"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_sundar.webp?v=769f644822b1"><style id="swcKitCss">
@@ -20849,7 +20862,7 @@ if(document.fonts && document.fonts.load){
       if(typeof isMuted !== "undefined" && isMuted) return;
       const c = (typeof _resumeVoiceAudio === "function") ? _resumeVoiceAudio() : null; if(!c || c.state !== "running") return;
       const v = vol == null ? .5 : vol, t0 = c.currentTime, out = c.createGain(); out.gain.value = v; out.connect(c.destination);
-      const dur = { clink:1.2, bangles:1.6, rain:2.6, chirp:1.1 }[kind] || 1;
+      const dur = { clink:1.2, bangles:1.6, rain:3.6, chirp:1.1 }[kind] || 1;
       try{ if(window.__lessonBgm && window.__lessonBgm.duckFor) window.__lessonBgm.duckFor(dur); }catch(e){}
       const ting = (t, f, a, d)=>{ [[1, 1], [2.76, .45], [5.4, .22]].forEach(([m, g]) => {
         const o = c.createOscillator(), og = c.createGain(); o.type = "sine"; o.frequency.value = f * m;
@@ -20864,7 +20877,23 @@ if(document.fonts && document.fonts.load){
         bp.type = "bandpass"; bp.frequency.value = 2600; bp.Q.value = .7;
         g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(.55, t0 + .5);
         g.gain.setValueAtTime(.55, t0 + dur - .7); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-        src.connect(bp); bp.connect(g); g.connect(out); src.start(t0); src.stop(t0 + dur); }
+        src.connect(bp); bp.connect(g); g.connect(out); src.start(t0); src.stop(t0 + dur);
+        /* 2026-12-15 «kaale baadal me baadal garajne ki aawaaz»: a thunder clap over the rain - a short bright crack,
+           then a deep rolling rumble (brown noise through a falling low-pass, three swells) */
+        const tt = t0 + .35, tn = Math.floor(c.sampleRate * 3.2), tb = c.createBuffer(1, tn, c.sampleRate), td = tb.getChannelData(0);
+        let last = 0; for(let i = 0; i < tn; i++){ last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; td[i] = last * 3.5; }
+        const rum = c.createBufferSource(), lp = c.createBiquadFilter(), rg = c.createGain(); rum.buffer = tb;
+        lp.type = "lowpass"; lp.Q.value = .8; lp.frequency.setValueAtTime(900, tt); lp.frequency.exponentialRampToValueAtTime(140, tt + 2.6);
+        rg.gain.setValueAtTime(0.0001, tt); rg.gain.exponentialRampToValueAtTime(1.6, tt + .06);
+        rg.gain.exponentialRampToValueAtTime(.7, tt + .45); rg.gain.linearRampToValueAtTime(1.2, tt + .85);
+        rg.gain.exponentialRampToValueAtTime(.5, tt + 1.4); rg.gain.linearRampToValueAtTime(.8, tt + 1.8);
+        rg.gain.exponentialRampToValueAtTime(0.0001, tt + 3.1);
+        rum.connect(lp); lp.connect(rg); rg.connect(out); rum.start(tt); rum.stop(tt + 3.2);
+        const cn = Math.floor(c.sampleRate * .35), cb = c.createBuffer(1, cn, c.sampleRate), cd = cb.getChannelData(0);
+        for(let i = 0; i < cn; i++) cd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / cn, 3);
+        const crk = c.createBufferSource(), hp = c.createBiquadFilter(), cg = c.createGain(); crk.buffer = cb;
+        hp.type = "highpass"; hp.frequency.value = 700; cg.gain.value = .45;
+        crk.connect(hp); hp.connect(cg); cg.connect(out); crk.start(tt); }
       else if(kind === "chirp"){ [0, .16, .5, .64].forEach(d => {
         const o = c.createOscillator(), og = c.createGain(), t = t0 + d; o.type = "triangle";
         o.frequency.setValueAtTime(2200, t); o.frequency.exponentialRampToValueAtTime(3600, t + .06); o.frequency.exponentialRampToValueAtTime(2600, t + .11);
@@ -21414,6 +21443,21 @@ if(document.fonts && document.fonts.load){
       window.addEventListener("message", onMsg);
       // pressing आगे early does nothing; the listener goes when the next screen mounts
       frame.addEventListener("load", ()=>{ try{ frame.contentWindow.focus(); }catch(err){} });
+      /* 2026-12-15 «game title screen - left/right white padding hatao»: the 1333x750 stage is letterboxed in a
+         window that is not 16:9, so the game sat between two pale bands. The game's box now covers the WHOLE window
+         (measured from the scaled stage; the game itself keeps 16:9 and fills it, see its main{} rule) */
+      const fitFull = ()=>{
+        if(state.idx !== myIdx || !wrap.isConnected){ window.removeEventListener("resize", fitFull); return; }
+        const st = document.getElementById("stage");
+        if(!st || !st.classList.contains("vh-jeep")){ wrap.style.left = wrap.style.top = wrap.style.width = wrap.style.height = ""; return; }
+        const r = st.getBoundingClientRect(), k = r.width / 1333 || 1;
+        const vw = document.documentElement.clientWidth || innerWidth, vh = document.documentElement.clientHeight || innerHeight;
+        wrap.style.right = wrap.style.bottom = "auto";
+        wrap.style.left = (-r.left / k) + "px"; wrap.style.top = (-r.top / k) + "px";
+        wrap.style.width = (vw / k) + "px"; wrap.style.height = (vh / k) + "px";
+      };
+      window.addEventListener("resize", fitFull);
+      [0, 60, 250, 800].forEach(ms => setTimeout(fitFull, ms));
     }
   };
 
