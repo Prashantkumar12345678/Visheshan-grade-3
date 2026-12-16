@@ -4909,7 +4909,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 body:not(.is-start,.is-end) #stage.g0d-background::before,
 body:not(.is-start,.is-end) #stage.g0d-background::after{
   content:""; position:absolute; bottom:30px; width:132px; height:59px; pointer-events:none;
-  background:url("assets/Images/g0d_wildflowers.webp?v=9ca209c0fc28") center bottom / contain no-repeat;
+  background:url("assets/Images/g0d_wildflowers.webp?v=845b8ee84392") center bottom / contain no-repeat;
 }
 #stage.g0d-background::before{ left:8%; }
 #stage.g0d-background::after{ right:10%; scale:-.85 .85; transform-origin:center bottom; }
@@ -4929,7 +4929,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 .hi03-cover .sg-card {
   height: 536px;
   background: linear-gradient(rgba(255, 255, 255, .37), rgba(255, 255, 255, .12)),
-    #bce5fa url("assets/Images/bg_sky.webp?v=9ca209c0fc28") center bottom / cover no-repeat;
+    #bce5fa url("assets/Images/bg_sky.webp?v=845b8ee84392") center bottom / cover no-repeat;
   border-radius: 44px;
   box-shadow: inset 0 0 0 9px #fff;
 }
@@ -5563,7 +5563,7 @@ body:has(#stage.vh-jeep) #devBanner{ display:none; }
 
 /* Landing: the four illustrations sit on the meadow with their describing words. */
 #startGate.vh-lesson-cover .sg-card{
-  background:#c7e6d1 url("assets/UI/title_meadow.webp?v=9ca209c0fc28") center / cover no-repeat;
+  background:#c7e6d1 url("assets/UI/title_meadow.webp?v=845b8ee84392") center / cover no-repeat;
   box-shadow:inset 0 0 0 9px #fff;
 }
 /* 2026-12-10 «Bindu jaisa title»: the title 72px, 28px from the card's top, as in HI03H11_L01_S01 (was 66px / 70px) */
@@ -6176,10 +6176,11 @@ body:is(.spk-busy, .vh-sad) :is(.st-opt, .wh-w, .mx-card:not(.is-linking)){ poin
 .st-stage .st-opt{ transition:transform .2s ease, box-shadow .2s ease; }
 .st-stage .st-opt.st-say{ transform:scale(1.08); box-shadow:0 0 0 6px rgba(255,138,0,.45); }
 .st-stage .st-opt.st-say .st-word{ color:#FF8A00 !important; }
+.st-opt, .wh-w, .mx-card{ transition-property:transform, box-shadow, background, border-color, opacity, filter; transition-duration:.25s; }
 
 /* == TRAIN STYLES :: END == */
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_meadow.webp?v=9ca209c0fc28"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_laal.webp?v=9ca209c0fc28"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_bada.webp?v=9ca209c0fc28"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_meetha.webp?v=9ca209c0fc28"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_sundar.webp?v=9ca209c0fc28"><style id="swcKitCss">
+<link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_meadow.webp?v=845b8ee84392"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_laal.webp?v=845b8ee84392"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_bada.webp?v=845b8ee84392"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_meetha.webp?v=845b8ee84392"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_sundar.webp?v=845b8ee84392"><style id="swcKitCss">
 /* Swiftie celebration kit — the sprite fills its host's HEIGHT; the art is 420/358 of the host so the
    jump's head-room rises above the host box (the layout box, and anything placed under it, keeps the
    standard 358 px mascot geometry). Give the host a height (e.g. 358px) and a width (~300px). */
@@ -6390,7 +6391,7 @@ body:is(.spk-busy, .vh-sad) :is(.st-opt, .wh-w, .mx-card:not(.is-linking)){ poin
    "guided": 13000,
    "practice": 13000
   },
-  "idle_vo_replay_ms": 13000,
+  "idle_vo_replay_ms": 12000,
   "idle_hint_ms": 9000,
   "max_attempts": 3,
   "hint_levels": 3,
@@ -6531,6 +6532,7 @@ body:is(.spk-busy, .vh-sad) :is(.st-opt, .wh-w, .mx-card:not(.is-linking)){ poin
    "vo_name_tez": "assets/Audio/vo_name_tez.ogg",
    "vo_name_thanda": "assets/Audio/vo_name_thanda.ogg",
    "vo_name_udna": "assets/Audio/vo_name_udna.ogg",
+   "vo_nav_nudge": "assets/Audio/vo_nav_nudge.ogg",
    "vo_ok_g4_bada": "assets/Audio/vo_ok_g4_bada.ogg",
    "vo_ok_g4_chhota": "assets/Audio/vo_ok_g4_chhota.ogg",
    "vo_ok_g4_garam": "assets/Audio/vo_ok_g4_garam.ogg",
@@ -6738,6 +6740,7 @@ body:is(.spk-busy, .vh-sad) :is(.st-opt, .wh-w, .mx-card:not(.is-linking)){ poin
    "vo_g8_correct": "शाबाश! पेड़ पर हरा तोता बैठा है।",
    "vo_cel_prompt": "बहुत बढ़िया दोस्त! तुमने कमाल कर दिया!",
    "vo_game_prompt": "चलिए, Swiftee की जीप चलाइए! हर पड़ाव पर विशेषता बताने वाला शब्द चुनिए और तीनों पार्सल पहुँचाइए।",
+   "vo_nav_nudge": "इस बटन पर टैप कीजिए।",
    "vo_landing": "नमस्ते दोस्त! मैं हूँ स्विफ्टी। आज हम विशेषता बताने वाले शब्द पहचानेंगे।",
    "vo_try_again": "एक बार फिर सुनिए।",
    "vo_pt_tutorial": "चलिए, शुरू करें!",
@@ -7524,7 +7527,7 @@ body:is(.spk-busy, .vh-sad) :is(.st-opt, .wh-w, .mx-card:not(.is-linking)){ poin
     "sentence_pre": "आसमान में ",
     "sentence_post": " बादल हैं।",
     "answer": "काले",
-    "hint3_hand": false,
+    "hint3_hand": true,
     "scene_img": "scn_kaale_badal",
     "scene_anim": "scn_kaale_badal_rain",
     "scene_emoji": "🌧️",
@@ -7594,7 +7597,7 @@ body:is(.spk-busy, .vh-sad) :is(.st-opt, .wh-w, .mx-card:not(.is-linking)){ poin
     "sentence_pre": "पेड़ पर ",
     "sentence_post": " तोता बैठा है।",
     "answer": "हरा",
-    "hint3_hand": false,
+    "hint3_hand": true,
     "scene_img": "scn_hara_tota",
     "scene_anim": "scn_hara_tota_perched",
     "scene_emoji": "🦜",
@@ -8229,11 +8232,11 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "e5822bbecb40";
+var __AUDIO_V = "b58a5c0794ef";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
-var __IMG_V = "9ca209c0fc28";
+var __IMG_V = "845b8ee84392";
 const _iv = (u)=> (/^__IMG/.test(__IMG_V) ? u : u + "?v=" + __IMG_V);
 function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
@@ -21077,7 +21080,20 @@ if(document.fonts && document.fonts.load){
   function revealHand(el, slide){
     if(!el || !slide) return;
     if(slide.data && slide.data.hint3_hand === false) return;
-    if(typeof handOnAnswer === "function") handOnAnswer(el, slide);
+    if(typeof handOnAnswer !== "function") return;
+    /* 2026-12-16 «third hint par hand, jaise Bindu»: earned by three misses, so practice screens get it too */
+    const had = typeof HAND_PHASES === "undefined" || HAND_PHASES.has("practice");
+    if(!had) HAND_PHASES.add("practice");
+    try{ handOnAnswer(el, slide); } finally { if(!had) HAND_PHASES.delete("practice"); }
+  }
+  /* 2026-12-16, as the Bindu lesson: once hint 3 is given, the speaker AND every idle (12 s) say the hint-3 line again
+     with the hand back on the answer - not the opening question. off() gives the page its own replay back. */
+  function hint3Replay(src, hand, ok){
+    const back = state.replayAudio;
+    const again = ()=>{ if(!ok()) return; hand(); say(src, ()=>{}); };
+    state.replayAudio = again;
+    state.idleReplay = ()=>{ if(!ok()) return false; if(!isPlaying) again(); return true; };
+    return ()=>{ state.replayAudio = back; state.idleReplay = null; };
   }
 
   /* "Disable all answer taps and drags while ANY VO is playing" — the SME's Developer Notes say
@@ -21493,7 +21509,7 @@ if(document.fonts && document.fonts.load){
 
       /* ---------------- GUIDED / PRACTICE: the child hunts ---------------- */
       state.replayAudio = ()=> (A(slide, "line") ? sayLine(()=>{}) : say(A(slide, "prompt"), ()=>{}));
-      let revealFor = -1;
+      let revealFor = -1, h3off = null;
       const unfreeze = ()=> chips.forEach(c => c && c.classList.remove("wh-frozen", "wh-nudge"));
       const hints = makeHints(slide, {
         host: host,
@@ -21516,7 +21532,10 @@ if(document.fonts && document.fonts.load){
           chips.forEach((c, n) => { if(c && n !== ti && !isFound(n)) c.classList.add("wh-frozen"); });
           chips[ti].classList.add("wh-nudge");
           revealHand(chips[ti], slide);
-          say(clip(d.tokens[ti].reveal) || A(slide, "hint3") || A(slide, "hint2"), done);
+          const h3 = clip(d.tokens[ti].reveal) || A(slide, "hint3") || A(slide, "hint2");
+          if(h3off) h3off();
+          h3off = hint3Replay(h3, ()=> revealHand(chips[ti], slide), ()=> revealFor === ti && !state.locked);
+          say(h3, done);
         },
         idle: ()=> pulseIdle(card)
       });
@@ -21532,7 +21551,12 @@ if(document.fonts && document.fonts.load){
           if(typeof sfxTap === "function") sfxTap();
           if(d.tokens[i].t){
             const wasReveal = (revealFor === i);
-            revealFor = -1; unfreeze();
+            revealFor = -1; if(h3off){ h3off(); h3off = null; }
+            c.classList.remove("wh-nudge");
+            /* 2026-12-16: the greyed words do not jump back at the tap - they stay grey while the found word is said,
+               and after the LAST word they stay grey for good */
+            const last = found + 1 >= targets.length;
+            if(!wasReveal) unfreeze();
             if(typeof stopNudge === "function") stopNudge();
             stringPearl(i);
             if(typeof sfxSparkle === "function") sfxSparkle();
@@ -21554,7 +21578,7 @@ if(document.fonts && document.fonts.load){
               say(clip(d.tokens[i].audio), ()=>{ if(wasReveal) setTimeout(unlock, 700);
                 else say(A(slide, "correct"), unlock); });
             } else {
-              sayLocked(host, clip(d.tokens[i].audio), ()=>{});
+              sayLocked(host, clip(d.tokens[i].audio), ()=>{ if(wasReveal && !last) unfreeze(); });
             }
           } else {
             hints.wrong("_", i);
@@ -21691,8 +21715,19 @@ if(document.fonts && document.fonts.load){
       let shown = 0, busy = true, finished = false, idleT = 0;
       const all = ()=> (A(slide, "prompt") ? [A(slide, "prompt")] : []).concat(d.lines.slice(0, shown).map(l => clip(l.audio)));
       state.replayAudio = ()=>{ if(A(slide, "prompt")) say(A(slide, "prompt"), ()=>{}); };
+      /* 2026-12-16, as the Bindu lesson: 12 s of quiet -> «… पर टैप कीजिए।» again, every idle; the picture can be tapped
+         while that reminder is being said (idleSay). The hand stays away while a voice is on. */
+      let idleSay = false, quietAt = 0;
+      const idleIv = setInterval(()=>{
+        if(!live() || finished || shown){ clearInterval(idleIv); return; }
+        if(busy || isPlaying || _away() || Date.now() - lastPointer < 200){ quietAt = 0; return; }
+        if(!quietAt){ quietAt = Date.now(); return; }
+        if(Date.now() - quietAt < 12000 || !A(slide, "prompt")) return;
+        quietAt = 0; idleSay = true; say(A(slide, "prompt"), ()=>{ idleSay = false; });
+      }, 200);
       const arm = ()=>{ clearTimeout(idleT); if(finished) return;
         idleT = setTimeout(()=>{ if(!live() || finished || busy) return;
+          if(isPlaying && !idleSay){ arm(); return; }
           pic.classList.remove("vl-nudge"); void pic.offsetWidth; pic.classList.add("vl-nudge");
           if(typeof pointNudgeAt === "function") pointNudgeAt(pic);
           arm(); }, 2500); };
@@ -21718,7 +21753,8 @@ if(document.fonts && document.fonts.load){
       /* ONE tap (asked 2026-12-03 «bss ek bar click kar ke to 4 cheej batayega»): the four lines then come by
          themselves, one after the other, each with its own voice */
       pic.onclick = ()=>{
-        if(!live() || busy || finished || shown || isPlaying) return;
+        if(!live() || busy || finished || shown || (isPlaying && !idleSay)) return;
+        if(idleSay){ idleSay = false; stopAudio(); setPlaying(false); }
         busy = true; clearTimeout(idleT);
         if(typeof stopNudge === "function") stopNudge();
         pic.classList.remove("vl-nudge", "vl-live", "vl-bounce"); void pic.offsetWidth; pic.classList.add("vl-bounce");
@@ -21900,7 +21936,7 @@ if(document.fonts && document.fonts.load){
       const redraw = ()=> joins.forEach(j => setLine(j.el, dot(j.l), dot(j.r)));
       window.addEventListener("resize", redraw);
 
-      let matched = 0, revealFor = null, demoDone = !d.demo_pair; let picked = null;
+      let h3off = null, matched = 0, revealFor = null, demoDone = !d.demo_pair; let picked = null;
       const busy = ()=> isPlaying || state.revealing || state.locked || state.demoRunning;
       const shake = (x)=>{ if(!x) return; x.classList.remove("mx-shake"); void x.offsetWidth; x.classList.add("mx-shake");
         setTimeout(()=> x.classList.remove("mx-shake"), 520); };
@@ -21935,8 +21971,12 @@ if(document.fonts && document.fonts.load){
           el.classList.add("mx-glow"); ans.classList.add("mx-glow");
           /* 2026-12-08 «G4 matching mein hand animation aana chahiye hint 3 ke baad»: the hand DRAWS the join - from the
              word's dot to its picture, the line following it - and repeats until the child joins them (like the demo) */
-          if(d.hint3_hand === false) revealHand(ans, slide); else hintDrag(el, ans);
-          say(clip(dataL(el).reveal) || A(slide, "hint3"), done);
+          const hand3 = ()=>{ if(d.hint3_hand === false) revealHand(ans, slide); else hintDrag(el, ans); };
+          hand3();
+          const h3 = clip(dataL(el).reveal) || A(slide, "hint3");
+          if(h3off) h3off();
+          h3off = hint3Replay(h3, hand3, ()=> live() && revealFor === el && !host.querySelector(".is-linking"));
+          say(h3, done);
         },
         idle: ()=> pulseIdle(L)
       });
@@ -21962,7 +22002,9 @@ if(document.fonts && document.fonts.load){
           if(typeof setSwMood === "function") setSwMood("happy");
           SwiftPAL.emit("adj_match_item", { slide_id: slide.id, word: dataL(el).word, noun: dataR(r).word, first_try: hints.at(el) === 0 });
           const helped = hints.revealed(el);
-          if(revealFor === el){ revealFor = null; lefts.concat(rights).forEach(x => x.classList.remove("is-frozen")); }
+          /* 2026-12-16: the greyed cards come back only after the pair has been said, not at the moment it is joined */
+          const thaw = revealFor === el;
+          if(thaw){ revealFor = null; if(h3off){ h3off(); h3off = null; } }
           settle(el, r, false, ()=>{
             /* the pair is said out loud: «शाबाश! बड़ा हाथी।» (after the Hint-3 help: just the two names) */
             const said = clip(dataL(el).praise);          // «बड़ा हाथी!» - the pair, once (2026-12-04 fewer lines)
@@ -21982,7 +22024,8 @@ if(document.fonts && document.fonts.load){
                pair light up while the pair is said, and go back when it ends */
             el.classList.add("is-reading"); r.classList.add("is-reading");
             const after0 = after;
-            const afterLit = ()=>{ el.classList.remove("is-reading"); r.classList.remove("is-reading"); after0(); };
+            const afterLit = ()=>{ el.classList.remove("is-reading"); r.classList.remove("is-reading");
+              if(thaw) lefts.concat(rights).forEach(x => x.classList.remove("is-frozen")); after0(); };
             if(said) sayLocked(host, said, afterLit);
             else sayLocked(host, clip(dataL(el).audio), ()=> sayLocked(host, clip(dataR(r).audio), afterLit));
           });
@@ -22251,6 +22294,7 @@ if(document.fonts && document.fonts.load){
           cards.forEach((c, n) => c.classList.toggle("is-frozen", n !== right));
           cards[right].classList.add("st-glow");
           revealHand(cards[right], slide);
+          hint3Replay(A(slide, "hint3") || A(slide, "hint2"), ()=> revealHand(cards[right], slide), ()=> live() && !done);
           say(A(slide, "hint3") || A(slide, "hint2"), fin);
         },
         idle: ()=> pulseIdle(row)
@@ -22262,7 +22306,8 @@ if(document.fonts && document.fonts.load){
         if(i !== right){ if(revealed){ shake(b); return; } hints.wrong("_", i); return; }
         done = true; state.locked = true; hints.stop();
         if(typeof stopNudge === "function") stopNudge();
-        cards.forEach(c => c.classList.remove("is-frozen", "st-glow"));
+        /* 2026-12-16 «sahi par click ho to other option ek dam na dikhe»: the greyed options STAY grey */
+        cards.forEach(c => c.classList.remove("st-glow"));
         /* the बिन्दु STORY_FILL way (2026-12-07): the card leaves the tray, its word lands in the blank in orange
            on an orange line, with a sparkle; the other cards stay as they are */
         b.classList.add("st-used");
@@ -22609,6 +22654,26 @@ if(document.fonts && document.fonts.load){
     /* let the lesson's own warm-up begin first, then queue the game behind it (60 s cap) */
     setTimeout(()=> Promise.race([after(), new Promise(r => setTimeout(r, 60000))]).then(gameFiles), 4000); };
   if(document.readyState === "complete") start(); else window.addEventListener("load", start, { once:true });
+})();
+
+/* 2026-12-16, as the Bindu lesson: on a teach screen, once आगे is up, every 12 s of quiet says «इस बटन पर टैप कीजिए।» with the
+   hand on आगे. Any touch or key starts the count again; another tab does not count. */
+(function navIdle(){
+  let q = 0;
+  ["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, ()=>{ q = 0; }, true));
+  setInterval(()=>{
+    if(typeof CARD === "undefined" || typeof state === "undefined") return;
+    const sl = CARD.slides[state.idx], nb = document.getElementById("navBtn"), b = document.body;
+    const ok = sl && sl.phase === "tutorial" && nb && nb.classList.contains("active") && !nb.disabled && !b.classList.contains("is-start")
+      && !isPlaying && !state.locked && !state.demoRunning && !state.revealing && !_away() && window.__leavingIdx !== state.idx
+      && !document.querySelector(".phase-gate.show");
+    if(!ok){ q = 0; return; }
+    if(!q){ q = Date.now(); return; }
+    if(Date.now() - q < 12000) return;
+    q = 0;
+    if(typeof pointNudgeAt === "function") pointNudgeAt(nb);
+    play("assets/Audio/vo_nav_nudge." + ((CARD.assets && CARD.assets.audio_ext) || "ogg"), ()=>{});
+  }, 200);
 })();
 
 /* == HI03 MODULES :: END == */
@@ -24600,6 +24665,7 @@ function mountSlide(idx){
     if(window.__spkIntro || document.body.classList.contains("spk-busy")) return;
     if(window.__leavingIdx === state.idx) return;   /* BUG_16: leaving this page */
     if(isPlaying || state.revealing || state.demoRunning || (state.ownsAudio && !state.replayAudio)) return;
+    if(typeof stopNudge === "function") stopNudge();   /* Bindu BUG_12: the hand goes when the speaker is tapped (hint 3 brings it back with its line) */
     state.audioReplays++;
     SwiftPAL.emit("audio_replay", { slide_id: slide.id, phase: slide.phase, count: state.audioReplays });
     if(state.replayAudio){ state.replayAudio(); navUnlock(); } else autoPlayChain(slide, navUnlock);

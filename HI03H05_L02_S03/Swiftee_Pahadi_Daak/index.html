@@ -360,7 +360,7 @@ canvas{transform-origin:21% 50%;transition:transform .55s cubic-bezier(.25,.7,.3
     <picture class="title-flag">
       <source media="(prefers-reduced-motion: reduce)" srcset="assets/Title/title_mail_flag.webp">
       <source type="image/webp" srcset="assets/Title/title_mail_flag_anim.webp">
-      <img src="assets/Title/title_mail_flag.gif" alt="">
+      <img src="assets/Title/title_mail_flag_anim.webp" alt="">
     </picture>
     <div class="title-jeep">
       <img src="assets/Title/title_jeep.webp" alt="">
@@ -888,6 +888,17 @@ function pick(btn, word){
   say('full' + n); say('ok' + n, go, true);
   setTimeout(advance, 14000);    // never stuck if a clip is missing
 }
+/* 2026-12-16, as the Bindu lesson: 12 s with no tap and no voice -> the question is read again, every idle */
+let askQuiet = 0;
+document.addEventListener('pointerdown', () => { askQuiet = 0; }, true);
+setInterval(() => {
+  const e = events[ev];
+  if(mode !== 'ask' || !e || solved[ev] || closing || document.hidden || voCur || voQ.length
+     || !$('options').classList.contains('opts-in')){ askQuiet = 0; return; }
+  if(!askQuiet){ askQuiet = Date.now(); return; }
+  if(Date.now() - askQuiet < 12000) return;
+  askQuiet = 0; say('q' + e.q);
+}, 200);
 function closeQ(){
   if(closing || mode !== 'ask' || !solved[ev]) return;
   closing = true;
