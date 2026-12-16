@@ -424,6 +424,8 @@ const VIEW_WIDTH = 1280;
    zones and the parcel-fall rule read «speed», so they are unchanged */
 const DRIVE_PACE = 1.5;
 const JX = 290, MAXV = 335, SAFE = 240, GREEN = 230, RED = 290;   // 2026-12-09 speed meter zones: green < 230 < yellow < 290 < red   // 2026-12-07 «thoda aur left»: was 360
+/* seconds until the LAST goat (offset 300, starts .56 s late, .1 s to stride up) is past the right edge */
+const GOATS_OFF_SCREEN = .56 + .1 + (VIEW_WIDTH + 70 - JX - 300)/GOAT_SPEED;
 const BUFFALO_SPOT = 345, BUFFALO_SIZE = 252;
 // 2026-12-14 «face dusari side, chalna thoda tez»: grazes facing the road ahead, so no turn; faster walk.
 const BUFFALO_RISE = .50, BUFFALO_TURN = 0, BUFFALO_SPEED = 310;
@@ -906,7 +908,10 @@ function deliverStep(){
   /* seat and step-out points follow the jeep's drawn size (JEEP_DRAW, 2026-12-07) */
   const e = events[ev], finalHouse = e.style === HOUSE_WIDTHS.length-1;
   const waveTime = finalHouse ? 2.1 : 0;   // 2026-12-15: long enough for «बाय दोस्तों!»
-  const t = phaseT < 3.55 ? phaseT : Math.max(3.55,phaseT-waveTime);
+  /* 2026-12-16 «bye dosto jeep ke paas aakar bole, phir baithe»: on the last house Swiftee walks back to the jeep,
+     waves and says «बाय दोस्तों!» standing beside it, then climbs in (was: waved at the door) */
+  const WAVE_AT = 5.45;
+  const t = finalHouse && phaseT >= WAVE_AT ? Math.max(WAVE_AT, phaseT - waveTime) : phaseT;
   const cabX = position + 5*JEEP_BODY_WIDTH*JEEP_DRAW;
   const cabY = road(position) + JEEP_DRAW*(JEEP_BODY_Y - 48*JEEP_BODY_HEIGHT);
   const out0 = position + 102*JEEP_BODY_WIDTH*JEEP_DRAW, door = e.door - 36;
@@ -915,12 +920,12 @@ function deliverStep(){
   else if(t < 3.15){ sw = {x:door, y:road(door), dir:1, carry:true, walk:0, place:ease((t-2.6)/.55)}; }
   else if(t < 3.55){ sw = {x:door, y:road(door), dir:1, carry:false, walk:0};
                     if(!e.done){ e.done = true; delivered++; sfx('deliver', .68,1+(delivered-1)*.085); } }
-  else if(finalHouse && phaseT < 3.55+waveTime){
-    sw = {x:door, y:road(door), dir:1, carry:false, walk:0, wave:true};
+  else if(t < WAVE_AT){ const x = lerp(door, out0, (t - 3.55)/1.9); sw = {x, y:road(x), dir:-1, carry:false, walk:t}; }
+  else if(finalHouse && phaseT < WAVE_AT+waveTime){
+    sw = {x:out0, y:road(out0), dir:1, carry:false, walk:0, wave:true};
     /* 2026-12-15 «last ghar mein bye karti hai, ye VO»: Swiftee says goodbye as he waves */
     if(!e.bye){ e.bye = true; setMsg('बाय दोस्तों!', 'bye'); }
   }
-  else if(t < 5.45){ const x = lerp(door, out0, (t - 3.55)/1.9); sw = {x, y:road(x), dir:-1, carry:false, walk:t}; }
   else if(t < 6.15){ const k = (t - 5.45)/.7; sw = {x:lerp(out0, cabX, k), y:lerp(road(out0), cabY, k) - 60*Math.sin(Math.PI*k), dir:-1, carry:false, walk:0}; }
   else {
     sw = null; ev++;
@@ -1123,11 +1128,13 @@ function drive(dt){
   if(mode === 'ask'){ if(e.kind === 'mud') wheelA += 9*dt; return; }
   if(mode === 'after'){                                 // the block clears, then the jeep rolls on by itself
     phaseT += dt;
+    /* 2026-12-16 «jaise hi huddle hate, turant race aur break active ho»: the race / brake come back the moment the
+       block is off the screen (the last goat past the right edge, the buffalo gone, the mud / cave cleared) - no
+       more 1 s of the jeep rolling on by itself first */
     const wait = e.kind === 'buffalo' && art.buffalo_walk && !reducedMotion.matches
-      ? BUFFALO_EXIT_SECONDS : (CLEAR_TIME[e.kind] || 0);
-    if(phaseT > wait){ speed = Math.min(140, speed+dt*520); position += speed*dt*DRIVE_PACE; wheelA += speed*dt*DRIVE_PACE/JEEP_WHEEL_RADIUS; }
-    else if(e.kind === 'mud') wheelA += 16*dt;
-    if(phaseT > wait + 1){ ev++; pauseDrive('drive'); }
+      ? BUFFALO_EXIT_SECONDS : e.kind === 'goats' ? Math.min(CLEAR_TIME.goats, GOATS_OFF_SCREEN) : (CLEAR_TIME[e.kind] || 0);
+    if(e.kind === 'mud' && phaseT <= wait) wheelA += 16*dt;
+    if(phaseT > wait){ ev++; pauseDrive('drive'); }
     return;
   }
   if(mode === 'deliver'){ phaseT += dt; deliverStep(); return; }
