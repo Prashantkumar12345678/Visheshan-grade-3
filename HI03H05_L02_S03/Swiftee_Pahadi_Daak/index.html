@@ -735,7 +735,7 @@ function musicTick(){
     musicGain = AC.createGain(); musicGain.gain.value = 0;
     musicSource.connect(musicGain); musicGain.connect(AC.destination); musicSource.start();
   }
-  const duck = voCur || (mode === 'pre' && events[ev]?.kind === 'goats');
+  const duck = voCur || (mode === 'pre' && ['goats','buffalo'].includes(events[ev]?.kind));
   const level = duck ? .06 : lerp(.21,.13,caveDepth());
   if(Math.abs(level-musicLevel) >= .004){
     musicGain.gain.setTargetAtTime(level,now,duck ? .065 : .28);
@@ -1802,7 +1802,7 @@ function draw(){
     polygon(beam,light); ctx.restore();
   }
   drawJeep();
-  if(mode === 'pre' && events[ev]?.kind === 'goats' && phaseT < .69){
+  if(mode === 'pre' && ['goats','buffalo'].includes(events[ev]?.kind) && phaseT < .69){   // 2026-12-16: the buffalo's horn shows too
     // Draw each short horn pulse at the hood so it is readable with audio muted.
     const pulse = phaseT < .32 ? phaseT/.29 : (phaseT-.32)/.37;
     if(pulse < 1){

@@ -6,6 +6,26 @@
      (Translate rewrites the text the engine drives). The lesson is never to be translated. -->
 <meta name="google" content="notranslate">
 <script>
+(function(){
+  /* Bindu BUG_18: a GREY speaker (pointer-events:none) let the tap fall through to whatever was under it. A tap on a
+     disabled speaker stops there. Registered first, before any engine listener. */
+  ["pointerdown", "pointerup", "click", "touchstart", "mousedown"].forEach(ev => window.addEventListener(ev, (e)=>{
+    if(!document.body) return;
+    const pt = (e.touches && e.touches[0]) || e, x = pt.clientX, y = pt.clientY;
+    if(x == null || (!x && !y)) return;                                         /* a keyboard / scripted click has no point */
+    const top = e.target && e.target.closest ? e.target : null;
+    if(top && top.closest(".tut-audio, .audio-chip, .sg-vo, #startGate, .phase-gate, .mg-stage")) return;
+    if(e.type === "pointerup" && document.querySelector(".dragging, .is-linking")) return;   /* a line let go over it must still end */
+    for(const sp of document.querySelectorAll(".tut-audio, .audio-chip")){
+      const r = sp.getBoundingClientRect(); if(r.width < 2 || r.height < 2) continue;
+      const cs = getComputedStyle(sp);
+      if(cs.display === "none" || cs.visibility === "hidden" || +cs.opacity === 0) continue;
+      if(x < r.left || x > r.right || y < r.top || y > r.bottom) continue;
+      e.stopImmediatePropagation(); if(e.cancelable) e.preventDefault(); return;
+    }
+  }, { capture:true, passive:false }));
+})();
+
 /* [r139] QA BUG_02 - "when I switch tab or even minimise the browser it should pause, and when I get back to
    it, it should resume". Installed before anything else on the page, so it sees every sound source the
    lesson and the game create:
@@ -4889,7 +4909,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 body:not(.is-start,.is-end) #stage.g0d-background::before,
 body:not(.is-start,.is-end) #stage.g0d-background::after{
   content:""; position:absolute; bottom:30px; width:132px; height:59px; pointer-events:none;
-  background:url("assets/Images/g0d_wildflowers.webp?v=f02f5aad6b90") center bottom / contain no-repeat;
+  background:url("assets/Images/g0d_wildflowers.webp?v=9ca209c0fc28") center bottom / contain no-repeat;
 }
 #stage.g0d-background::before{ left:8%; }
 #stage.g0d-background::after{ right:10%; scale:-.85 .85; transform-origin:center bottom; }
@@ -4909,7 +4929,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 .hi03-cover .sg-card {
   height: 536px;
   background: linear-gradient(rgba(255, 255, 255, .37), rgba(255, 255, 255, .12)),
-    #bce5fa url("assets/Images/bg_sky.webp?v=f02f5aad6b90") center bottom / cover no-repeat;
+    #bce5fa url("assets/Images/bg_sky.webp?v=9ca209c0fc28") center bottom / cover no-repeat;
   border-radius: 44px;
   box-shadow: inset 0 0 0 9px #fff;
 }
@@ -5543,7 +5563,7 @@ body:has(#stage.vh-jeep) #devBanner{ display:none; }
 
 /* Landing: the four illustrations sit on the meadow with their describing words. */
 #startGate.vh-lesson-cover .sg-card{
-  background:#c7e6d1 url("assets/UI/title_meadow.webp?v=f02f5aad6b90") center / cover no-repeat;
+  background:#c7e6d1 url("assets/UI/title_meadow.webp?v=9ca209c0fc28") center / cover no-repeat;
   box-shadow:inset 0 0 0 9px #fff;
 }
 /* 2026-12-10 «Bindu jaisa title»: the title 72px, 28px from the card's top, as in HI03H11_L01_S01 (was 66px / 70px) */
@@ -6131,9 +6151,35 @@ body.spk-nav-lock #navBtn.nav-btn, body.spk-nav-lock #navBtn.nav-btn.active, bod
 .stage.vh-jeep, .stage.vh-jeep .stage-inner, .stage.vh-jeep .slide-stage, .stage.vh-jeep #slideHost{ overflow:visible !important; }
 .stage.vh-jeep .mg-stage{ z-index:5; }
 
+/* 2026-12-16 T2/T3: the describing word's lavender box must not show before its explanation starts. The scene rule above
+   out-ranked the hidden state, so the box was there from the first frame. */
+.tut-content .wh-has-scene .wh-w.wh-hit.wh-seq-hidden-hit{ background:transparent; border-color:transparent; }
+.tut-content .wh-has-scene .wh-w.wh-hit.wh-seq-hidden-hit:not(.wh-saying) .wh-txt{ color:var(--vh-navy); }
+
+/* 2026-12-16, same bugs as the Bindu lesson. BUG_14: options are not pressable while the speaker is grey / Swiftee is sad
+   (there was a 0.7 s hole after every hint). BUG_07/08/15: after hint 3 the wrong options are GREY, not only faint. */
+body:is(.spk-busy, .vh-sad) :is(.st-opt, .wh-w, .mx-card:not(.is-linking)){ pointer-events:none !important; }
+.st-opt.is-frozen, .wh-w.wh-frozen, .mx-card.is-frozen{ filter:grayscale(.6); }
+
+
+/* 2026-12-16 hints: the picture lights only while «फिर से चित्र देखिए।» is said; hint 2 lights each option as it is named */
+.st-stage .st-scene{ position:relative; }
+.st-obj{ position:absolute; overflow:hidden; border-radius:16px; opacity:0; transition:opacity .2s ease; pointer-events:none; }
+.st-objl{ position:absolute; inset:0; }
+.st-obj img{ display:block; width:100%; height:100%; filter:drop-shadow(0 0 3px #FFB800) drop-shadow(0 0 6px #FFC400) drop-shadow(0 0 11px #FFCE2E); }
+.st-look .st-obj{ opacity:1; }
+.st-look .st-objl{ animation:stObjBeat .8s ease-in-out infinite; }     /* «highlight ho to pulsate bhi» */
+@keyframes stObjBeat{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
+/* P2: the sentence panel ran past the stage's right edge (1347 of 1333 px) */
+.st-stage.st-id-P2, .st-stage.st-id-P3{ max-width:1236px; column-gap:30px; }
+:is(.st-id-P2, .st-id-P3) .st-img{ max-width:400px; }
+.st-stage .st-opt{ transition:transform .2s ease, box-shadow .2s ease; }
+.st-stage .st-opt.st-say{ transform:scale(1.08); box-shadow:0 0 0 6px rgba(255,138,0,.45); }
+.st-stage .st-opt.st-say .st-word{ color:#FF8A00 !important; }
+
 /* == TRAIN STYLES :: END == */
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_meadow.webp?v=f02f5aad6b90"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_laal.webp?v=f02f5aad6b90"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_bada.webp?v=f02f5aad6b90"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_meetha.webp?v=f02f5aad6b90"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_sundar.webp?v=f02f5aad6b90"><style id="swcKitCss">
+<link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_meadow.webp?v=9ca209c0fc28"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_laal.webp?v=9ca209c0fc28"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_bada.webp?v=9ca209c0fc28"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_meetha.webp?v=9ca209c0fc28"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_sundar.webp?v=9ca209c0fc28"><style id="swcKitCss">
 /* Swiftie celebration kit — the sprite fills its host's HEIGHT; the art is 420/358 of the host so the
    jump's head-room rises above the host box (the layout box, and anything placed under it, keeps the
    standard 358 px mascot geometry). Give the host a height (e.g. 358px) and a width (~300px). */
@@ -6600,7 +6646,7 @@ body.spk-nav-lock #navBtn.nav-btn, body.spk-nav-lock #navBtn.nav-btn.active, bod
    "vo_t3_line": "बड़े पेड़ पर मीठे आम लगे हैं।",
    "vo_g1_prompt": "चित्र देखकर विशेषता बताने वाला शब्द चुनिए। पानी कैसा है?",
    "vo_g1_hint1": "फिर से चित्र देखिए।",
-   "vo_g1_hint2": "सोचिए, गिलास में पानी कैसा है?",
+   "vo_g1_hint2": "गरम... ठंडा... पीला...। सोचिए, कौन-सा शब्द पानी की विशेषता बताता है?",
    "vo_g1_hint3": "गिलास में ठंडा पानी है। ठंडा पर टैप कीजिए।",
    "vo_g1_correct": "शाबाश! ठंडा पानी।",
    "vo_name_phool": "फूल",
@@ -6608,7 +6654,7 @@ body.spk-nav-lock #navBtn.nav-btn, body.spk-nav-lock #navBtn.nav-btn.active, bod
    "vo_name_daudna": "दौड़ना",
    "vo_g2_prompt": "चित्र देखकर विशेषता बताने वाला शब्द चुनिए। चूड़ियाँ कैसी हैं?",
    "vo_g2_hint1": "फिर से चित्र देखिए।",
-   "vo_g2_hint2": "सोचिए, चूड़ियाँ किस रंग की हैं?",
+   "vo_g2_hint2": "लाल... गरम... मीठी...। सोचिए, कौन-सा शब्द चूड़ियों की विशेषता बताता है?",
    "vo_g2_hint3": "चूड़ियाँ लाल हैं। लाल पर टैप कीजिए।",
    "vo_g2_correct": "शाबाश! लाल चूड़ियाँ।",
    "vo_name_kitab": "किताब",
@@ -6687,7 +6733,7 @@ body.spk-nav-lock #navBtn.nav-btn, body.spk-nav-lock #navBtn.nav-btn.active, bod
    "vo_sent_g8_hara": "पेड़ पर हरा तोता बैठा है।",
    "vo_g8_prompt": "चित्र देखिए। सही शब्द पर टैप करके वाक्य पूरा कीजिए।",
    "vo_g8_hint1": "फिर से चित्र देखिए।",
-   "vo_g8_hint2": "सोचिए, पेड़ पर तोता कैसा है?",
+   "vo_g8_hint2": "खिड़की... पढ़ना... हरा...। सोचिए, कौन-सा शब्द तोते की विशेषता बताता है?",
    "vo_g8_hint3": "पेड़ पर हरा तोता बैठा है। हरा पर टैप कीजिए।",
    "vo_g8_correct": "शाबाश! पेड़ पर हरा तोता बैठा है।",
    "vo_cel_prompt": "बहुत बढ़िया दोस्त! तुमने कमाल कर दिया!",
@@ -7095,9 +7141,8 @@ body.spk-nav-lock #navBtn.nav-btn, body.spk-nav-lock #navBtn.nav-btn.active, bod
       "sentence_audio": "vo_sent_g1_thanda"
      },
      {
-      "word": "लाल",
-      "audio": "vo_name_laal",
-      "sentence_audio": "vo_sent_g1_laal"
+      "word": "पीला",
+      "audio": "vo_name_peela"
      }
     ],
     "sent_t": {
@@ -7111,7 +7156,29 @@ body.spk-nav-lock #navBtn.nav-btn, body.spk-nav-lock #navBtn.nav-btn.active, bod
      ]
     },
     "scene_anim": "scn_thanda_pani_anim",
-    "scene_sfx": "clink"
+    "scene_sfx": "clink",
+    "hint2_options": true,
+    "hint2_t": [
+     [
+      320,
+      850
+     ],
+     [
+      1350,
+      1800
+     ],
+     [
+      2350,
+      2700
+     ]
+    ],
+    "scene_obj": "scn_thanda_pani_obj",
+    "scene_obj_at": [
+     [
+      49.2,
+      64.3
+     ]
+    ]
    }
   },
   {
@@ -7162,7 +7229,41 @@ body.spk-nav-lock #navBtn.nav-btn, body.spk-nav-lock #navBtn.nav-btn.active, bod
      ]
     },
     "scene_anim": "scn_laal_choodiyan_anim",
-    "scene_sfx": "bangles"
+    "scene_sfx": "bangles",
+    "hint2_options": true,
+    "hint2_t": [
+     [
+      320,
+      940
+     ],
+     [
+      1120,
+      1740
+     ],
+     [
+      2010,
+      2520
+     ]
+    ],
+    "scene_obj": "scn_laal_choodiyan_obj",
+    "scene_obj_at": [
+     [
+      24.7,
+      26.4
+     ],
+     [
+      74.7,
+      26.4
+     ],
+     [
+      24.7,
+      76.4
+     ],
+     [
+      74.7,
+      76.4
+     ]
+    ]
    }
   },
   {
@@ -7466,7 +7567,14 @@ body.spk-nav-lock #navBtn.nav-btn, body.spk-nav-lock #navBtn.nav-btn.active, bod
       1825
      ]
     },
-    "scene_sfx": "rain"
+    "scene_sfx": "rain",
+    "scene_obj": "scn_kaale_badal_obj",
+    "scene_obj_at": [
+     [
+      49.9,
+      23.1
+     ]
+    ]
    }
   },
   {
@@ -7531,7 +7639,29 @@ body.spk-nav-lock #navBtn.nav-btn, body.spk-nav-lock #navBtn.nav-btn.active, bod
       1987
      ]
     },
-    "scene_sfx": "chirp"
+    "scene_sfx": "chirp",
+    "hint2_options": true,
+    "hint2_t": [
+     [
+      420,
+      970
+     ],
+     [
+      1550,
+      2030
+     ],
+     [
+      2590,
+      2900
+     ]
+    ],
+    "scene_obj": "scn_hara_tota_obj",
+    "scene_obj_at": [
+     [
+      50.9,
+      61.5
+     ]
+    ]
    }
   },
   {
@@ -8099,15 +8229,26 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "426c845573fa";
+var __AUDIO_V = "e5822bbecb40";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
-var __IMG_V = "f02f5aad6b90";
+var __IMG_V = "9ca209c0fc28";
 const _iv = (u)=> (/^__IMG/.test(__IMG_V) ? u : u + "?v=" + __IMG_V);
 function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
   return src.indexOf("?") >= 0 ? src : src + "?v=" + __AUDIO_V;
+}
+/* QA 2026-12-16 (from the Bindu lesson, BUG_13): the page is away (hidden tab / lesson pause) - reminders neither count nor
+   speak then, and the voice watchdog counts only the time the page was ON SCREEN. */
+function _away(){ return !!(window.__lessonPaused || document.hidden); }
+function _voWatch(ms, onDue, live){
+  const p0 = window.__pausedMs || 0, t0 = Date.now();
+  const chk = ()=>{ if(!live()) return;
+    if(_away()){ setTimeout(chk, 500); return; }
+    const shown = Date.now() - t0 - ((window.__pausedMs || 0) - p0);
+    if(shown >= ms) onDue(); else setTimeout(chk, Math.max(50, ms - shown)); };
+  setTimeout(chk, ms);
 }
 function play(src, onEnd){
   src = _av(src);
@@ -8130,6 +8271,10 @@ function play(src, onEnd){
       let handled=false;
       const onFail=()=>{ if(handled||myGen!==_audioGen)return; handled=true; currentAudio=null; setTimeout(fire,1200); }; /* [30o] silent beat — never a synthetic voice (Yasir) */
       a.onended=fire; a.onerror=onFail;
+      /* WATCHDOG (Bindu 2026-12-14): a clip whose end never arrives must not hold the page for ever */
+      let _wdKnown=false; _voWatch(30000, ()=>{ if(!handled && !_wdKnown) fire(); }, ()=> !done && myGen===_audioGen);
+      a.addEventListener("loadedmetadata",()=>{ if(isFinite(a.duration)){ _wdKnown=true;
+        _voWatch(((_tw ? Math.min(_tw[1],a.duration)-_tw[0] : a.duration) * 1000) + 3000, fire, ()=> !done && myGen===_audioGen); } },{ once:true });
       /* [30n] AN AUTOPLAY REFUSAL IS NOT A MISSING FILE. NotAllowedError/AbortError fire on every load
          before the child's first gesture; treating them as a load failure is what made a game with perfect
          human VO speak the OS voice on the landing. fire() here is NOT optional — play() already ran
@@ -8155,6 +8300,7 @@ function play(src, onEnd){
           const dur=Math.max(0.01,Math.min(_tw[1],buffer.duration)-start);
           source.start(0,start,dur);
         }else source.start(0);
+        _voWatch((_curVoMs || 0) + 3000, fire, ()=> !done && myGen===_audioGen);
       }catch(e){ try{source.disconnect();}catch(_){} currentVoiceSource=null; htmlFallback(); }
     }).catch(htmlFallback);
   } else { setTimeout(fire, 800); }   // [30o] no src: silent beat, never TTS
@@ -8616,6 +8762,9 @@ function pointNudgeAt(el, earned){
      guided because two failed attempts paid for it. Round 3 gets no hand by ANY route. */
   const _ph = (CARD.slides[state.idx] || {}).phase;
   if(!(earned ? HAND_PHASES : IDLE_HAND_PHASES).has(_ph)) return;
+  /* Bindu 2026-12-09: a target no longer on the page (or with no box) measures 0,0 - the hand would land in the corner */
+  const _nr = el.isConnected && el.getBoundingClientRect();
+  if(!_nr || (_nr.width < 2 && _nr.height < 2)) return;
   const nh = $("nudgeHand");
   /* Placement is computed TWICE: now, and once more on the next frame. Measuring text rects only helps
      if the text has stopped moving, and a teach slide places the hand while its card is still animating
@@ -8730,6 +8879,9 @@ function armIdleVo(){
     // slide — measured in-browser, which is the only way this was visible. Slide teardown is what
     // really ends the watch, and after a correct answer the hold simply means nothing more is spoken.
     if(state.locked || state.hintActive || isPlaying || state.revealing || state.demoRunning){ _idleSince = 0; return; }
+    if(_away()){ _idleSince = 0; return; }   /* BUG_13: another tab is not "idle on this page" */
+    /* Bindu BUG_07/09: no reminder while the child is holding a card (G4: drawing a line) */
+    if(document.querySelector(".dragging, .mx-card.is-linking")){ _idleSince = 0; return; }
     if(!_idleSince){ _idleSince = Date.now(); return; }
     if(Date.now() - _idleSince < ms) return;
     // [27f] ONE reminder, then done for this slide. Mark spent and stop the ticker BEFORE speaking,
@@ -13189,7 +13341,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       if(seq){ quietSince = 0; heard = true; } else if(!quietSince) quietSince = now;
       const settled = !seq && now - quietSince >= 700;
       if(window.__spkIntro && ((heard && settled) || (!heard && now - openAt > 8000))) window.__spkIntro = false;
-      const busy = !settled || !!state.locked || window.__spkIntro;
+      const busy = !settled || !!state.locked || window.__spkIntro || window.__leavingIdx === state.idx;   /* Bindu BUG_16 */
       if(typeof swMood !== "undefined" && swMood === "tryagain"){
         if(!sadAt){ sadAt = now; sadHeard = false; }
         if(seq) sadHeard = true;
@@ -13198,6 +13350,8 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
           if(typeof setSwMood === "function") setSwMood("point");
         }
       } else sadAt = 0;
+      /* Bindu BUG_14: Swiftee's sad (wrong-answer) face also holds the options (vish_styles.css) */
+      if(document.body) document.body.classList.toggle("vh-sad", typeof swMood !== "undefined" && swMood === "tryagain");
       if(document.body && document.body.classList.contains("spk-busy") !== busy)
         document.body.classList.toggle("spk-busy", busy);
     };
@@ -21052,7 +21206,10 @@ if(document.fonts && document.fonts.load){
         if(nm && A(slide, "hint1_tail"))
           rung(done => sayAll([A(slide, "hint1"), nm, A(slide, "hint1_tail")], done));
         else
-          rung(done => say(A(slide, "hint1") || A(slide, "try_again"), done));
+          /* 2026-12-16 «image highlight pehle hint mein hi, jab VO bol rahi hai»: hooks.look lights the picture for
+             exactly as long as the line is spoken */
+          rung(done => { if(hooks.look) hooks.look(true);
+            say(A(slide, "hint1") || A(slide, "try_again"), ()=>{ if(hooks.look) hooks.look(false); done(); }); });
       } else if(rungNo === 2){
         rung(done => {
           if(hooks.hint2) hooks.hint2(key, target, done);
@@ -22012,7 +22169,7 @@ if(document.fonts && document.fonts.load){
   SlideModules.SENTENCE_TAP = {
     mount(host, slide){
       const d = slide.data, mine = state.idx, live = ()=> state.idx === mine;
-      const stage = document.createElement("div"); stage.className = "st-stage";
+      const stage = document.createElement("div"); stage.className = "st-stage st-id-" + slide.id;
       const animate = d.scene_anim && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       stage.innerHTML = '<div class="st-scene">' + imgOrEmoji(animate ? d.scene_anim : d.scene_img, d.scene_emoji, "st-img", "st-emoji") + "</div>" +
         /* each word its own span so the read-out can light them one at a time (2026-12-08) */
@@ -22026,6 +22183,18 @@ if(document.fonts && document.fonts.load){
           picture.onerror = showEmoji;
           picture.src = _iv(`assets/Images/${d.scene_img}.${IMG_EXT}`);
         };
+      }
+      if(d.scene_obj){
+        const ob = document.createElement("span"); ob.className = "st-obj"; ob.setAttribute("aria-hidden", "true");
+        /* one layer per object, each beating about its OWN centre (scene_obj_at, % of the picture); four bangles = four quarters */
+        const at = d.scene_obj_at || [[50, 50]];
+        at.forEach(c => {
+          const oi = new Image(); oi.alt = ""; oi.onerror = ()=> oi.remove(); oi.src = _iv(`assets/Images/${d.scene_obj}.${IMG_EXT}`);
+          const ly = document.createElement("span"); ly.className = "st-objl"; ly.style.transformOrigin = c[0] + "% " + c[1] + "%";
+          if(at.length > 1) ly.style.clipPath = `inset(${c[1] > 50 ? 50 : 0}% ${c[0] > 50 ? 0 : 50}% ${c[1] > 50 ? 0 : 50}% ${c[0] > 50 ? 50 : 0}%)`;
+          ly.appendChild(oi); ob.appendChild(ly);
+        });
+        stage.querySelector(".st-scene").appendChild(ob);
       }
       host.appendChild(stage);
       if(d.scene_sfx) setTimeout(()=>{ if(live()) kScene(d.scene_sfx, .5); }, 450);
@@ -22045,7 +22214,38 @@ if(document.fonts && document.fonts.load){
         host: host,
         scope: ()=> "_",
         shake: (k, i)=> { shake(cards[i]); shake(blank); },
-        hint2: (k, i, fin)=> say(A(slide, "hint2") || A(slide, "hint1"), fin),
+        /* 2026-12-16 «only object highlight, pura card nahi»: a cut-out of just the object (<scene_img>_obj.webp, taken from the
+           picture's last frame) lies exactly over the picture and glows; the card itself does not change */
+        look: (on)=>{
+          const sc = stage.querySelector(".st-scene"), im = sc.querySelector(".st-img"), ob = sc.querySelector(".st-obj");
+          if(on && im && ob){ ob.style.left = im.offsetLeft + "px"; ob.style.top = im.offsetTop + "px";
+            ob.style.width = im.offsetWidth + "px"; ob.style.height = im.offsetHeight + "px"; }
+          sc.classList.toggle("st-look", on); },
+        /* 2026-12-16 (G1, G2) «लाल... गरम... मीठी...। सोचिए, ...»: data.hint2_options - every option is named in turn, lit
+           while it is said, then the question */
+        hint2: (k, i, fin)=>{
+          const q = ()=> say(A(slide, "hint2") || A(slide, "hint1"), fin);
+          if(!d.hint2_options){ q(); return; }
+          if(Array.isArray(d.hint2_t)){
+            /* the recording itself names the options: each card lights at its measured [start, end] ms in the clip */
+            const T = []; const off = ()=>{ T.forEach(clearTimeout); cards.forEach(c => c.classList.remove("st-say")); };
+            d.hint2_t.forEach((t, n) => {
+              T.push(setTimeout(()=>{ if(live() && cards[n]) cards[n].classList.add("st-say"); }, Math.max(0, t[0] - 40)));
+              T.push(setTimeout(()=>{ if(cards[n]) cards[n].classList.remove("st-say"); }, t[1] + 120)); });
+            say(A(slide, "hint2"), ()=>{ off(); fin(); });
+            return;
+          }
+          let n = 0;
+          const next = ()=>{
+            cards.forEach(c => c.classList.remove("st-say"));
+            if(!live()) return;
+            if(n >= cards.length){ q(); return; }
+            const c = cards[n], src = clip(list[n].audio); n++;
+            c.classList.add("st-say");
+            if(src) say(src, ()=>{ c.classList.remove("st-say"); setTimeout(next, 220); }); else setTimeout(next, 700);
+          };
+          setTimeout(next, 350);
+        },
         reveal: (k, i, fin)=>{
           revealed = true;
           cards.forEach((c, n) => c.classList.toggle("is-frozen", n !== right));
@@ -24339,7 +24539,7 @@ function mountSlide(idx){
      clip has ended. */
   try{ stopAudio(); }catch(e){}
   try{ if(typeof window.__stopLessonSfx === "function") window.__stopLessonSfx(); }catch(e){}
-  state.idx = idx;
+  state.idx = idx; window.__leavingIdx = null;
   state.slideStart = Date.now();
   /* [S05] the speaker is grey from the very first frame of a page, like the cover's: the speaker
      watcher (every 80 ms) keeps it grey through the page's opening and lets it go when that is over */
@@ -24398,6 +24598,7 @@ function mountSlide(idx){
     /* [r145] QA BUG_09: grey = deaf. The speaker ignores taps for the whole of the page's opening voice
        (window.__spkIntro) and in the gaps of a sequence (body.spk-busy), not only while a clip plays */
     if(window.__spkIntro || document.body.classList.contains("spk-busy")) return;
+    if(window.__leavingIdx === state.idx) return;   /* BUG_16: leaving this page */
     if(isPlaying || state.revealing || state.demoRunning || (state.ownsAudio && !state.replayAudio)) return;
     state.audioReplays++;
     SwiftPAL.emit("audio_replay", { slide_id: slide.id, phase: slide.phase, count: state.audioReplays });
@@ -24625,6 +24826,9 @@ function completeSlide(success){
   }
   // advance only AFTER the correct-answer confetti has landed (to the gate AND to the next slide alike).
   const fromIdx = state.idx, nextIdx = state.idx + 1;
+  /* Bindu BUG_16: from the आगे tap until the next page mounts, the speaker is grey and deaf */
+  window.__leavingIdx = fromIdx; try{ document.body.classList.add("spk-busy"); }catch(e){}
+  if(typeof stopNudge === "function") stopNudge();
   const next = CARD.slides[nextIdx];
   /* [28h] ONE GATE PER ROUND, NOT PER PHASE NAME.
      `independent` and `practice` are two names for round 3 (Yasir 2026-07-28), so a card that uses
