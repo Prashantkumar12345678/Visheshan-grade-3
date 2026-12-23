@@ -6179,6 +6179,18 @@ body:is(.spk-busy, .vh-sad) :is(.st-opt, .wh-w, .mx-card:not(.is-linking)){ poin
 .st-opt, .wh-w, .mx-card{ transition-property:transform, box-shadow, background, border-color, opacity, filter; transition-duration:.25s; }
 /* 2026-12-23 «ya dono hatna hai»: T2 / T3 - no word row under the sentence (the sentence boxes stay as they are) */
 .tut-content .wh-mala{ display:none !important; }
+/* 2026-12-23 T1 / T1B / T1D: the picture-tap hand sits higher, its finger on the picture */
+#nudgeHand.vl-hand-up{ margin-top:-60px; }
+/* 2026-12-23 «sahi hone par blank hat jaye … bilkul sahi alignment» + «size change nahi hona chahiye»: once the right word
+   is in, the blank's line and box turn transparent but the blank keeps its exact size - nothing on the screen moves.
+   The border stays the same width (only its colour goes), so the word stays centred on the sentence line. */
+.st-blank{ transition:border-color .3s ease, background-color .3s ease; }
+.st-blank.st-filled{ border:3px solid transparent !important; border-radius:12px !important; background:transparent !important; }
+.st-stage .st-blank.st-filled{ border-width:4px !important; height:78px; }
+.st-blank.st-filled{ height:58px; display:inline-flex; align-items:center; justify-content:center; overflow:visible; }
+.st-stage .st-blank.st-filled{ height:78px; }
+/* the filled word sat 2px above its neighbours: nudged down without touching the layout */
+.st-stage .st-blank.st-filled .st-fill{ position:relative; top:2px; }
 
 /* == TRAIN STYLES :: END == */
 </style>
@@ -8637,6 +8649,8 @@ function stopNudge(){
   clearTimeout(state.nudgeTimer);
   if(state._handTravel){ try { state._handTravel.cancel(); } catch(e){} state._handTravel = null; }
   $("nudgeHand").classList.remove("show");
+  /* 2026-12-23: the T1 picture-tap lift (vish_modules) ends once the hand has faded out */
+  setTimeout(()=>{ const nh = $("nudgeHand"); if(nh && !nh.classList.contains("show")) nh.classList.remove("vl-hand-up"); }, 400);
 }
 /* [28o] ON A DRAG, THE HAND SHOWS THE MOVE — it does not just sit on the tile.
    Yasir 2026-07-28: "on drag, the hand nudge guides the student precisely... move the hand nudge from
@@ -8771,6 +8785,7 @@ function pointNudgeAt(el, earned){
   const _nr = el.isConnected && el.getBoundingClientRect();
   if(!_nr || (_nr.width < 2 && _nr.height < 2)) return;
   const nh = $("nudgeHand");
+  nh.classList.remove("vl-hand-up");   /* 2026-12-23: only the T1 picture tap re-adds it */
   /* Placement is computed TWICE: now, and once more on the next frame. Measuring text rects only helps
      if the text has stopped moving, and a teach slide places the hand while its card is still animating
      in — GENDER_INTRO T3 measured 0% coverage on the first sample and 17% on the next, as .cat-word
@@ -21731,7 +21746,8 @@ if(document.fonts && document.fonts.load){
         idleT = setTimeout(()=>{ if(!live() || finished || busy) return;
           if(isPlaying && !idleSay){ arm(); return; }
           pic.classList.remove("vl-nudge"); void pic.offsetWidth; pic.classList.add("vl-nudge");
-          if(typeof pointNudgeAt === "function") pointNudgeAt(pic);
+          /* 2026-12-23 «thoda sa aur upar»: the finger rests on the picture, not under it */
+          if(typeof pointNudgeAt === "function"){ pointNudgeAt(pic); const nh = document.getElementById("nudgeHand"); if(nh && nh.classList.contains("show")) nh.classList.add("vl-hand-up"); }
           arm(); }, 2500); };
       const finish = ()=>{
         if(finished || !live()) return; finished = true; clearTimeout(idleT);
@@ -22245,6 +22261,15 @@ if(document.fonts && document.fonts.load){
       if(d.scene_sfx) setTimeout(()=>{ if(live()) kScene(d.scene_sfx, .5); }, 450);
       const row = stage.querySelector(".st-opts"), blank = stage.querySelector(".st-blank"), fill = stage.querySelector(".st-fill");
       const list = d.options.slice();
+      /* 2026-12-23 «itna gap na dikhe, aur lagane ke baad sentence na hile»: the blank is as wide as the right answer from
+         the start (measured in the sentence's own font), so the word fits it exactly - no wide gap, and nothing moves */
+      const sizeBlank = ()=>{ if(!live() || blank.classList.contains("st-filled") || !d.answer) return;
+        blank.style.width = blank.style.minWidth = ""; blank.style.paddingLeft = blank.style.paddingRight = "2px";
+        fill.style.visibility = "hidden"; fill.textContent = d.answer;
+        blank.style.minWidth = "0";
+        const w = blank.offsetWidth; fill.textContent = ""; fill.style.visibility = "";
+        if(w > 20) blank.style.width = blank.style.minWidth = w + "px"; else blank.style.minWidth = ""; };
+      sizeBlank(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(sizeBlank);
       const cards = list.map((o, i) => {
         const b = document.createElement("button"); b.type = "button"; b.className = "st-opt st-hidden";
         b.innerHTML = '<span class="st-word">' + o.word + "</span>";
@@ -22312,6 +22337,10 @@ if(document.fonts && document.fonts.load){
         cards.forEach(c => c.classList.remove("st-glow"));
         /* the बिन्दु STORY_FILL way (2026-12-07): the card leaves the tray, its word lands in the blank in orange
            on an orange line, with a sparkle; the other cards stay as they are */
+        /* 2026-12-23 «kuch hilna nahi chahiye»: the used card fades where it stands - it keeps its size, so the picture,
+           the sentence and the other cards do not slide */
+        { const cs = getComputedStyle(b), w = b.offsetWidth;   /* layout px - the stage is scaled */
+          Object.assign(b.style, { width: w + "px", minWidth: w + "px", padding: cs.padding, margin: cs.margin, borderWidth: cs.borderWidth }); }
         b.classList.add("st-used");
         fill.textContent = list[i].word; blank.classList.add("st-filled");
         if(typeof sfxSparkle === "function") setTimeout(sfxSparkle, 120);
@@ -22673,6 +22702,7 @@ if(document.fonts && document.fonts.load){
     if(!q){ q = Date.now(); return; }
     if(Date.now() - q < 12000) return;
     q = 0;
+    { const nh = document.getElementById("nudgeHand"); if(nh) nh.classList.remove("vl-hand-up"); }
     if(typeof pointNudgeAt === "function") pointNudgeAt(nb);
     play("assets/Audio/vo_nav_nudge." + ((CARD.assets && CARD.assets.audio_ext) || "ogg"), ()=>{});
   }, 200);

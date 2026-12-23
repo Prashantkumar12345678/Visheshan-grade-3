@@ -223,6 +223,16 @@ canvas{transform-origin:21% 50%;transition:transform .55s cubic-bezier(.25,.7,.3
 #question .blank{transition:background .12s,box-shadow .12s;border-radius:.12em}
 #question .blank.say{background:rgba(255,210,63,.45);box-shadow:0 0 0 .08em rgba(255,210,63,.45)}
 #question .blank.filled.say{box-shadow:none;color:#984009}
+/* 2026-12-23 «sahi hone par blank hat jaye … bilkul sahi alignment»: the right word in, the blank line fades out and
+   the word sits on the sentence line like the others (its colour stays) */
+#question .blank{transition:background .12s,box-shadow .12s,border-color .3s,border-bottom-width .3s}
+#question .blank.filled{border-bottom-color:transparent !important}
+/* 2026-12-23 «itna gap na dikhe, aur lagane ke baad sentence na hile»: the empty blank holds the right answer, invisible,
+   so it already has the filled word's exact width and height - filling it moves nothing */
+#question .blank{min-width:0;min-height:0;height:1.05em;line-height:1.05;padding-top:0;padding-bottom:0;vertical-align:baseline;overflow:visible}   /* 2026-12-23 «blank overlap»: no taller than its text */
+#question .blank .ghost{visibility:hidden}
+/* 2026-12-23 «fill hone par piche black sa shadow reh jata hai»: the filled word has no box behind it */
+#question .blank.filled,.qwrap[data-kind] #question .blank.filled,.qwrap[data-kind] #question .blank.filled.say{background:transparent !important;box-shadow:none !important}
 .options.opts-wait{visibility:hidden}
 .options.opts-in button:not(.shake,.glow){animation:var(--option-entry) .38s cubic-bezier(.3,1.5,.5,1) backwards}
 .options.opts-in button:nth-child(2):not(.shake,.glow){animation-delay:.12s}
@@ -399,7 +409,7 @@ const events = [
   {kind:'mud', at:2680, name:'कीचड़', pre:['गाड़ी कीचड़ में फँस गई!','stuck'], sentence:'कीचड़ ___ है।', words:['गीला','सूखा'], answer:'गीला', hint:'कीचड़ में पानी दिख रहा है। कीचड़ कैसा है?', feedback:'गाड़ी कीचड़ से निकल गई!'},
   {kind:'goats', at:4560, name:'बकरियाँ', pre:['रास्ते में बहुत सारी बकरियाँ हैं!','goats'], sentence:'बकरियाँ ___ हैं।', words:['काली','सफ़ेद'], answer:'सफ़ेद', hint:'बकरियाँ कैसी हैं?', feedback:'शाबाश!'},
   {kind:'house', at:5660, name:'पहला घर', style:0},
-  {kind:'cave', at:8600, name:'अँधेरी गुफा', pre:['गाड़ी की लाइट जलाने के लिए उत्तर दीजिए।','dark'], sentence:'गुफा में ___ है।', words:['अँधेरा','उजाला'], answer:'अँधेरा', hint:'गुफा में चारों तरफ़ क्या है?', feedback:'लाइट जल गई! अब रास्ता दिख रहा है।'},
+  {kind:'cave', at:8600, name:'अँधेरी गुफा', pre:['गाड़ी की लाइट जलाने के लिए उत्तर दीजिए।','dark'], sentence:'___ गुफा में हमें कुछ दिखाई नहीं देता।', words:['अँधेरी','खुली'], answer:'अँधेरी', hint:'गुफा में चारों तरफ़ क्या है?', feedback:'लाइट जल गई! अब रास्ता दिख रहा है।'},
   {kind:'house', at:12840, name:'दूसरा घर', style:1},
   {kind:'buffalo', at:16620, name:'भैंस', pre:['आगे पहाड़ियों के बीच भैंस दिख रही है।','buffalo'], sentence:'सामने ___ भैंस है।', words:['एक','दो'], answer:'एक', hint:'सामने कितनी भैंस है?', feedback:'शाबाश!'},
   {kind:'house', at:23990, name:'तीसरा घर', style:2}
@@ -563,7 +573,8 @@ const SAY_T = {
   q1:[350,700,1080], full1:[0,480,790],
   /* 2026-12-14 studio clips: bakriyaan (q2) and bhains (q4) new, gufa is now q3 */
   q2:[300,900,1250], full2:[300,900,1450],
-  q3:[300,780,1120,2220], full3:[330,800,1230,1830],
+  /* 2026-12-23 new gufa question «___ गुफा में हमें कुछ दिखाई नहीं देता।» (options अँधेरी / खुली), clips from the studio */
+  q3:[280,660,1040,1340,1700,1900,2320,2580], full3:[320,820,1200,1700,2020,2200,2580,2840],
   /* 2026-12-15: «सामने कितनी भैंस है?» (46) + «सही शब्द चुनिए», full «सामने एक भैंस है।» (45) */
   q4:[300,920,1270,1680], full4:[300,980,1210,1690]
 };
@@ -789,7 +800,7 @@ function arrive(e){
 function renderQ(e, word){
   const [a, b] = e.sentence.split('___');
   const ws = x => x.trim().split(/\s+/).filter(Boolean).map(w => '<span class="qw">' + w + '</span>').join(' ');
-  $('question').innerHTML = ws(a) + ' <span class="blank' + (word ? ' filled' : '') + '">' + (word || '') + '</span> ' + ws(b);
+  $('question').innerHTML = ws(a) + ' <span class="blank' + (word ? ' filled' : '') + '">' + (word || ('<span class="ghost" aria-hidden="true">' + (e.answer || '') + '</span>')) + '</span> ' + ws(b);
 }
 function openQ(){
   const e = events[ev];
