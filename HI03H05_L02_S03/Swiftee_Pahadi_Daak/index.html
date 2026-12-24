@@ -14,7 +14,7 @@
 body{margin:0;background:#152f37;color:#173740;font-family:"Noto Sans Devanagari",system-ui,sans-serif;height:100dvh;display:grid;place-items:center;overflow:hidden}
 /* 2026-12-15 «game title screen - side margins hatao»: on a screen wider than 16:9 the game grows to fill the width
    and loses at most 5% top + 5% bottom (nothing important sits that close to the edge); beyond ~2:1 the rest is a dark band */
-main{position:relative;width:min(100vw,197.5dvh);flex:none;aspect-ratio:16/9;overflow:hidden;background:#a9e7ed;container-type:inline-size}
+main{position:relative;width:100vw;flex:none;aspect-ratio:16/9;overflow:hidden;background:#a9e7ed;container-type:inline-size}
 canvas{width:100%;height:100%;display:block}
 button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:.65em;min-height:44px;color:#16333a;background:#fff5db;box-shadow:0 .23em 0 #b99762}
 button:focus-visible{outline:4px solid #3279f0;outline-offset:4px}
@@ -332,6 +332,20 @@ canvas{transform-origin:21% 50%;transition:transform .55s cubic-bezier(.25,.7,.3
 .qwrap[data-kind="goats"] .puzzle-layout{top:5% !important}
 /* 2026-12-14 «itna niche karo sab question»: every question (कीचड़, बकरियाँ, गुफा, भैंस) sits lower, at the same height. */
 .qwrap[data-kind] .puzzle-layout{top:16% !important}
+
+/* 2026-12-24 «ye full screen me kyu nahi dikh raha» (Raasta 1): on any screen wider than 16:9 the game fills the whole width;
+   the scene loses --cy at the top and --cy at the bottom, so everything that sits near an edge moves inward by --cy */
+main{--cy:max(0px, (56.25vw - 100dvh) / 2)}
+.controls{bottom:calc(7% + var(--cy))}
+.message{bottom:calc(10% + var(--cy))}
+.speedo{top:calc(4% + var(--cy))}
+.retry-scene{top:calc(7.5% + var(--cy))}
+/* title screen: the picture fills the visible part; Swiftee, the jeep, the flag and the title keep their 16:9 layout
+   inside it (centred), so nothing is cut or overlaps on a very wide window */
+.title-cover{inset:var(--cy) 0}
+.title-cover .title-scene{inset:0 auto;left:50%;translate:-50% 0;width:min(100%, 177.78dvh)}
+.title-heading{width:min(43%, 76.44dvh)}
+.qwrap .puzzle-layout{translate:0 calc(var(--cy) * .5)}   /* half: the question stays in the sky, clear of the buffalo */
 </style>
 <main id="game" aria-label="स्विफ्टी की पहाड़ी यात्रा">
 <canvas width="1280" height="720" aria-label="पहाड़ी सड़क पर डाक जीप"></canvas>
@@ -831,14 +845,9 @@ function openQ(){
   const voiceDelay = e.kind === 'mud' && !reducedMotion.matches
     ? parseFloat(getComputedStyle($('game')).getPropertyValue('--mud-camera-duration'))+60
     : 450;
-  /* 2026-12-15 «question aur option bahut late aata hai»: the options come as soon as the sentence itself has
-     been read (its last word + a beat), not after «सही शब्द चुनिए» as well */
-  setTimeout(() => { if(!live()) return; say('q' + e.q, showOpts);
-    const t = SAY_T['q' + e.q];
-    if(t) (function waitVoice(n){ if(!live() || shown) return;
-      if(voCur && !voCur.paused){ setTimeout(showOpts, t[t.length-1] + 550); return; }
-      if(n < 80) setTimeout(() => waitVoice(n + 1), 50); })(0);
-  }, voiceDelay);
+  /* 2026-12-24 «game starting mein jab question aata hai tab VO nahi chahiye»: the question is not read out when it
+     opens - the options come a beat after it (the right answer still says the full sentence; 12 s idle still reads it) */
+  setTimeout(showOpts, voiceDelay + 500);
   setTimeout(showOpts, 9000);                  // never stuck if the clip does not play
 }
 function placeBuffaloBoard(){
