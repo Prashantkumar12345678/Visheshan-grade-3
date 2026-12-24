@@ -57,7 +57,7 @@
   "practice": "अब आपकी बारी!"
  },
  "phase_distribution": {
-  "tutorial": 5,
+  "tutorial": 6,
   "guided": 4,
   "practice": 5
  },
@@ -266,6 +266,7 @@
    "vo_t1b_l3": "assets/Audio/vo_t1b_l3.ogg",
    "vo_t1b_l4": "assets/Audio/vo_t1b_l4.ogg",
    "vo_t1b_prompt": "assets/Audio/vo_t1b_prompt.ogg",
+   "vo_t1c_l1": "assets/Audio/vo_t1c_l1.ogg",
    "vo_t1d_close": "assets/Audio/vo_t1d_close.ogg",
    "vo_t1d_l1": "assets/Audio/vo_t1d_l1.ogg",
    "vo_t1d_l2": "assets/Audio/vo_t1d_l2.ogg",
@@ -455,6 +456,7 @@
    "vo_sent_g2_garam": "गरम चूड़ियाँ।",
    "vo_sent_g2_meethi": "मीठी चूड़ियाँ।",
    "vo_t1_prompt": "यह देखिए हाथी। हाथी कैसा है? हाथी पर टैप कीजिए।",
+   "vo_t1c_l1": "लाल सेब।",
    "vo_pt_guided": "चलिए, साथ में करें!",
    "vo_pt_practice": "अब आपकी बारी!"
   },
@@ -471,6 +473,7 @@
    "obj_t1_aam": "assets/Images/obj_t1_aam.webp",
    "obj_t1_haathi": "assets/Images/obj_t1_haathi.webp",
    "obj_t1_phool": "assets/Images/obj_t1_phool.webp",
+   "obj_t1_seb": "assets/Images/obj_t1_seb.webp",
    "obj_udna": "assets/Images/obj_udna.webp",
    "scn_gaay_safed": "assets/Images/scn_gaay_safed.webp",
    "scn_hara_tota": "assets/Images/scn_hara_tota.webp",
@@ -664,7 +667,82 @@
      2318,
      3332
     ],
+    "no_heading": true
+   }
+  },
+  {
+   "id": "T1E",
+   "phase": "tutorial",
+   "eis": "iconic",
+   "type": "VISH_SUMMARY",
+   "prompt_hi": "",
+   "audio": {},
+   "data": {
+    "cards": [
+     {
+      "adj": "लाल",
+      "noun": "सेब",
+      "img": "obj_t1_seb",
+      "emoji": "🍎",
+      "audio": "vo_t1c_l1",
+      "t": [
+       340,
+       820
+      ]
+     },
+     {
+      "adj": "बड़ा",
+      "noun": "हाथी",
+      "img": "obj_t1_haathi",
+      "emoji": "🐘",
+      "audio": "vo_t1_l1",
+      "t": [
+       340,
+       850
+      ]
+     },
+     {
+      "adj": "मीठा",
+      "noun": "आम",
+      "img": "obj_t1_aam",
+      "emoji": "🥭",
+      "audio": "vo_t1b_l2",
+      "t": [
+       310,
+       1080
+      ]
+     },
+     {
+      "adj": "सुंदर",
+      "noun": "फूल",
+      "img": "obj_t1_phool",
+      "emoji": "🌻",
+      "audio": "vo_t1d_l2",
+      "t": [
+       355,
+       1000
+      ]
+     }
+    ],
     "rule_audio": "vo_t1_def",
+    "rule_hl": [
+     [
+      0,
+      2900
+     ],
+     [
+      1,
+      3810
+     ],
+     [
+      2,
+      4790
+     ],
+     [
+      3,
+      5840
+     ]
+    ],
     "no_heading": true
    }
   },
