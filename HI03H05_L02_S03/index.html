@@ -25549,8 +25549,11 @@ function boot(){
     const go = ()=>{
       bl.classList.add("done");                  // NOW start the fade (after the brand beat)
       document.body.classList.add("loaded");     // starts the .sg-acell pop chain
-      playLanding();
-      setTimeout(()=> bl.remove(), 450);
+      /* 2026-12-24 «loading screen pai VO aati hai»: the greeting used to start with the fade, while the
+         loading screen was still showing. It now starts once the loader is gone and the first screen
+         has painted, plus a short beat. */
+      setTimeout(()=>{ bl.remove(); window.__bootGone = true;
+        requestAnimationFrame(()=> requestAnimationFrame(()=> setTimeout(playLanding, 500))); }, 450);
     };
     /* [r128] NO TAP SCREEN. r122 held the loading screen behind a pulsing hand when the browser was
        holding sound back; Yasir: "why does a hand nudge come on the loading screen, please remove it".
@@ -25601,6 +25604,8 @@ function boot(){
        currentAudio is set inside play(); paused/ended/currentTime tell us if sound is actually moving.
        The सुनो chip's own playLanding() is untouched — an explicit replay must always replay. */
     _resumeVoiceAudio();
+    /* 2026-12-24: a tap on the loading screen only unlocks sound - the greeting comes after the loader */
+    if(document.getElementById("bootLoader") && !window.__bootGone){ window.addEventListener("pointerdown", once, { once:true }); return; }
     const _a = (typeof currentAudio !== "undefined") ? currentAudio : null;
     /* [31x] a buffer clip has no element to inspect — isPlaying + a live source is the real signal. */
     const _audible = !!(isPlaying && (currentVoiceSource || (_a && !_a.paused && !_a.ended)));
