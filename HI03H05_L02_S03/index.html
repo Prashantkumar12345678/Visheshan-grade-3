@@ -6232,6 +6232,9 @@ body:is(.spk-busy, .vh-sad) :is(.st-opt, .wh-w, .mx-card:not(.is-linking)){ poin
 .vs-card .vs-adj.vs-pulse{ animation:vsWordPulse 1.1s ease-in-out infinite !important; }
 @keyframes vsWordPulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
 
+/* 2026-12-24 «jab correct answer select ho jaye, toh incorrect grey out»: the other cards fade to grey, nothing moves */
+.st-opt.st-done-dim{ opacity:.4 !important; filter:grayscale(1); pointer-events:none; transition:opacity .3s ease, filter .3s ease; }
+
 /* == TRAIN STYLES :: END == */
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_meadow.webp?v=845b8ee84392"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_laal.webp?v=845b8ee84392"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_bada.webp?v=845b8ee84392"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_meetha.webp?v=845b8ee84392"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/obj_ld_sundar.webp?v=845b8ee84392"><style id="swcKitCss">
@@ -22529,6 +22532,8 @@ if(document.fonts && document.fonts.load){
         { const cs = getComputedStyle(b), w = b.offsetWidth;   /* layout px - the stage is scaled */
           Object.assign(b.style, { width: w + "px", minWidth: w + "px", padding: cs.padding, margin: cs.margin, borderWidth: cs.borderWidth }); }
         b.classList.add("st-used");
+        /* 2026-12-24 «jab correct answer select ho jaye, toh incorrect grey out»: the other cards turn grey where they stand */
+        stage.querySelectorAll(".st-opt").forEach(o => { if(o !== b) o.classList.add("st-done-dim"); });
         fill.textContent = list[i].word; blank.classList.add("st-filled");
         if(typeof sfxSparkle === "function") setTimeout(sfxSparkle, 120);
         { const r = blank.getBoundingClientRect();

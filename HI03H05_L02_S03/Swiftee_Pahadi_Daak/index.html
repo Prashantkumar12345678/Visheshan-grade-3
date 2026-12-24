@@ -348,6 +348,8 @@ main{--cy:max(0px, (56.25vw - 100dvh) / 2)}
 .qwrap .puzzle-layout{translate:0 calc(var(--cy) * .5)}   /* half: the question stays in the sky, clear of the buffalo */
 /* 2026-12-24 «ye bhains ke upar aa raha hai text»: the buffalo question moves down only when the top would otherwise cut it */
 .qwrap[data-kind="buffalo"] .puzzle-layout{translate:0 max(0px, var(--cy) - 6vw)}
+/* 2026-12-24 «jab correct answer select ho jaye, toh incorrect grey out»: the other option fades to grey, nothing moves */
+.options button.done-dim{opacity:.4;filter:grayscale(1);transition:opacity .3s ease,filter .3s ease}
 </style>
 <main id="game" aria-label="स्विफ्टी की पहाड़ी यात्रा">
 <canvas width="1280" height="720" aria-label="पहाड़ी सड़क पर डाक जीप"></canvas>
@@ -902,7 +904,7 @@ function pick(btn, word){
     return;
   }
   solved[ev] = true; sfx(e.kind === 'cave' ? 'headlights' : 'correct', .66);
-  all.forEach(b => { b.disabled = true; b.classList.remove('glow'); });
+  all.forEach(b => { b.disabled = true; b.classList.remove('glow'); if(b !== btn) b.classList.add('done-dim'); });   /* 2026-12-24 «incorrect grey out» */
   btn.classList.add('correct'); renderQ(e, word); $('hint').textContent = e.feedback;
   const t0 = Date.now();
   const advance = () => { if(events[ev] === e && solved[ev]) closeQ(); };
