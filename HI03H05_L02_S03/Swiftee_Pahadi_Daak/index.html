@@ -350,6 +350,10 @@ main{--cy:max(0px, (56.25vw - 100dvh) / 2)}
 .qwrap[data-kind="buffalo"] .puzzle-layout{translate:0 max(0px, var(--cy) - 6vw)}
 /* 2026-12-24 «jab correct answer select ho jaye, toh incorrect grey out»: the other option fades to grey, nothing moves */
 .options button.done-dim{opacity:.4;filter:grayscale(1);transition:opacity .3s ease,filter .3s ease}
+/* 2026-12-24 idle nudge: the options pulse (no hand) */
+@keyframes optIdlePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.qwrap .options.opts-in button.idle-pulse:not(:disabled):not(.glow):not(.shake){animation:optIdlePulse 1.1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.qwrap .options.opts-in button.idle-pulse:not(:disabled){animation:none;outline:3px solid #fff}}
 </style>
 <main id="game" aria-label="स्विफ्टी की पहाड़ी यात्रा">
 <canvas width="1280" height="720" aria-label="पहाड़ी सड़क पर डाक जीप"></canvas>
@@ -643,7 +647,7 @@ const GOAT_BLEAT_AT = .75, GOAT_VOICE_AT = 1.92;
    not at all. Now EVERY voice (kept as an in-memory blob), every sound effect, the music and every picture is
    fetched the moment the game opens, and Swiftee's intro waits for them (capped, so a bad network never strands
    the child on the cover). */
-const VO_KEYS = ['intro','go','slow','try','stuck','goats','dark','house','delivered','bye','finish']
+const VO_KEYS = ['intro','go','slow','stuck','goats','dark','house','delivered','bye','finish']
   .concat(...[1,2,3,4].map(n => ['q','hint','full','ok'].map(k => k + n)));
 const VOB = {}, VOP = {}, RAW = {}, PRE = [];
 const fetchVo = k => VOP[k] || (VOP[k] = fetch('assets/Audio/vo_gm_' + k + '.ogg')
@@ -844,7 +848,7 @@ function openQ(){
   const showOpts = () => {                     // the options come after the question has been read
     if(shown || !live()) return; shown = true;
     $('options').className = 'options opts-in';
-    if(e.q === 1) setTimeout(() => { if(live() && !tries) handStart(); }, 500);   // the hand: first question only
+    /* 2026-12-24 «hand nudge can be misleading»: no hand - when the child waits, the options pulse (idle loop below) */
   };
   const voiceDelay = e.kind === 'mud' && !reducedMotion.matches
     ? parseFloat(getComputedStyle($('game')).getPropertyValue('--mud-camera-duration'))+60
@@ -896,7 +900,7 @@ function pick(btn, word){
     tries++;
     btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake', 'wrong');
     setTimeout(() => btn.classList.remove('wrong'), 700);
-    if(tries === 1){ $('hint').textContent = TRY; say('try'); }                 // hint 1: shake
+    if(tries === 1){ }                                                          // hint 1: shake + sound only (2026-12-24 «phir se koshish kijiye hata do»)
     else if(tries === 2){ $('hint').textContent = e.hint; say('hint' + n); }     // hint 2: the spoken clue
     else {                                                                       // hint 3: the answer glows, the other locks
       all.forEach(b => { if(b.value === e.answer) b.classList.add('glow'); else { b.disabled = true; b.classList.add('dim'); } });
@@ -922,6 +926,18 @@ setInterval(() => {
   if(!askQuiet){ askQuiet = Date.now(); return; }
   if(Date.now() - askQuiet < 12000) return;
   askQuiet = 0; say('q' + e.q);
+}, 200);
+/* 2026-12-24 «inactivity nudge: hand nahi, options pulsate»: 6 s with no tap after the options came -> both options
+   pulse gently until the child taps anywhere */
+let pulseQuiet = 0;
+const pulseOff = () => { pulseQuiet = 0; document.querySelectorAll('#options button.idle-pulse').forEach(b => b.classList.remove('idle-pulse')); };
+document.addEventListener('pointerdown', pulseOff, true);
+setInterval(() => {
+  if(mode !== 'ask' || solved[ev] || closing || document.hidden || !$('options').classList.contains('opts-in')){ pulseOff(); return; }
+  if(document.querySelector('#options button.idle-pulse')) return;
+  if(!pulseQuiet){ pulseQuiet = Date.now(); return; }
+  if(Date.now() - pulseQuiet < 6000) return;
+  document.querySelectorAll('#options button:not(:disabled):not(.glow)').forEach(b => b.classList.add('idle-pulse'));
 }, 200);
 function closeQ(){
   if(closing || mode !== 'ask' || !solved[ev]) return;
@@ -1425,7 +1441,7 @@ function drawHouse(e, cam, active){
     box(-15,-58,31,60,4,'#74513a');
     box(-48,-68,25,26,4,'#d5eef0'); box(28,-68,25,26,4,'#d5eef0'); ctx.restore();
   }
-  if(active) ellipse(x,y-height-18,8+Math.sin(clock*5)*2,8+Math.sin(clock*5)*2,'#ffe170');
+  /* 2026-12-24 «ghar ke upar yellow circle»: the pulsing yellow dot over the next house is gone */
 }
 function drawDoorstep(e, cam){
   const x = e.door-cam, y = viewRoad(e.door);
