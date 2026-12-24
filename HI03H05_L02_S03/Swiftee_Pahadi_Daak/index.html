@@ -900,9 +900,9 @@ function pick(btn, word){
     tries++;
     btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake', 'wrong');
     setTimeout(() => btn.classList.remove('wrong'), 700);
-    if(tries === 1){ }                                                          // hint 1: shake + sound only (2026-12-24 «phir se koshish kijiye hata do»)
-    else if(tries === 2){ $('hint').textContent = e.hint; say('hint' + n); }     // hint 2: the spoken clue
-    else {                                                                       // hint 3: the answer glows, the other locks
+    /* 2026-12-24 «ab 2 level of feedback chahiye, 3 nahi»: 1st mistake -> the spoken clue, 2nd -> the answer glows */
+    if(tries === 1){ $('hint').textContent = e.hint; say('hint' + n); }        // level 1: shake + the spoken clue
+    else {                                                                       // level 2: the answer glows, the other locks
       all.forEach(b => { if(b.value === e.answer) b.classList.add('glow'); else { b.disabled = true; b.classList.add('dim'); } });
     }
     return;
@@ -927,7 +927,7 @@ setInterval(() => {
   if(Date.now() - askQuiet < 12000) return;
   askQuiet = 0; say('q' + e.q);
 }, 200);
-/* 2026-12-24 «inactivity nudge: hand nahi, options pulsate»: 6 s with no tap after the options came -> both options
+/* 2026-12-24 «inactivity nudge: hand nahi, options pulsate»: 12 s with no tap after the options came -> both options
    pulse gently until the child taps anywhere */
 let pulseQuiet = 0;
 const pulseOff = () => { pulseQuiet = 0; document.querySelectorAll('#options button.idle-pulse').forEach(b => b.classList.remove('idle-pulse')); };
@@ -936,7 +936,7 @@ setInterval(() => {
   if(mode !== 'ask' || solved[ev] || closing || document.hidden || !$('options').classList.contains('opts-in')){ pulseOff(); return; }
   if(document.querySelector('#options button.idle-pulse')) return;
   if(!pulseQuiet){ pulseQuiet = Date.now(); return; }
-  if(Date.now() - pulseQuiet < 6000) return;
+  if(Date.now() - pulseQuiet < 12000) return;   /* 2026-12-24 «6 second nahi, 12 second» */
   document.querySelectorAll('#options button:not(:disabled):not(.glow)').forEach(b => b.classList.add('idle-pulse'));
 }, 200);
 function closeQ(){
