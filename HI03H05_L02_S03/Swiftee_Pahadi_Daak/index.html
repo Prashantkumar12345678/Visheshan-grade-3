@@ -346,6 +346,8 @@ main{--cy:max(0px, (56.25vw - 100dvh) / 2)}
 .title-cover .title-scene{inset:0 auto;left:50%;translate:-50% 0;width:min(100%, 177.78dvh)}
 .title-heading{width:min(43%, 76.44dvh)}
 .qwrap .puzzle-layout{translate:0 calc(var(--cy) * .5)}   /* half: the question stays in the sky, clear of the buffalo */
+/* 2026-12-24 «ye bhains ke upar aa raha hai text»: the buffalo question moves down only when the top would otherwise cut it */
+.qwrap[data-kind="buffalo"] .puzzle-layout{translate:0 max(0px, var(--cy) - 6vw)}
 </style>
 <main id="game" aria-label="स्विफ्टी की पहाड़ी यात्रा">
 <canvas width="1280" height="720" aria-label="पहाड़ी सड़क पर डाक जीप"></canvas>
